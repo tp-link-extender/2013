@@ -7,6 +7,7 @@ import (
 	"crypto/x509"
 	"encoding/base64"
 	"encoding/pem"
+	"flag"
 	"fmt"
 	"os"
 	"os/exec"
@@ -122,6 +123,9 @@ func readScripts(in, out string) ([]Script, error) {
 func main() {
 	fmt.Println("Mercury Corescript Compiler (MCC) Version 2")
 
+	manifestPath := flag.String("manifest", "", "write the placeholders of each loadscript to this JSON file")
+	flag.Parse()
+
 	if err := os.RemoveAll(outputPath); err != nil {
 		fmt.Println("Error removing output directory:", err)
 		return
@@ -168,6 +172,14 @@ func main() {
 	}
 
 	fmt.Println("Compilation complete")
+
+	if *manifestPath != "" {
+		if err := writeManifest(loads, *manifestPath); err != nil {
+			fmt.Println("Error writing manifest:", err)
+			return
+		}
+		fmt.Println("Wrote manifest to", *manifestPath)
+	}
 
 	key, err := os.ReadFile(keyPath)
 	if err != nil {

@@ -7,8 +7,7 @@ import (
 
 func TestPlaceholders(t *testing.T) {
 	cases := []struct {
-		name string
-		src string
+		name, src string
 		want []string
 	}{
 		{"code", "local a = _BASE_URL", []string{"BASE_URL"}},
@@ -31,8 +30,7 @@ func TestPlaceholders(t *testing.T) {
 
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			got := placeholders(c.src)
-			if !slices.Equal(got, c.want) {
+			if got := placeholders(c.src); !slices.Equal(got, c.want) {
 				t.Errorf("placeholders(%q) = %q, want %q", c.src, got, c.want)
 			}
 		})

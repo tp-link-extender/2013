@@ -18,12 +18,6 @@ type Script struct {
 	entrypoint, output, config string // "lines" | "dense"
 }
 
-// fail reports a fatal compile error and exits non-zero, so a failed build never looks like a successful one
-func fail(args ...any) {
-	fmt.Fprintln(os.Stderr, args...)
-	os.Exit(1)
-}
-
 const (
 	assetsPath = "../Assets"
 	coresPath = "../Corescripts"
@@ -56,6 +50,12 @@ var libraries = []Script{
 		output: coresTemp + "/10000003.lua",
 		config: "dense",
 	},
+}
+
+// fail reports a fatal compile error and exits non-zero, so a failed build never looks like a successful one
+func fail(args ...any) {
+	fmt.Fprintln(os.Stderr, args...)
+	os.Exit(1)
 }
 
 func processScript(s Script) error {
@@ -130,6 +130,7 @@ func main() {
 	fmt.Println("Mercury Corescript Compiler (MCC) Version 2")
 
 	manifestPath := flag.String("manifest", "", "write the placeholders of each loadscript to this JSON file")
+
 	flag.Parse()
 
 	if err := os.RemoveAll(outputPath); err != nil {
@@ -177,6 +178,7 @@ func main() {
 		if err := writeManifest(loads, *manifestPath); err != nil {
 			fail("Error writing manifest:", err)
 		}
+
 		fmt.Println("Wrote manifest to", *manifestPath)
 	}
 

@@ -18,6 +18,12 @@ type Script struct {
 	entrypoint, output, config string // "lines" | "dense"
 }
 
+// fail reports a fatal compile error and exits non-zero, so a failed build never looks like a successful one
+func fail(args ...any) {
+	fmt.Fprintln(os.Stderr, args...)
+	os.Exit(1)
+}
+
 const (
 	assetsPath = "../Assets"
 	coresPath = "../Corescripts"
@@ -127,32 +133,27 @@ func main() {
 	flag.Parse()
 
 	if err := os.RemoveAll(outputPath); err != nil {
-		fmt.Println("Error removing output directory:", err)
-		return
+		fail("Error removing output directory:", err)
 	}
 
 	cores, err := readScripts(coresPath, coresTemp)
 	if err != nil {
-		fmt.Println("Error reading corescripts:", err)
-		return
+		fail("Error reading corescripts:", err)
 	}
 
 	loads, err := readScripts(loadsPath, loadsOut)
 	if err != nil {
-		fmt.Println("Error reading loadscripts:", err)
-		return
+		fail("Error reading loadscripts:", err)
 	}
 
 	plugins, err := readScripts(pluginsPath, pluginsOutputPath)
 	if err != nil {
-		fmt.Println("Error reading plugins:", err)
-		return
+		fail("Error reading plugins:", err)
 	}
 
 	render, err := readScripts(renderPath, serverOutputPath+"/render")
 	if err != nil {
-		fmt.Println("Error reading render scripts:", err)
-		return
+		fail("Error reading render scripts:", err)
 	}
 
 	var scripts []Script
@@ -166,8 +167,7 @@ func main() {
 	// we could goroutine this in future
 	for _, script := range scripts {
 		if err := processScript(script); err != nil {
-			fmt.Println("Error processing script:", err)
-			return
+			fail("Error processing script:", err)
 		}
 	}
 
@@ -175,41 +175,35 @@ func main() {
 
 	if *manifestPath != "" {
 		if err := writeManifest(loads, *manifestPath); err != nil {
-			fmt.Println("Error writing manifest:", err)
-			return
+			fail("Error writing manifest:", err)
 		}
 		fmt.Println("Wrote manifest to", *manifestPath)
 	}
 
 	key, err := os.ReadFile(keyPath)
 	if err != nil {
-		fmt.Println("Error reading private key:", err)
-		return
+		fail("Error reading private key:", err)
 	}
 
 	block, _ := pem.Decode(key)
 	if block == nil || block.Type != "RSA PRIVATE KEY" {
-		fmt.Println("Failed to decode PEM block containing private key")
-		return
+		fail("Failed to decode PEM block containing private key")
 	}
 
 	sk, err := x509.ParsePKCS1PrivateKey(block.Bytes)
 	if err != nil {
-		fmt.Println("Error parsing private key:", err)
-		return
+		fail("Error parsing private key:", err)
 	}
 
 	// sign all scripts in corescripts output dir
 	coresOutDir, err := os.ReadDir(coresTemp)
 	if err != nil {
-		fmt.Println("Error reading corescripts directory for signing:", err)
-		return
+		fail("Error reading corescripts directory for signing:", err)
 	}
 
 	err = os.MkdirAll(assetsOut, 0o755)
 	if err != nil {
-		fmt.Println("Error creating assets output directory:", err)
-		return
+		fail("Error creating assets output directory:", err)
 	}
 
 	var totalCores int
@@ -225,23 +219,20 @@ func main() {
 		out := assetsOut + "/" + id
 
 		if err = signScript(in, out, sk, id, &totalCores); err != nil {
-			fmt.Println("Error signing corescript:", err)
-			return
+			fail("Error signing corescript:", err)
 		}
 	}
 
 	fmt.Println("Total corescripts size", totalCores, "bytes")
 
 	if err = os.RemoveAll(coresTemp); err != nil {
-		fmt.Println("Error removing temporary corescripts directory:", err)
-		return
+		fail("Error removing temporary corescripts directory:", err)
 	}
 
 	// copy assets to server output dir
 	assetsDir, err := os.ReadDir(assetsPath)
 	if err != nil {
-		fmt.Println("Error reading assets directory:", err)
-		return
+		fail("Error reading assets directory:", err)
 	}
 
 	for _, entry := range assetsDir {
@@ -257,13 +248,11 @@ func main() {
 
 		data, err := os.ReadFile(in)
 		if err != nil {
-			fmt.Println("Error reading asset:", err)
-			return
+			fail("Error reading asset:", err)
 		}
 
 		if err = os.WriteFile(out, data, 0o644); err != nil {
-			fmt.Println("Error writing asset:", err)
-			return
+			fail("Error writing asset:", err)
 		}
 	}
 

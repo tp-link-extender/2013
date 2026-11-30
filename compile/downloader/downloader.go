@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"strconv"
 )
 
 type ApiResponse struct {
@@ -27,14 +28,20 @@ func main() {
 	}
 
 	id := os.Args[1]
+
+	// the id is used in the request path and the output filename, so only accept a plain number
+	if _, err := strconv.ParseInt(id, 10, 64); err != nil {
+		fmt.Println("error: asset id must be a number")
+		return
+	}
+
 	req, err := http.NewRequest("GET", "https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, nil)
-
-	req.Header.Add("x-api-key", key)
-
 	if err != nil {
 		fmt.Println("error creating request:", err)
 		return
 	}
+
+	req.Header.Add("x-api-key", key)
 
 	var client http.Client
 
@@ -43,6 +50,8 @@ func main() {
 		fmt.Println("error fetching asset:", err)
 		return
 	}
+
+	defer res.Body.Close()
 
 	if res.StatusCode != 200 {
 		fmt.Println("error fetching asset: status", res.StatusCode)

@@ -12,11 +12,13 @@ return function()
 		table.insert(Bin, Item)
 	end, function()
 		for _, Item in ipairs(Bin) do
-			if typeof(Item) == "Instance" then
+			local ItemType = typeof(Item)
+
+			if ItemType == "Instance" then
 				(Item :: Instance):Destroy()
-			elseif typeof(Item) == "RBXScriptConnection" then
+			elseif ItemType == "RBXScriptConnection" then
 				(Item :: RBXScriptConnection):disconnect()
-			elseif typeof(Item) == "function" then
+			elseif ItemType == "function" then
 				Spawn(Item :: () -> ...any)
 			end
 		end

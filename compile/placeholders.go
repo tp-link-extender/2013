@@ -12,8 +12,7 @@ var placeholder = regexp.MustCompile(`^_([A-Z][A-Z0-9_]*)$`)
 var luaGlobals = []string{"G", "VERSION"}
 
 // placeholders returns the names, without their underscore, of the placeholders a loadscript needs a value for.
-// Placeholders in comments are left alone by the Site, so they aren't counted. Those in strings are, as the Site
-// replaces them, and so are Lua's own globals excluded.
+// Placeholders in comments are left alone by the Site, so they aren't counted. Those in strings are, as the Site replaces them, and so are Lua's own globals excluded.
 func placeholders(src string) []string {
 	var names []string
 	record := func(word string) {

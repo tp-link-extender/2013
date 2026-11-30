@@ -7,8 +7,7 @@ import (
 	"path/filepath"
 )
 
-// writeManifest records the placeholders of each compiled loadscript, keyed by its name without extension,
-// so the Site can check that its values match the templates. It reads the compiled output, as that's what the Site loads.
+// writeManifest records the placeholders of each compiled loadscript, keyed by its name without extension, so the Site can check that its values match the templates. It reads the compiled output, as that's what the Site loads.
 func writeManifest(loads []Script, path string) error {
 	manifest := make(map[string][]string, len(loads))
 	for _, s := range loads {

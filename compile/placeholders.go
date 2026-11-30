@@ -34,6 +34,14 @@ func isWordByte(b byte) bool {
 	return b == '_' || b >= '0' && b <= '9' || b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z'
 }
 
+func wordEnd(src string, i int) int {
+	for i < len(src) && isWordByte(src[i]) {
+		i++
+	}
+
+	return i
+}
+
 // longBracketAt reports whether a long bracket such as [[ or [==[ opens at i, and the equals signs it uses
 func longBracketAt(src string, i int) (string, bool) {
 	if i >= len(src) || src[i] != '[' {
@@ -71,11 +79,7 @@ func scanLong(src string, i int, record func(string)) int {
 			return i + len(closing)
 		case isWordByte(src[i]):
 			start := i
-
-			for i < len(src) && isWordByte(src[i]) {
-				i++
-			}
-
+			i = wordEnd(src, i)
 			record(src[start:i])
 		default:
 			i++
@@ -98,11 +102,7 @@ func scanQuoted(src string, i int, record func(string)) int {
 			return i + 1
 		case isWordByte(src[i]):
 			start := i
-
-			for i < len(src) && isWordByte(src[i]) {
-				i++
-			}
-
+			i = wordEnd(src, i)
 			record(src[start:i])
 		default:
 			i++
@@ -151,11 +151,7 @@ func placeholders(src string) []string {
 			i = scanLong(src, i, record)
 		case isWordByte(src[i]):
 			start := i
-
-			for i < len(src) && isWordByte(src[i]) {
-				i++
-			}
-
+			i = wordEnd(src, i)
 			record(src[start:i])
 		default:
 			i++

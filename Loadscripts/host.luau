@@ -121,7 +121,8 @@ delay(0, function()
 	inactivityHandler()
 
 	Players.PlayerRemoving:connect(function(child)
-		if #Players:GetChildren() == 0 then
+		-- the leaving player is still counted during PlayerRemoving
+		if #Players:GetPlayers() > 1 then
 			return
 		end
 

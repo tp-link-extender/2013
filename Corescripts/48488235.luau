@@ -1091,12 +1091,14 @@ end
 --]]
 local function OnFriendButtonSelect()
 	local friendStatus = GetFriendStatus(SelectedPlayer)
-	if friendStatus == Enum.FriendStatus.Friend then
+	if
+		friendStatus == Enum.FriendStatus.Friend
+		or friendStatus == Enum.FriendStatus.FriendRequestSent
+	then
 		LocalPlayer:RevokeFriendship(SelectedPlayer)
 	elseif
 		friendStatus == Enum.FriendStatus.Unknown
 		or friendStatus == Enum.FriendStatus.NotFriend
-		or friendStatus == Enum.FriendStatus.FriendRequestSent
 		or friendStatus == Enum.FriendStatus.FriendRequestReceived
 	then
 		LocalPlayer:RequestFriendship(SelectedPlayer)

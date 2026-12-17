@@ -133,7 +133,6 @@ local insertButtonCons = {}
 local recentPartStackCons = {}
 
 local Mouse = nil
-local currSetPage = 1
 
 local mode = 0 -- 0 = main dialog, 1 = stamper, 2 = eyedropper
 
@@ -145,10 +144,11 @@ local currStampGui = nil
 
 local maxRecentParts = 4
 for i = 1, maxRecentParts do
-	recentPartStack[i] = {AssetNameValue,AssetIdValue,InsertFrameButtonImage}
-	recentPartStack[i].AssetNameValue = ""
-	recentPartStack[i].AssetIdValue = ""
-	recentPartStack[i].InsertFrameButtonImage = ""
+	recentPartStack[i] = {
+		AssetNameValue = "",
+		AssetIdValue = "",
+		InsertFrameButtonImage = "",
+	}
 end
 ----------------------------------------------------------------------------------------
 

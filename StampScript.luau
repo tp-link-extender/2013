@@ -269,11 +269,6 @@ local function getPlayer()
 end
 
 local function beginInsertDecal(decal)
-	Data.Stamp.DecalSelection = Instance.new "SurfaceSelection"
-	Data.Stamp.DecalSelection.Color = BrickColor.new "Bright orange"
-	Data.Stamp.DecalSelection.archivable = false
-	Data.Stamp.DecalSelection.Parent = getPlayer().PlayerGui
-
 	--Save the decal in our Lua code for later use
 	Data.Stamp.Decal = decal
 	Data.Stamp.Decal.Parent = nil
@@ -1507,18 +1502,6 @@ local function onInsertMouseMove()
 				return
 			end
 
-			local blockingParts = workspace:FindPartsInRegion3(
-				Region3.new(
-					minBB + insertBoundingBoxOverlapVector,
-					maxBB - insertBoundingBoxOverlapVector
-				),
-				currentSelection,
-				100
-			)
-			for b = 1, #blockingParts do
-				-- put code back here if we want to prevent stamper from dragging ghost parts into other stamped models (once Region3 fix goes out)
-			end
-
 			positionPartsAtCFrame3(Data.Stamp.CurrentParts[1], targetCFrame)
 			lastTargetCFrame = targetCFrame -- successful positioning, so update 'dat cframe
 			if
@@ -2231,7 +2214,11 @@ local function onInsertMouseButton1Up()
 									end
 								end
 
-								stepVect[1] = stepVect[1] + incrementVect[1]
+								if incrementVect[1] then
+									stepVect[1] = stepVect[1] + incrementVect[1]
+								else
+									stepVect[1] = Vector3.new(1, 0, 0)
+								end
 							end
 							if incrementVect[2] then
 								while
@@ -2469,7 +2456,6 @@ local function onInsertMouseButton1Up()
 	end
 	Data.Stamp.DisabledScripts = nil
 	Data.Stamp.Dragger = nil
-	Data.Stamp.CurrentParts.Parent = nil
 	Data.Stamp.CurrentParts = nil
 
 	Data.Stamp.MouseLock = false
@@ -2536,14 +2522,8 @@ local function cancelAssetPlacement()
 		for index, object in pairs(Data.Stamp.CurrentParts) do
 			object.Parent = nil
 		end
-
-		Data.Stamp.CurrentParts.Parent = nil
 	end
 
-	if Data.Stamp.DecalSelection then
-		Data.Stamp.DecalSelection:Remove()
-		Data.Stamp.DecalSelection = nil
-	end
 	if Data.Stamp.Decal then
 		Data.Stamp.Decal:Remove()
 		Data.Stamp.Decal = nil
@@ -2556,15 +2536,16 @@ local function cancelAssetPlacement()
 end
 
 local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
+	guiScriptIsLoadingSomething = true
+
 	-- trying to stop assets, gone back to Main Stamp Dialog
 	if assetId == 0 then
-		guiScriptIsLoadingSomething = true
 		cancelAssetPlacement()
+		guiScriptIsLoadingSomething = false
 		return
 	end
 
 	if assetId < 0 then
-		guiScriptIsLoadingSomething = true
 		cancelAssetPlacement()
 		setupDraggableClone()
 		wait() -- need this so onInsertMouseMove() can sync up with setupDraggableClone()
@@ -2624,16 +2605,19 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 			root:Remove()
 		end)
 		signalInsertComplete "Main"
+		guiScriptIsLoadingSomething = false
 		return
 	end
 
 	if not root then -- Got root?
 		signalInsertComplete "Main"
+		guiScriptIsLoadingSomething = false
 		return
 	end
 
 	if not root:IsA "Model" then
 		signalInsertComplete "Main"
+		guiScriptIsLoadingSomething = false
 		return
 	end
 
@@ -2641,6 +2625,7 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 	if #instances == 0 then
 		root:Remove()
 		signalInsertComplete "Main"
+		guiScriptIsLoadingSomething = false
 		return
 	end
 
@@ -2659,6 +2644,7 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 			beginInsertDecal(instance)
 			root:Remove()
 			signalInsertComplete "Main"
+			guiScriptIsLoadingSomething = false
 			return
 		elseif instance:IsA "Team" then
 			instance.Parent = Teams
@@ -2676,6 +2662,7 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 			end
 			instance.Parent = Lighting
 			signalInsertComplete "Main"
+			guiScriptIsLoadingSomething = false
 			return
 		end
 	end
@@ -2683,6 +2670,7 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 	if #root:GetChildren() == 0 then
 		root:Remove()
 		signalInsertComplete "Main"
+		guiScriptIsLoadingSomething = false
 		return
 	end
 
@@ -2696,16 +2684,24 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 end
 
 local function canEyeDropperObject(part)
+	if not part or not part.Parent or not part:IsA "BasePart" then
+		return false
+	end
+
 	local stamperTag = part.Parent:FindFirstChild "RobloxStamper"
 	if stamperTag == nil then
 		stamperTag = part:FindFirstChild "RobloxStamper"
 	end
 
-	return part
-		and not part.Locked
-		and part:IsA "BasePart"
-		and (part.Position - Tool.Parent.Head.Position).Magnitude < 60
-		and stamperTag
+	local character = Tool.Parent
+	local head = character and character:FindFirstChild "Head"
+	if not head then
+		return false
+	end
+
+	return not part.Locked
+		and (part.Position - head.Position).Magnitude < 60
+		and stamperTag ~= nil
 end
 
 local function isOnGrid(partOrModel)
@@ -3295,8 +3291,11 @@ local function onEquippedLocal(newMouse)
 	end
 
 	-- used to move object when walking
-	cameraChangeCon = game.Players.LocalPlayer.Character.Humanoid.Running:connect(
-		function(speed)
+	local localPlayer = game.Players.LocalPlayer
+	local character = localPlayer and localPlayer.Character
+	local humanoid = character and character:FindFirstChild "Humanoid"
+	if humanoid then
+		cameraChangeCon = humanoid.Running:connect(function(speed)
 			if speed > 0 then
 				walking = true
 				while walking and cameraChangeCon do
@@ -3306,8 +3305,8 @@ local function onEquippedLocal(newMouse)
 			else
 				walking = false
 			end
-		end
-	)
+		end)
+	end
 	if Mouse then
 		mouseMoveCon = newMouse.Move:connect(onInsertMouseMove)
 		mouseButton1DownCon =

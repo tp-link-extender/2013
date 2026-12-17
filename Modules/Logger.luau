@@ -1,7 +1,9 @@
+local getPermissionLevel = require "./Permission"
+
 local logEvent
 
 return function(...: string)
-	if game.Players.LocalPlayer.Name ~= "Heliodex" then -- hehuhuhuehuehe
+	if not game.Players.LocalPlayer or getPermissionLevel() < 5 then
 		return
 	end
 

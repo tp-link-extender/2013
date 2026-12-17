@@ -7,6 +7,7 @@ local RunService = game:GetService "RunService"
 local MaxLength = 35
 
 local New = require("../Modules/New").New
+local getPermissionLevel = require "../Modules/Permission"
 
 local logEvent: BindableEvent
 
@@ -257,7 +258,7 @@ function utility.exit()
 	debug:Destroy()
 end
 
-if not Players.LocalPlayer or Players.LocalPlayer.Name ~= "Heliodex" then -- Don't show the debug console for anyone but me
+if not Players.LocalPlayer or getPermissionLevel() < 5 then -- Don't show the debug console to non-administrators
 	return
 end
 

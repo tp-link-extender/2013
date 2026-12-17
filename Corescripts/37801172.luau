@@ -6,8 +6,10 @@ local CoreGui = game:GetService "CoreGui"
 local Players = game:GetService "Players"
 local ScriptContext = game:GetService "ScriptContext"
 
-if Players.LocalPlayer and Players.LocalPlayer.Name == "Heliodex" then
-	-- Don't show the debug console for anyone but me
+local getPermissionLevel = require "../Modules/Permission"
+
+if Players.LocalPlayer and getPermissionLevel() >= 5 then
+	-- Only show the debug console to administrators
 	ScriptContext:AddCoreScript(
 		20000001,
 		ScriptContext,

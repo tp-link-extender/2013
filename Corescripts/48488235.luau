@@ -4,8 +4,6 @@ print "[Mercury]: Loaded corescript 48488235"
 
 local ContentProvider = game:GetService "ContentProvider"
 local GuiService = game:GetService "GuiService"
-local PersonalServerService =
-	game:GetService "PersonalServerService" :: PersonalServerService
 local Players = game:GetService "Players"
 local RunService = game:GetService "RunService"
 local StarterGui = game:GetService "StarterGui"
@@ -748,21 +746,6 @@ local Abuses = {
 }
 local UpdateAbuseFunction, AbuseDropDown
 
-local PrivilegeLevel = {
-	Owner = 255,
-	Admin = 240,
-	Member = 128,
-	Visitor = 10,
-	Banned = 0,
-}
-
--- local IsPersonalServer = workspace:FindFirstChild "PSVariable"
-
--- workspace.ChildAdded:connect(function(nchild)
--- 	if nchild.Name == "PSVariable" and nchild:IsA "BoolValue" then
--- 		IsPersonalServer = true
--- 	end
--- end)
 -------------------------------
 -- Static Functions
 -------------------------------
@@ -843,102 +826,6 @@ local function WaitForClick(frameParent, polledFunction, exitFunction)
 	BigButton.Visible = true
 	BigButton.Active = true
 	BigButton.Parent = frameParent
-end
-
----------------------------
---Personal Server Handling
----------------------------
---[[
-	returns privilege level based on integer rank
-	Note: these privilege levels seem completely arbitrary, but no documentation exists
-	this is all from the old player list, really weird
-	@Args:
-	rank	Integer rank value for player
-	@Return		Normalized integer value for rank?
---]]
--- function GetPrivilegeType(rank)
--- 	if rank <= PrivilegeLevel.Banned then
--- 		return PrivilegeLevel.Banned
--- 	elseif rank <= PrivilegeLevel.Visitor then
--- 		return PrivilegeLevel.Visitor
--- 	elseif rank <= PrivilegeLevel.Member then
--- 		return PrivilegeLevel.Member
--- 	elseif rank <= PrivilegeLevel.Admin then
--- 		return PrivilegeLevel.Admin
--- 	else
--- 		return PrivilegeLevel.Owner
--- 	end
--- end
-
---[[
-	gives a player a new privilage rank
-	Note: Very odd that I have to use loops with this instead of directly setting the rank
-	but no documentation for personal server service exists
-	@Args:
-	player		player to change rank of
-	nrank		new integer rank to give player
---]]
-local function SetPrivilegeRank(player: Player, nrank: number)
-	while player.PersonalServerRank < nrank do
-		PersonalServerService:Promote(player)
-	end
-	while player.PersonalServerRank > nrank do
-		PersonalServerService:Demote(player)
-	end
-end
-
---[[
-	Highlights current rank of this player in the popup menu
-	@Args:
-	player		Player to check for rank on
---]]
-local function HighlightMyRank(
-	player,
-	BanPlayerButton,
-	VisitorButton,
-	MemberButton,
-	AdminButton
-)
-	BanPlayerButton.Image = path "asset?id=" .. Images.LightPopupMid
-	VisitorButton.Image = path "asset?id=" .. Images.DarkPopupMid
-	MemberButton.Image = path "asset?id=" .. Images.LightPopupMid
-	AdminButton.Image = path "asset?id=" .. Images.DarkPopupBottom
-
-	local rank = player.PersonalServerRank
-	if rank <= PrivilegeLevel.Banned then
-		BanPlayerButton.Image = path "asset?id=" .. Images.LightBluePopupMid
-	elseif rank <= PrivilegeLevel.Visitor then
-		VisitorButton.Image = path "asset?id=" .. Images.DarkBluePopupMid
-	elseif rank <= PrivilegeLevel.Member then
-		MemberButton.Image = path "asset?id=" .. Images.LightBluePopupMid
-	elseif rank <= PrivilegeLevel.Admin then
-		AdminButton.Image = path "asset?id=" .. Images.DarkBluePopupBottom
-	end
-end
-
---[[
-	called when player selects new privilege level from popup menu
-	@Args:
-	player		player to set privileges on
-	nlevel		new privilege level for this player
---]]
-local function OnPrivilegeLevelSelect(
-	player,
-	nlevel,
-	BanPlayerButton,
-	VisitorButton,
-	MemberButton,
-	AdminButton
-)
-	log "setting privilege level"
-	SetPrivilegeRank(player, nlevel)
-	HighlightMyRank(
-		player,
-		BanPlayerButton,
-		VisitorButton,
-		MemberButton,
-		AdminButton
-	)
 end
 
 --------------------------
@@ -2227,15 +2114,8 @@ local function InitMovingPanel(entry, player)
 		Parent = PopUpClipFrame,
 	}
 
-	local nextIndex = 2
 	local friendStatus = GetFriendStatus(player)
 	log(tostring(friendStatus))
-	local showRankMenu = false
-	-- IsPersonalServer
-	-- and LocalPlayer.PersonalServerRank >= PrivilegeLevel.Admin
-	-- and LocalPlayer.PersonalServerRank
-	-- 	> SelectedPlayer.PersonalServerRank
-
 	local ReportPlayerButton = MakePopupButton(PopUpPanel, "Report Player", 0)
 	ReportPlayerButton.MouseButton1Click:connect(function()
 		OpenAbuseDialog()
@@ -2244,7 +2124,6 @@ local function InitMovingPanel(entry, player)
 		PopUpPanel,
 		"Friend",
 		1,
-		-- not showRankMenu and
 		friendStatus ~= Enum.FriendStatus.FriendRequestReceived
 	)
 	FriendPlayerButton.MouseButton1Click:connect(OnFriendButtonSelect)
@@ -2261,68 +2140,8 @@ local function InitMovingPanel(entry, player)
 	elseif friendStatus == Enum.FriendStatus.FriendRequestReceived then
 		FriendPlayerButton:FindFirstChild("ButtonText").Text = "Accept Friend"
 		local FriendRefuseButton =
-			MakePopupButton(PopUpPanel, "Decline Friend", 2, not showRankMenu)
+			MakePopupButton(PopUpPanel, "Decline Friend", 2, true)
 		FriendRefuseButton.MouseButton1Click:connect(OnFriendRefuseButtonSelect)
-		nextIndex += 1
-	end
-
-	if showRankMenu then
-		local BanPlayerButton = MakePopupButton(PopUpPanel, "Ban", nextIndex)
-		local VisitorButton =
-			MakePopupButton(PopUpPanel, "Visitor", nextIndex + 1)
-		local MemberButton =
-			MakePopupButton(PopUpPanel, "Member", nextIndex + 2)
-		local AdminButton =
-			MakePopupButton(PopUpPanel, "Admin", nextIndex + 3, true)
-
-		BanPlayerButton.MouseButton1Click:connect(function()
-			OnPrivilegeLevelSelect(
-				player,
-				PrivilegeLevel.Banned,
-				BanPlayerButton,
-				VisitorButton,
-				MemberButton,
-				AdminButton
-			)
-		end)
-		VisitorButton.MouseButton1Click:connect(function()
-			OnPrivilegeLevelSelect(
-				player,
-				PrivilegeLevel.Visitor,
-				BanPlayerButton,
-				VisitorButton,
-				MemberButton,
-				AdminButton
-			)
-		end)
-		MemberButton.MouseButton1Click:connect(function()
-			OnPrivilegeLevelSelect(
-				player,
-				PrivilegeLevel.Member,
-				BanPlayerButton,
-				VisitorButton,
-				MemberButton,
-				AdminButton
-			)
-		end)
-		AdminButton.MouseButton1Click:connect(function()
-			OnPrivilegeLevelSelect(
-				player,
-				PrivilegeLevel.Admin,
-				BanPlayerButton,
-				VisitorButton,
-				MemberButton,
-				AdminButton
-			)
-		end)
-
-		HighlightMyRank(
-			SelectedPlayer,
-			BanPlayerButton,
-			VisitorButton,
-			MemberButton,
-			AdminButton
-		)
 	end
 
 	PopUpPanel:TweenPosition(
@@ -3393,7 +3212,3 @@ Players.ChildAdded:connect(PlayersChildAdded)
 InitReportAbuse()
 AreNamesExpanded.Value = true
 BaseUpdate()
-
--- UGGGLY, find a better way later
--- wait(2)
--- IsPersonalServer = workspace:FindFirstChild "PSVariable"

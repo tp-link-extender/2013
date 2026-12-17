@@ -3857,16 +3857,12 @@ function RbxGui.CreateTerrainMaterialSelector(size, position)
 
 		local matName = EnumMaterialNames[newMaterialType]
 			or MaterialNames[newMaterialType]
+		if not matName then
+			return
+		end
 		local buttons = scrollFrame:GetChildren()
 		for i = 1, #buttons do
-			if
-				(
-					buttons[i].Name == "Plastic (blue)"
-					and matName == "Plastic (blue)"
-				)
-				or (buttons[i].Name == "Plastic (red)" and matName == "Plastic (red)")
-				or string.find(buttons[i].Name, matName)
-			then
+			if string.find(buttons[i].Name, matName, 1, true) then
 				goToNewMaterial(buttons[i], matName)
 				return
 			end

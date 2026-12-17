@@ -124,10 +124,10 @@ function utility.printTable(t: { [any]: any }, max: number?)
 	local len = 0
 
 	for k, v in pairs(t) do
-		len += 1
 		Fire(len < num, tostring(k) .. " = " .. tostring(v))
+		len += 1
 	end
-	if len >= num then
+	if len > num then
 		logEvent:Fire("... and " .. tostring(len - num) .. " more")
 	end
 end

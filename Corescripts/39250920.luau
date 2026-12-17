@@ -349,6 +349,9 @@ local function selectChoice(choice)
 			getChatColor(currentTone())
 		)
 		wait(1)
+		if not currentConversationDialog then
+			return -- the dialog timed out or was walked away from while waiting
+		end
 		currentConversationDialog:SignalDialogChoiceSelected(
 			player,
 			dialogChoice

@@ -32,6 +32,7 @@ local Mouse
 local mouseMoveCon
 local mouseButton1DownCon
 local mouseButton1UpCon
+local keyDownCon
 local cameraChangeCon
 
 local walking = false
@@ -3312,7 +3313,7 @@ local function onEquippedLocal(newMouse)
 		mouseButton1DownCon =
 			newMouse.Button1Down:connect(onInsertMouseButton1Down)
 		mouseButton1UpCon = newMouse.Button1Up:connect(onInsertMouseButton1Up)
-		newMouse.KeyDown:connect(onInsertKeyDown)
+		keyDownCon = newMouse.KeyDown:connect(onInsertKeyDown)
 	end
 
 	if isRestricted then
@@ -3363,6 +3364,19 @@ local function onUnequipped()
 	end
 	if mouseButton1UpCon then
 		mouseButton1UpCon:disconnect()
+		mouseButton1UpCon = nil
+	end
+	if keyDownCon then
+		keyDownCon:disconnect()
+		keyDownCon = nil
+	end
+	if eyeDropperConnection then
+		eyeDropperConnection:disconnect()
+		eyeDropperConnection = nil
+	end
+	if eyeDropperMoveConnection then
+		eyeDropperMoveConnection:disconnect()
+		eyeDropperMoveConnection = nil
 	end
 	if cameraChangeCon then
 		cameraChangeCon:disconnect()

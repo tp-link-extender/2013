@@ -83,7 +83,13 @@ end
 
 local function createSettingsButtonTip(parent)
 	if parent == nil then
+		if not bottomLeftControl then
+			return
+		end
 		parent = bottomLeftControl:FindFirstChild "SettingsButton"
+		if parent == nil then
+			return
+		end
 	end
 
 	local toolTip = Hydrate(frameTip:Clone()) {
@@ -100,44 +106,48 @@ wait(5) -- make sure we are loaded in, won't need tool tips for first 5 seconds 
 
 ---------------- set up Bottom Left Tool Tips -------------------------
 
-local bottomLeftChildren = bottomLeftControl:GetChildren()
+if bottomLeftControl then
+	local bottomLeftChildren = bottomLeftControl:GetChildren()
 
-for i = 1, #bottomLeftChildren do
-	if bottomLeftChildren[i].Name == "Exit" then
-		local exitTip = Hydrate(frameTip:Clone()) {
-			RobloxLocked = true,
-			Text = "Leave Place",
-			Position = UDim2.new(0, 0, -1, 0),
-			Size = UDim2.new(1, 0, 1, 0),
-			Parent = bottomLeftChildren[i],
-		}
+	for i = 1, #bottomLeftChildren do
+		if bottomLeftChildren[i].Name == "Exit" then
+			local exitTip = Hydrate(frameTip:Clone()) {
+				RobloxLocked = true,
+				Text = "Leave Place",
+				Position = UDim2.new(0, 0, -1, 0),
+				Size = UDim2.new(1, 0, 1, 0),
+				Parent = bottomLeftChildren[i],
+			}
 
-		setUpListeners(exitTip)
-	elseif bottomLeftChildren[i].Name == "SettingsButton" then
-		createSettingsButtonTip(bottomLeftChildren[i])
+			setUpListeners(exitTip)
+		elseif bottomLeftChildren[i].Name == "SettingsButton" then
+			createSettingsButtonTip(bottomLeftChildren[i])
+		end
 	end
 end
 
 ---------------- set up Bottom Right Tool Tips -------------------------
 
-local bottomRightChildren = bottomRightControl:GetChildren()
+if bottomRightControl then
+	local bottomRightChildren = bottomRightControl:GetChildren()
 
-for i = 1, #bottomRightChildren do
-	if bottomRightChildren[i].Name:find "Camera" ~= nil then
-		local cameraTip = Hydrate(frameTip:Clone()) {
-			RobloxLocked = true,
-			Text = "Camera View",
-			Size = UDim2.new(2, 0, 1.25, 0),
-		}
+	for i = 1, #bottomRightChildren do
+		if bottomRightChildren[i].Name:find "Camera" ~= nil then
+			local cameraTip = Hydrate(frameTip:Clone()) {
+				RobloxLocked = true,
+				Text = "Camera View",
+				Size = UDim2.new(2, 0, 1.25, 0),
+			}
 
-		if bottomRightChildren[i].Name:find "Zoom" then
-			cameraTip.Position = UDim2.new(-1, 0, -1.5)
-		else
-			cameraTip.Position = UDim2.new(0, 0, -1.5, 0)
+			if bottomRightChildren[i].Name:find "Zoom" then
+				cameraTip.Position = UDim2.new(-1, 0, -1.5)
+			else
+				cameraTip.Position = UDim2.new(0, 0, -1.5, 0)
+			end
+
+			cameraTip.Parent = bottomRightChildren[i]
+
+			setUpListeners(cameraTip)
 		end
-
-		cameraTip.Parent = bottomRightChildren[i]
-
-		setUpListeners(cameraTip)
 	end
 end

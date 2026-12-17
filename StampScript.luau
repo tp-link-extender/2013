@@ -2658,8 +2658,7 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 			--We should do the same (probably)
 			beginInsertDecal(instance)
 			root:Remove()
-
-			Window.Stamp.Frame.Visible = true
+			signalInsertComplete "Main"
 			return
 		elseif instance:IsA "Team" then
 			instance.Parent = Teams
@@ -2676,6 +2675,7 @@ local function beginInsertAssetStamp(assetName, assetId, image, stampMode)
 				end
 			end
 			instance.Parent = Lighting
+			signalInsertComplete "Main"
 			return
 		end
 	end

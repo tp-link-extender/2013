@@ -17,13 +17,14 @@ return function(
 	player:LoadCharacter(false)
 
 	-- Raise up the character's arm if they have gear.
-	local backpack = player:WaitForChild "Backpack" :: Backpack
+	-- FindFirstChild, not WaitForChild: LoadCharacter is synchronous, and waiting on a missing Backpack would hang the render forever without pinging back
+	local backpack = player:FindFirstChild "Backpack"
 	local character = player.Character
 	if not character then
 		return nil, nil
 	end
 
-	local gear = backpack:GetChildren()[1]
+	local gear = backpack and backpack:GetChildren()[1]
 	if not gear then
 		return character, nil
 	end

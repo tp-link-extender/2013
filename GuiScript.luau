@@ -126,6 +126,7 @@ local setsPrevPageCon = nil
 local insertPanelCloseCon = nil
 local minimizeCon = nil
 local restoreCon = nil
+local keyDownCon = nil
 local setButtonCons = {}
 local insertButtonCons = {}
 local recentPartStackCons = {}
@@ -939,7 +940,8 @@ function onEquippedLocal(mouse)
 		Data.FullyLoaded = true
 	end
 
-	Mouse.KeyDown:connect(onInsertKeyDown)
+	killConnection(keyDownCon)
+	keyDownCon = Mouse.KeyDown:connect(onInsertKeyDown)
 end
 
 
@@ -954,6 +956,8 @@ function onUnequippedLocal()
 		Data.Loading.Cancelled = true
 	end)
 	CancelDuringLoad = true
+	killConnection(keyDownCon)
+	keyDownCon = nil
 end
 
 

@@ -231,18 +231,6 @@ function Chat:ScrollQueue(value)
 					and type(label) == "userdata" -- until i figure out what's going on
 					and (label:IsA "TextLabel" or label:IsA "TextButton")
 				then
-					print(
-						"scrolling",
-						value,
-						"|",
-						Previous,
-						"|",
-						Previous and Previous.message or "none",
-						"|",
-						Next,
-						"|",
-						Next and Next.message or "none"
-					)
 					-- if value > 0 and Previous and Previous.Message then
 					-- 	-- label.Position = previous.Message.Position
 					-- 	label.Position += UDim2.new(0, 0, 1, 0)
@@ -258,7 +246,6 @@ end
 
 -- Handles the rendering of the text objects in their appropriate places
 function Chat:UpdateQueue(field, diff)
-	print "Updating queue"
 	-- Have to do some sort of correction here
 	for i = #self.MessageQueue, 1, -1 do
 		if self.MessageQueue[i] then
@@ -775,7 +762,7 @@ end
 
 function Input:Initialize()
 	self.Mouse.WheelBackward:connect(function()
-		Input:ApplySpeed(self.Configuration.DefaultSpeed)
+		Input:ApplySpeed(-self.Configuration.DefaultSpeed)
 	end)
 
 	self.Mouse.WheelForward:connect(function()
@@ -878,7 +865,12 @@ function Chat:CoreGuiChanged(coreGuiType, enabled)
 
 	if self.ChatBar then
 		self.ChatBar.Visible = enabled
-		GuiService:SetGlobalGuiInset(0, 0, 0, enabled and 20 or 0)
+		local ok = pcall(function()
+			GuiService:SetGlobalGuiInset(0, 0, 0, enabled and 20 or 0)
+		end)
+		if not ok then
+			GuiService:SetGlobalSizeOffsetPixel(0, enabled and -20 or 0)
+		end
 	end
 end
 

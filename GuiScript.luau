@@ -359,8 +359,8 @@ function setSetIndex(dataOffset)
 		currStampGui.InsertPanel.PagingControls.PageText.Text = tostring(currPage) .. "/" .. tostring(numOfPages)
 		currStampGui.InsertPanel.PagingControls.PageText.Visible = (numOfPages > 1)
 
-      currStampGui.InsertPanel.PagingControls.PreviousPageButton.Visible = (numOfPages > 1) and dataOffset > 1
-		currStampGui.InsertPanel.PagingControls.NextPageButton.Visible = (numOfPages > 1) and ((dataOffset - 1) + PageSize) < (#contents)
+      currStampGui.InsertPanel.PagingControls.PreviousPageButton.Visible = (numOfPages > 1) and dataOffset > 0
+		currStampGui.InsertPanel.PagingControls.NextPageButton.Visible = (numOfPages > 1) and (dataOffset + PageSize) < (#contents)
 
 		-- remove our buttons and their connections
 		for i = 1, #insertButtons do

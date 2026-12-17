@@ -1271,7 +1271,7 @@ local function UpdateHeaderNameSize()
 		while tHeader.TextBounds.x == 0 do
 			RunService.Heartbeat:wait()
 		end
-		while tHeader.TextBounds.x - NormalBounds.X.Offset > 1 do
+		while tHeader.TextBounds.x - NormalBounds.X.Offset > 1 and fSize > 1 do
 			fSize -= 1
 			tHeader.FontSize = FONT_SIZES[fSize]
 			wait(0.2)

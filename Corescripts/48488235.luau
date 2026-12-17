@@ -13,18 +13,13 @@ local News = require "../Modules/New"
 local New = News.New
 local Hydrate = News.Hydrate
 local log = require "../Modules/Logger"
+local getPermissionLevel = require "../Modules/Permission"
 local BaseUrl = require "../Modules/BaseUrl"
 local path = BaseUrl.path
 
 --------------------
 -- Super Util
 --------------------
-
-local ADMINS = {
-	taskmanager = 1,
-	heliodex = 1,
-	mercury = 1,
-}
 
 local Images = {
 	bottomDark = 94691904,
@@ -78,11 +73,12 @@ end
 	@Return: 			string of image asset
 --]]
 local function getMembershipTypeIcon(membershipType, playerName)
-	if ADMINS[string.lower(playerName)] ~= nil then
-		if ADMINS[string.lower(playerName)] == 1 then
-			return path "asset?id=6923330951"
-		end
-		return ADMINS[string.lower(playerName)]
+	if
+		Players.LocalPlayer
+		and playerName == Players.LocalPlayer.Name
+		and getPermissionLevel() >= 4
+	then
+		return path "asset?id=6923330951"
 	elseif membershipType == Enum.MembershipType.None then
 		return ""
 	elseif membershipType == Enum.MembershipType.BuildersClub then

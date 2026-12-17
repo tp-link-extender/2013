@@ -9,6 +9,7 @@ local RunService = game:GetService "RunService"
 
 local SafeChat = require "../Modules/Safechat.yml" -- THANK YOU DARKLUA
 local New = require("../Modules/New").New
+local getPermissionLevel = require "../Modules/Permission"
 local BaseUrl = require "../Modules/BaseUrl"
 local path = BaseUrl.path
 
@@ -144,8 +145,6 @@ local Chat = {
 
 	Messages_List = {},
 	MessageThread = nil,
-
-	Admins_List = { "taskmanager", "Heliodex", "tako" },
 
 	SafeChat_List = SafeChat,
 	CreateEnum("SafeChat", { "Level1", "Level2", "Level3" }),
@@ -525,10 +524,8 @@ function Chat:CreateMessage(cPlayer, message)
 	end
 	--end
 
-	for _, adminName in pairs(self.Admins_List) do
-		if string.lower(adminName) == string.lower(pName) then
-			mLabel.TextColor3 = self.Configuration.AdminMessageColor
-		end
+	if cPlayer and cPlayer == Player and getPermissionLevel() >= 4 then
+		mLabel.TextColor3 = self.Configuration.AdminMessageColor
 	end
 
 	pLabel.Visible = true

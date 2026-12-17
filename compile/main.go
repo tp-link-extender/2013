@@ -12,43 +12,57 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 )
 
 type Script struct {
 	entrypoint, output, config string // "lines" | "dense"
 }
 
-const (
-	assetsPath = "../Assets"
-	coresPath = "../Corescripts"
-	keyPath = "./PrivateKey.pem"
-	libsPath = "../Libraries"
-	loadsPath = "../Loadscripts"
-	outputPath = "../out"
-	coresTemp = outputPath + "/corescripts"
-	pluginsOutputPath = outputPath + "/plugins"
-	pluginsPath = "../Plugins"
-	renderPath = "../Render"
-	serverOutputPath = outputPath + "/server"
-	assetsOut = serverOutputPath + "/assets"
-	loadsOut = serverOutputPath + "/loadscripts"
+func repoSourceRoot() string {
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		fail("Error locating compiler source directory")
+	}
+	root := filepath.Dir(filepath.Dir(file))
+	if info, err := os.Stat(filepath.Join(root, "Corescripts")); err != nil || !info.IsDir() {
+		fail("Error locating repository root from", file)
+	}
+	return root
+}
+
+var (
+	repoRoot          = repoSourceRoot()
+	assetsPath        = filepath.Join(repoRoot, "Assets")
+	coresPath         = filepath.Join(repoRoot, "Corescripts")
+	keyPath           = filepath.Join(repoRoot, "compile", "PrivateKey.pem")
+	libsPath          = filepath.Join(repoRoot, "Libraries")
+	loadsPath         = filepath.Join(repoRoot, "Loadscripts")
+	outputPath        = filepath.Join(repoRoot, "out")
+	coresTemp         = filepath.Join(outputPath, "corescripts")
+	pluginsOutputPath = filepath.Join(outputPath, "plugins")
+	pluginsPath       = filepath.Join(repoRoot, "Plugins")
+	renderPath        = filepath.Join(repoRoot, "Render")
+	serverOutputPath  = filepath.Join(outputPath, "server")
+	assetsOut         = filepath.Join(serverOutputPath, "assets")
+	loadsOut          = filepath.Join(serverOutputPath, "loadscripts")
 )
 
 var libraries = []Script{
 	{
-		entrypoint: libsPath + "/Fusion/init.luau",
-		output: coresTemp + "/10000001.lua",
-		config: "dense",
+		entrypoint: filepath.Join(libsPath, "Fusion", "init.luau"),
+		output:     filepath.Join(coresTemp, "10000001.lua"),
+		config:     "dense",
 	},
 	{
-		entrypoint: libsPath + "/Red/init.luau",
-		output: coresTemp + "/10000002.lua",
-		config: "dense",
+		entrypoint: filepath.Join(libsPath, "Red", "init.luau"),
+		output:     filepath.Join(coresTemp, "10000002.lua"),
+		config:     "dense",
 	},
 	{
-		entrypoint: libsPath + "/Load.luau",
-		output: coresTemp + "/10000003.lua",
-		config: "dense",
+		entrypoint: filepath.Join(libsPath, "Load.luau"),
+		output:     filepath.Join(coresTemp, "10000003.lua"),
+		config:     "dense",
 	},
 }
 
@@ -61,8 +75,9 @@ func fail(args ...any) {
 func processScript(s Script) error {
 	fmt.Println("Processing", s.entrypoint, "to", s.output, "with config", s.config)
 
-	configPath := fmt.Sprintf("../%s.json5", s.config)
+	configPath := filepath.Join(repoRoot, s.config+".json5")
 	cmd := exec.Command("darklua", "process", "-c", configPath, s.entrypoint, s.output)
+	cmd.Dir = repoRoot
 
 	// include darklua's output, as its exit status alone doesn't say what went wrong
 	if out, err := cmd.CombinedOutput(); err != nil {
@@ -122,9 +137,9 @@ func readScripts(in, out string) ([]Script, error) {
 		n := entry.Name()
 		nameNoExt := trimExt(n)
 		scripts = append(scripts, Script{
-			entrypoint: in + "/" + entry.Name(),
-			output: out + "/" + nameNoExt + ".lua",
-			config: "dense",
+			entrypoint: filepath.Join(in, entry.Name()),
+			output:     filepath.Join(out, nameNoExt+".lua"),
+			config:     "dense",
 		})
 	}
 

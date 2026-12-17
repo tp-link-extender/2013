@@ -1012,6 +1012,7 @@ end
 
 
 function mruButtonClick(position)
+	if recentPartStack[position].AssetIdValue == "" then return end -- empty slot
 	if recentPartStack[position].AssetIdValue == insertAsset.AssetId.Value then return end -- already stamping part
 	-- get rid of old part
 	signalStamperScript("",0,"","",false)

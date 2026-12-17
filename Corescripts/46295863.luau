@@ -2524,33 +2524,28 @@ local function createReportAbuseDialog()
 end
 
 --Spawn a thread for the Save dialogs
-local isSaveDialogSupported = pcall(function()
-	-- local var = game.LocalSaveEnabled
+delay(0, function()
+	local saveDialogs = createSaveDialogs()
+	saveDialogs.Parent = gui
+
+	function game.RequestShutdown()
+		table.insert(centerDialogs, saveDialogs)
+		GuiService:AddCenterDialog(
+			saveDialogs,
+			Enum.CenterDialogType.QuitDialog,
+			--ShowFunction
+			function()
+				saveDialogs.Visible = true
+			end,
+			--HideFunction
+			function()
+				saveDialogs.Visible = false
+			end
+		)
+
+		return true
+	end
 end)
-if isSaveDialogSupported then
-	delay(0, function()
-		local saveDialogs = createSaveDialogs()
-		saveDialogs.Parent = gui
-
-		function game.RequestShutdown()
-			table.insert(centerDialogs, saveDialogs)
-			GuiService:AddCenterDialog(
-				saveDialogs,
-				Enum.CenterDialogType.QuitDialog,
-				--ShowFunction
-				function()
-					saveDialogs.Visible = true
-				end,
-				--HideFunction
-				function()
-					saveDialogs.Visible = false
-				end
-			)
-
-			return true
-		end
-	end)
-end
 
 --Spawn a thread for the Report Abuse dialogs
 delay(0, function()

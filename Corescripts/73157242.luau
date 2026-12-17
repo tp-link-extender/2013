@@ -1719,7 +1719,11 @@ function RbxStamper.SetupStamperDragger(
 		end
 
 		-- There wasn't a target (no part or terrain), so check for plane intersection.
-		if not (mouse.Target or GetTerrainForMouse(mouse)) or not stampData then
+		if
+			not (mouse.Target or GetTerrainForMouse(mouse))
+			or not stampData
+			or not stampData.CurrentParts
+		then
 			return
 		end
 
@@ -1728,7 +1732,6 @@ function RbxStamper.SetupStamperDragger(
 		configFound, targetCFrame, targetSurface =
 			findConfigAtMouseTarget(mouse, stampData)
 		if not configFound then
-			error "RbxStamper.DoStamperMouseMove No configFound, returning"
 			return
 		end
 
@@ -1935,8 +1938,6 @@ function RbxStamper.SetupStamperDragger(
 		end)
 		if not ok then
 			JointsService:ClearJoinAfterMoveJoints()
-			mouse = nil
-			error "Error: RbxStamper.DoStamperMouseMove Mouse is nil on second check"
 			return
 		end
 
@@ -1962,7 +1963,10 @@ function RbxStamper.SetupStamperDragger(
 	end
 
 	local function setupKeyListener(key, mouse)
-		if control and control.Paused then
+		if
+			(control and control.Paused)
+			or not (stampData and stampData.CurrentParts)
+		then
 			return
 		end -- don't do this if we have no stamp
 
@@ -2246,8 +2250,7 @@ function RbxStamper.SetupStamperDragger(
 			return false
 		end
 
-		if not stampData.Dragger then
-			error "Error: RbxStamper.DoStamperMouseUp: stampData.Dragger is nil"
+		if not (stampData and stampData.Dragger and stampData.CurrentParts) then
 			return false
 		end
 

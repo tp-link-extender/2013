@@ -1,7 +1,6 @@
 package main
 
 import (
-	_ "embed"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -16,15 +15,18 @@ type ApiResponse struct {
 
 const out = "../../Assets"
 
-//go:embed key
-var key string
-
 func main() {
 	fmt.Println("downloader lel")
 
 	if len(os.Args) < 2 {
 		fmt.Println("usage: <assetid>")
 		return
+	}
+
+	key := os.Getenv("OPEN_CLOUD_KEY")
+	if key == "" {
+		fmt.Fprintln(os.Stderr, "error: OPEN_CLOUD_KEY is not set")
+		os.Exit(1)
 	}
 
 	id := os.Args[1]

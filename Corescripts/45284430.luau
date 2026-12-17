@@ -119,6 +119,18 @@ local function setSliderPos(
 	steps: number
 )
 	local newStep = steps - 1 --otherwise we really get one more step than we want
+	if newStep <= 0 then
+		if sliderPosition.Value ~= 1 then
+			sliderPosition.Value = 1
+		end
+		slider.Position = UDim2.new(
+			0,
+			-slider.AbsoluteSize.X / 2,
+			slider.Position.Y.Scale,
+			slider.Position.Y.Offset
+		)
+		return
+	end
 	local relativePosX = math.min(
 		1,
 		math.max(0, (newAbsPosX - bar.AbsolutePosition.X) / bar.AbsoluteSize.X)
@@ -931,7 +943,10 @@ function RbxGui.CreateSlider(steps: number, width: number, position)
 	sliderPosition.Changed:connect(function(_)
 		sliderPosition.Value =
 			math.min(steps, math.max(1, sliderPosition.Value))
-		local relativePosX = (sliderPosition.Value - 1) / (steps - 1)
+		local relativePosX = 0
+		if steps > 1 then
+			relativePosX = (sliderPosition.Value - 1) / (steps - 1)
+		end
 		slider.Position = UDim2.new(
 			relativePosX,
 			-slider.AbsoluteSize.X / 2,
@@ -953,6 +968,13 @@ function RbxGui.CreateTrueScrollingFrame()
 
 	local dragCon: RBXScriptConnection?
 	local upCon: RBXScriptConnection?
+
+	local function disconnectUpCon()
+		if upCon then
+			upCon:disconnect()
+			upCon = nil
+		end
+	end
 
 	local internalChange = false
 
@@ -1219,20 +1241,22 @@ function RbxGui.CreateTrueScrollingFrame()
 			percentFrame = 1
 		end
 
-		local hiddenYAmount = (scrollingFrame.AbsoluteSize.Y - (highY - lowY))
-			* percentFrame
+		if highY and lowY then
+			local hiddenYAmount = (scrollingFrame.AbsoluteSize.Y - (highY - lowY))
+				* percentFrame
 
-		local guiChildren = scrollingFrame:GetChildren()
-		for i = 1, #guiChildren do
-			if guiChildren[i] ~= controlFrame then
-				guiChildren[i].Position = UDim2.new(
-					guiChildren[i].Position.X.Scale,
-					guiChildren[i].Position.X.Offset,
-					0,
-					math.ceil(guiChildren[i].AbsolutePosition.Y)
-						- math.ceil(lowY)
-						+ hiddenYAmount
-				)
+			local guiChildren = scrollingFrame:GetChildren()
+			for i = 1, #guiChildren do
+				if guiChildren[i] ~= controlFrame then
+					guiChildren[i].Position = UDim2.new(
+						guiChildren[i].Position.X.Scale,
+						guiChildren[i].Position.X.Offset,
+						0,
+						math.ceil(guiChildren[i].AbsolutePosition.Y)
+							- math.ceil(lowY)
+							+ hiddenYAmount
+					)
+				end
 			end
 		end
 
@@ -1257,10 +1281,7 @@ function RbxGui.CreateTrueScrollingFrame()
 				dragCon:disconnect()
 				dragCon = nil
 			end
-			if upCon then
-				upCon:disconnect()
-				upCon = nil
-			end
+			disconnectUpCon()
 			return
 		end
 
@@ -1361,15 +1382,17 @@ function RbxGui.CreateTrueScrollingFrame()
 		if scrollUpButton.Active then
 			scrollStamp = tick()
 			local current = scrollStamp
-			upCon = mouseDrag.MouseButton1Up:connect(function()
+			disconnectUpCon()
+			local scrollUpCon
+			scrollUpCon = mouseDrag.MouseButton1Up:connect(function()
 				scrollStamp = tick()
 				mouseDrag.Parent = nil
-				if upCon then
-					-- what's upcon
-					-- nothing much, you?
-					upCon:disconnect()
+				if upCon == scrollUpCon then
+					upCon = nil
 				end
+				scrollUpCon:disconnect()
 			end)
+			upCon = scrollUpCon
 			mouseDrag.Parent = getScreenGuiAncestor(scrollbar)
 			doScrollUp()
 			wait(0.2)
@@ -1433,10 +1456,7 @@ function RbxGui.CreateTrueScrollingFrame()
 				dragCon:disconnect()
 				dragCon = nil
 			end
-			if upCon then
-				upCon:disconnect()
-				upCon = nil
-			end
+			disconnectUpCon()
 			local reentrancyGuardMouseScroll = false
 			dragCon = mouseDrag.MouseMoved:connect(function(x2, y2)
 				if reentrancyGuardMouseScroll then
@@ -1449,12 +1469,19 @@ function RbxGui.CreateTrueScrollingFrame()
 				end
 				reentrancyGuardMouseScroll = false
 			end)
-			upCon = mouseDrag.MouseButton1Up:connect(function()
+			local scrollbarUpCon
+			scrollbarUpCon = mouseDrag.MouseButton1Up:connect(function()
 				mouseDrag.Parent = nil
-				dragCon:disconnect()
-				dragCon = nil
-				upCon:disconnect()
+				if dragCon then
+					dragCon:disconnect()
+					dragCon = nil
+				end
+				if upCon == scrollbarUpCon then
+					upCon = nil
+				end
+				scrollbarUpCon:disconnect()
 			end)
+			upCon = scrollbarUpCon
 			mouseDrag.Parent = getScreenGuiAncestor(scrollbar)
 		end
 	end)
@@ -1596,7 +1623,7 @@ function RbxGui.CreateScrollingFrame(orderList: { GuiObject }?, scrollStyle)
 	}
 
 	local style = "simple"
-	if scrollStyle and tostring(scrollStyle) then
+	if scrollStyle == "grid" or scrollStyle == "simple" then
 		style = scrollStyle
 	end
 
@@ -1940,7 +1967,7 @@ function RbxGui.CreateScrollingFrame(orderList: { GuiObject }?, scrollStyle)
 		end
 		reentrancyGuard = true
 		RunService.Heartbeat:wait()
-		local ok, err
+		local ok, err = true, nil
 		if style == "grid" then
 			ok, err = pcall(function()
 				layoutGridScrollBar()
@@ -3947,7 +3974,7 @@ function RbxGui.CreateLoadingFrame(name, size, position)
 		tweenAction,
 		tweenLength
 	)
-		if percent and type(percent) ~= "number" then
+		if percent == nil or type(percent) ~= "number" then
 			error(
 				`updateLoadingGuiPercent expects number as argument, got {type(
 					percent

@@ -927,7 +927,7 @@ function Chat:Initialize()
 	self.Frame.RobloxLocked = true
 	Chat:LockAllFields(self.Frame)
 	self.Frame.DescendantAdded:connect(function(descendant)
-		Chat:LockAllFields(descendant)
+		descendant.RobloxLocked = true
 	end)
 end
 

@@ -279,17 +279,6 @@ function getPlayer()
 	return game.Players:GetPlayerFromCharacter(script.Parent.Parent)
 end
 
-function getHumanoid()
-	local player = game.Players:GetPlayerFromCharacter(script.Parent.Parent)
-	if player then
-		waitForProperty(player,"Character")
-		waitForChild(player.Character,"Humanoid")
-		return player.Character.Humanoid
-	else
-		return nil
-	end
-end
-
 function buildSetButton(name, setId, setImageId, i,  count)
 
 	local button = currStampGui.InsertPanel.Sets.SetsLists.SetButtonExample:Clone()
@@ -464,13 +453,6 @@ function selectCategoryPage(buttons, page)
 			Data.Category[Data.CurrentCategory].Button = nil
 			selectSet(Data.Category[Data.CurrentCategory].ButtonFrame, Data.Category[Data.CurrentCategory].SetName, Data.Category[Data.CurrentCategory].SetId, Data.Category[Data.CurrentCategory].Index)
 		end
-		if Data.Main.FrameHeight then
-			if Data.Category[Data.CurrentCategory].SetIndex then
-				layoutSetButtons(Data.Main.FrameHeight, Data.Category[Data.CurrentCategory].SetIndex)
-			else
-				layoutSetButtons(Data.Main.FrameHeight, 1)
-			end
-		end
 	end
 
 end
@@ -515,40 +497,6 @@ function processCategory(sets, setPanel)
 	return setButtons
 end
 
-
-function setsNextPageClick(totalSetPages, gridSize)
-	-- set our logic/gui correctly
-	if currSetPage >= totalSetPages then return end
-
-	currSetPage = currSetPage + 1
-	currStampGui.InsertPanel.PagingControls.PageText.Text = tostring(currSetPage) .. "/" .. tostring(totalSetPages)
-	if currSetPage == totalSetPages then
-		currStampGui.InsertPanel.PagingControls.NextPageButton.Visible = false
-		currStampGui.InsertPanel.PagingControls.PreviousPageButton.Visible = true
-	else
-		Window.Sets.PagingControls.NextPageButton.Visible = true
-	end
-	
-	-- actually update the items
-	makeCurrentSetsPageVisible(gridSize)
-end
-
-function setsPrevPageClick(totalSetPages, gridSize)
-	-- set our logic/gui correctly
-	if currSetPage <= 1 then return end
-
-	currSetPage = currSetPage - 1
-	currStampGui.InsertPanel.PagingControls.PageText.Text = tostring(currSetPage) .. "/" .. tostring(totalSetPages)
-	if currSetPage == 1 then
-		currStampGui.InsertPanel.PagingControls.NextPageButton.Visible = true
-		currStampGui.InsertPanel.PagingControls.PreviousPageButton.Visible = false
-	else
-		currStampGui.InsertPanel.PagingControls.PreviousPageButton.Visible = true
-	end
-
-	-- actually update the items
-	makeCurrentSetsPageVisible(gridSize)
-end
 
 function resetAllSetButtonSelection()
 	local setButtons = Window.Sets.SetsLists:GetChildren()
@@ -632,18 +580,6 @@ function populateSetsFrame()
 	-- set first category as loaded for default
 	selectSet(buttons[1], buttons[1].Text, Data.UserCategoryButtons[1].SetId.Value, 0)
 	selectCategory(buttons[1], Data.UserCategoryButtons)
-end
-
-
-function layoutSetButtons(frameHeight, setIndex)
-	Data.Main.FrameHeight = frameHeight
-	Data.Main.InsertSets = math.floor(frameHeight / (height*2))
-	if #Data.CurrentCategory > Data.Main.InsertSets then
-		--Steal one entry since we have too many things
-		Data.Main.InsertSets = Data.Main.InsertSets - 1
-	end
-
-	Data.Category[Data.CurrentCategory].SetIndex = setIndex
 end
 
 
@@ -778,12 +714,6 @@ function beginInsertAssetGui(assetName, assetId, image, stampMode)
 	signalStamperScript(assetName, assetId, image, stampMode)
 end
 
-
-function cancelAssetLoad()
-	Data.Loading.Cancelled = true
-	insertComplete()
-	gInitial90DegreeRotations = 0
-end
 
 function inBounds2(part)
 	-- part must have a position property

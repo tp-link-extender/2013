@@ -43,11 +43,19 @@ local popupFrame = New "Frame" {
 		ZIndex = 5,
 	},
 }
-Hydrate(popupFrame:Clone()) {
+local darken = popupFrame:Clone()
+for _, child in ipairs(darken:GetChildren()) do
+	child:Destroy()
+end
+Hydrate(darken) {
 	Name = "Darken",
 	Size = UDim2.new(1, 16, 1, 16),
 	Position = UDim2.new(0, -8, 0, -8),
 	ZIndex = 1,
+	Visible = true,
+	BackgroundColor3 = Color3.new(0, 0, 0),
+	BackgroundTransparency = 0.5,
+	BorderSizePixel = 0,
 	Parent = popupFrame,
 }
 local acceptButton = New "TextButton" {

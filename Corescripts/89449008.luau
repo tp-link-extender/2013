@@ -833,20 +833,12 @@ local function showSearchGear(searchTerms)
 	end -- currently not active tab
 
 	local searchTermTable = splitByWhitespace(searchTerms)
-	local currSearchTerms
-	if searchTermTable and (#searchTermTable > 0) then
-		currSearchTerms = searchTermTable
-	else
-		currSearchTerms = nil
-	end
-
-	if searchTermTable == nil then
+	if not searchTermTable or #searchTermTable == 0 then
 		showEntireGrid()
 		return
 	end
 
-	local filteredButtons = filterGear(currSearchTerms)
-	showPartialGrid(filteredButtons)
+	showPartialGrid(filterGear(searchTermTable))
 end
 
 local function nukeBackpack()

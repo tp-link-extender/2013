@@ -336,7 +336,7 @@ local function inBounds(object)
 				return false
 			end
 		elseif part:IsA "Model" then
-			local primPart = object.PrimaryPart
+			local primPart = part.PrimaryPart
 			if not partInBounds(primPart) then
 				return false
 			end

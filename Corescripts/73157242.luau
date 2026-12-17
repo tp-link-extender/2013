@@ -1791,8 +1791,6 @@ function RbxStamper.SetupStamperDragger(
 		minBB += targetCFrame.p - currModelCFrame.p
 		maxBB += targetCFrame.p - currModelCFrame.p
 
-		local clusterMat: Instance
-
 		-- don't drag into terrain
 		if
 			clusterPartsInRegion(
@@ -1800,29 +1798,6 @@ function RbxStamper.SetupStamperDragger(
 				maxBB - insertBoundingBoxOverlapVector
 			)
 		then
-			if
-				lastTarget.CFrame
-				and stampData.CurrentParts:FindFirstChild(
-					"ClusterMaterial",
-					true
-				)
-			then
-				local theClusterMaterial =
-					stampData.CurrentParts:FindFirstChild(
-						"ClusterMaterial",
-						true
-					)
-				if theClusterMaterial:IsA "Vector3Value" then
-					local stampClusterMaterial =
-						stampData.CurrentParts:FindFirstChild(
-							"ClusterMaterial",
-							true
-						)
-					if stampClusterMaterial then
-						stampClusterMaterial = clusterMat
-					end
-				end
-			end
 			return
 		end
 
@@ -1854,12 +1829,10 @@ function RbxStamper.SetupStamperDragger(
 
 		positionPartsAtCFrame3(targetCFrame, stampData.CurrentParts)
 		lastTarget.CFrame = targetCFrame -- successful positioning, so update 'dat cframe
-		if stampData.CurrentParts:FindFirstChild("ClusterMaterial", true) then
-			clusterMat =
-				stampData.CurrentParts:FindFirstChild("ClusterMaterial", true)
-			if clusterMat:IsA "Vector3Value" then
-				lastTarget.TerrainOrientation = clusterMat.Value.Z
-			end
+		local clusterMat =
+			stampData.CurrentParts:FindFirstChild("ClusterMaterial", true)
+		if clusterMat and clusterMat:IsA "Vector3Value" then
+			lastTarget.TerrainOrientation = clusterMat.Value.Z
 		end
 
 		-- auto break joints code

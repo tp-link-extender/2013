@@ -341,6 +341,13 @@ function setSetIndex(dataOffset)
 	InsertColumns = math.floor(currStampGui.InsertPanel.ItemsFrame.AbsoluteSize.X/buttonWidth)
 
 	local PageSize = InsertRows * InsertColumns
+	if PageSize <= 0 then
+		currStampGui.InsertPanel.PagingControls.PageText.Text = "0/0"
+		currStampGui.InsertPanel.PagingControls.PageText.Visible = false
+		currStampGui.InsertPanel.PagingControls.PreviousPageButton.Visible = false
+		currStampGui.InsertPanel.PagingControls.NextPageButton.Visible = false
+		return
+	end
 	local contents = Data.Category[Data.CurrentCategory].Contents
 	if contents then
 		
@@ -400,7 +407,7 @@ function setSetIndex(dataOffset)
 end
 
 function moveLoadingLeft()
-	if (tick() - startTime > 5) and (currStampGui.Parent ~= nil) then
+	if tick() - startTime > 5 then
 		loading = false
 		cancelAssetPlacement()
 		goToInsertPanel()
@@ -411,7 +418,7 @@ function moveLoadingLeft()
 end
 
 function moveLoadingRight()
-	if (tick() - startTime > 5) and (currStampGui.Parent ~= nil) then
+	if tick() - startTime > 5 then
 		loading = false
 		cancelAssetPlacement()
 		goToInsertPanel()
@@ -509,7 +516,7 @@ function resetAllSetButtonSelection()
 end
 
 function populateSetsFrame()
-	local categories = #Data.UserCategoryButtons
+	local categories = Data.UserCategoryButtons and #Data.UserCategoryButtons or 0
 	local robloxMaxCat = categories
 	
 	-- don't do anything until window is visible (otherwise we won't layout anything!)
@@ -576,6 +583,10 @@ function populateSetsFrame()
 	currStampGui.InsertPanel.Sets.SetsLists.SetButtonExample.Parent = nil
 	local buttons =  currStampGui.InsertPanel.Sets.SetsLists:GetChildren()
 	example.Parent = currStampGui.InsertPanel.Sets.SetsLists
+
+	if categories == 0 or #buttons == 0 then
+		return
+	end
 
 	-- set first category as loaded for default
 	selectSet(buttons[1], buttons[1].Text, Data.UserCategoryButtons[1].SetId.Value, 0)
@@ -932,10 +943,16 @@ end
 
 
 function clearMRUList()
-	local buttons = currStampGui.StamperPanel.StamperButtons.RecentFrame:GetChildren()
-	for i = 1, #buttons do
-		if recentPartStackCons[i] then recentPartStackCons[i]:disconnect() end
-		buttons[i].Visible = false
+	local recentFrame = currStampGui.StamperPanel.StamperButtons.RecentFrame
+	for i = 1, getMaxNumOfRecentParts() do
+		local button = recentFrame:FindFirstChild("Button" .. tostring(i))
+		if recentPartStackCons[i] then
+			recentPartStackCons[i]:disconnect()
+			recentPartStackCons[i] = nil
+		end
+		if button then
+			button.Visible = false
+		end
 	end
 end
 

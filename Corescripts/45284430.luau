@@ -3563,7 +3563,7 @@ function RbxGui.CreateSetPanel(
 					selectSet(
 						buttons[i],
 						buttons[i].Text,
-						userCategoryButtons[i].SetId.Value,
+						buttons[i].SetId.Value,
 						0
 					)
 					selectCategory(userCategoryButtons)

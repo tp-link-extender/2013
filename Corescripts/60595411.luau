@@ -193,13 +193,12 @@ function RbxUtility.SelectTerrainRegion(
 						end
 
 						if not updated then
-							selectionPart, selectionBox =
-								createAdornment(newColour)
-							selectionPart.Size = Vector3.new(4, 4, 4)
-							selectionPart.CFrame = CFrame.new(cframePos)
+							local cellPart, cellBox = createAdornment(newColour)
+							cellPart.Size = Vector3.new(4, 4, 4)
+							cellPart.CFrame = CFrame.new(cframePos)
 							local adornTable = {
-								SelectionPart = selectionPart,
-								SelectionBox = selectionBox,
+								SelectionPart = cellPart,
+								SelectionBox = cellBox,
 								KeepAlive = currentKeepAliveTag,
 							}
 							adornments[cellPos] = adornTable

@@ -39,7 +39,7 @@ local function inactivityHandler()
 	game:Shutdown()
 end
 
-local url = "http://" .. _BASE_URL -- can't use the BaseUrl module because ContentProvider.BaseUrl isn't set yet
+local url = "https://" .. _BASE_URL -- can't use the BaseUrl module because ContentProvider.BaseUrl isn't set yet
 local mapLoc = _MAP_LOCATION
 
 delay(0, function()

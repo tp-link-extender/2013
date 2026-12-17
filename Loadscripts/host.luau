@@ -118,7 +118,8 @@ delay(0, function()
 	Visit:SetPing(_SERVER_PRESENCE_URL, 30)
 	ScriptContext.ScriptsDisabled = false
 
-	inactivityHandler()
+	-- inactivityHandler yields for up to 5 minutes, so it must not block connecting the handlers below
+	delay(0, inactivityHandler)
 
 	Players.PlayerRemoving:connect(function(child)
 		-- the leaving player is still counted during PlayerRemoving
@@ -127,7 +128,7 @@ delay(0, function()
 		end
 
 		print "Server is inactive, shutting down in 5 minutes"
-		inactivityHandler()
+		delay(0, inactivityHandler)
 	end)
 
 	-- yimy stuff

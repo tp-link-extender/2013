@@ -1459,8 +1459,6 @@ function RbxGui.CreateTrueScrollingFrame()
 		end
 	end)
 
-	scrollMouseCount = 0
-
 	scrollUpButton.MouseButton1Down:connect(function()
 		scrollUp()
 	end)
@@ -2072,14 +2070,10 @@ function RbxGui.CreateScrollingFrame(orderList: { GuiObject }?, scrollStyle)
 				end
 
 				local doublePercent = y2 / (barAbsSize - dragAbsSize)
-				local rowDiff = rowSize
 				local totalScrollCount = guiObjects - (howManyDisplayed - 1)
 				local newScrollPosition = math.floor(
 					(doublePercent * totalScrollCount) + 0.5
-				) + rowDiff
-				if newScrollPosition < scrollPosition then
-					rowDiff = -rowDiff
-				end
+				) + rowSize
 
 				if newScrollPosition < 1 then
 					newScrollPosition = 1
@@ -2098,8 +2092,6 @@ function RbxGui.CreateScrollingFrame(orderList: { GuiObject }?, scrollStyle)
 			mouseDrag.Parent = getScreenGuiAncestor(scrollbar)
 		end
 	end)
-
-	scrollMouseCount = 0
 
 	scrollUpButton.MouseButton1Down:connect(function()
 		scrollUp()
@@ -3632,9 +3624,7 @@ function RbxGui.CreateSetPanel(
 			end
 		end
 	end
-	if userData then
-		userCategoryButtons = processCategory(userData)
-	end
+	userCategoryButtons = processCategory(userData)
 
 	populateSetsFrame()
 

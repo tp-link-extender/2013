@@ -35,6 +35,7 @@ local function ScopedConnect(
 		elseif eventConnection then
 			--Probably leaving the world, so disconnect for now
 			eventConnection:disconnect()
+			eventConnection = nil
 			if removeFunc then
 				removeFunc()
 			end

@@ -304,6 +304,8 @@ local function backToGame(buttonClicked, shield, settingsButton2)
 	centerDialogs = {}
 	GuiService:RemoveCenterDialog(shield)
 	settingsButton2.Active = true
+	currentMenuSelection = nil
+	lastMenuSelection = {}
 end
 
 local function setDisabledState(guiObject)

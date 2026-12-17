@@ -882,7 +882,8 @@ function RbxGui.CreateSlider(steps: number, width: number, position)
 	}
 
 	if
-		position.X
+		position
+		and position.X
 		and position.X.Scale
 		and position.X.Offset
 		and position.Y

@@ -726,7 +726,7 @@ local InPopupWaitForClick = false
 local PlayerChangedLock = false
 local NeutralTeamLock = false
 
-local ScrollWheelConnections: { RBXScriptConnection }? = {}
+local ScrollWheelConnections: { RBXScriptConnection }?
 
 -- local DefaultListSize = 8
 -- if not OnIos then

@@ -6,6 +6,7 @@ print "[Mercury]: Loaded Host corescript"
 local BadgeService = game:GetService "BadgeService"
 local ChangeHistoryService = game:GetService "ChangeHistoryService"
 local ContentProvider = game:GetService "ContentProvider"
+local HttpService = game:GetService "HttpService"
 local InsertService = game:GetService "InsertService"
 local Players = game:GetService "Players"
 local RunService = game:GetService "RunService"
@@ -41,6 +42,57 @@ end
 
 local url = "https://" .. _BASE_URL -- can't use the BaseUrl module because ContentProvider.BaseUrl isn't set yet
 local mapLoc = _MAP_LOCATION
+
+local function urlEncode(value: string): string
+	return (tostring(value):gsub("[^%w_%.%-~]", function(char)
+		return string.format("%%%02X", string.byte(char))
+	end))
+end
+
+local function rejectPlayer(player: Player)
+	pcall(function()
+		player:Destroy()
+	end)
+	pcall(function()
+		player.Parent = nil
+	end)
+end
+
+local function validateJoin(player: Player): boolean
+	if _PLACE_ID == 0 then
+		return true
+	end
+
+	if _SERVER_TICKET == "" then
+		return false
+	end
+
+	local appearance = player.CharacterAppearance
+	if type(appearance) ~= "string" then
+		return false
+	end
+
+	local ticket = string.match(appearance, "[?&]joinTicket=([^&#]+)")
+	if not ticket or ticket == "" then
+		return false
+	end
+
+	local validateUrl = string.format(
+		"%s/api/game/validatejoin?ticket=%s&userId=%d&username=%s&placeId=%d&serverTicket=%s",
+		url,
+		urlEncode(ticket),
+		player.userId,
+		urlEncode(player.Name),
+		_PLACE_ID,
+		urlEncode(_SERVER_TICKET)
+	)
+
+	local ok, response = pcall(function()
+		return HttpService:GetAsync(validateUrl)
+	end)
+
+	return ok and response == "OK"
+end
 
 delay(0, function()
 	RunService:Run()
@@ -99,6 +151,38 @@ delay(0, function()
 
 	Players.PlayerAdded:connect(function(player)
 		print(`Player {player.userId} added`)
+
+		if _PLACE_ID == 0 then
+			return
+		end
+
+		-- Wait briefly for the client's character appearance, which carries the join ticket, then check it with the Site
+		delay(0, function()
+			local deadline = tick() + 10
+
+			while tick() < deadline do
+				if player.Parent == nil then
+					return
+				end
+
+				local appearance = player.CharacterAppearance
+				local ticket = type(appearance) == "string"
+					and string.match(appearance, "[?&]joinTicket=([^&#]+)")
+				if ticket and ticket ~= "" then
+					if not validateJoin(player) then
+						print(`[Mercury]: Rejected join for user {player.userId}`)
+						rejectPlayer(player)
+					end
+
+					return
+				end
+
+				wait(0.1)
+			end
+
+			print(`[Mercury]: Rejected join without a join ticket for user {player.userId}`)
+			rejectPlayer(player)
+		end)
 	end)
 
 	Players.PlayerRemoving:connect(function(player)

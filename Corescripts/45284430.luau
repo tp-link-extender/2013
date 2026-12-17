@@ -4000,7 +4000,7 @@ function RbxGui.CreateLoadingFrame(name, size, position)
 					tweenLength,
 					true,
 					function()
-						if newSize.X.Scale < 0 then
+						if newSize.X.Scale <= 0 then
 							loadingGreenBar.Visible = false
 						end
 					end

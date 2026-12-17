@@ -1109,7 +1109,7 @@ local function createGameSettingsMenu(baseZIndex: number)
 			newSetting = 21
 		elseif newLevel == 1 then -- make sure we can go to lowest settings (for terrible computers)
 			newSetting = 1
-		elseif newSetting > settings().Rendering:GetMaxQualityLevel() then
+		elseif newSetting >= settings().Rendering:GetMaxQualityLevel() then
 			newSetting = settings().Rendering:GetMaxQualityLevel() - 1
 		end
 
@@ -1699,8 +1699,13 @@ if UserSettings then
 		gameMainMenu.ReportAbuseButton.Visible =
 			game:FindFirstChild "NetworkClient"
 		if not gameMainMenu.ReportAbuseButton.Visible then
-			game.ChildAdded:connect(function(child)
+			local networkClientCon
+			networkClientCon = game.ChildAdded:connect(function(child)
 				if child:IsA "NetworkClient" then
+					if networkClientCon then
+						networkClientCon:disconnect()
+						networkClientCon = nil
+					end
 					gameMainMenu.ReportAbuseButton.Visible =
 						game:FindFirstChild "NetworkClient"
 				end
@@ -1820,15 +1825,16 @@ if UserSettings then
 					centerDialogs = {}
 				end
 
-				goToMenu(
-					lastMenuSelection[#lastMenuSelection].container,
-					lastMenuSelection[#lastMenuSelection].name,
-					lastMenuSelection[#lastMenuSelection].direction,
-					lastMenuSelection[#lastMenuSelection].lastSize
-				)
-
+				local previousMenu = lastMenuSelection[#lastMenuSelection]
 				table.remove(lastMenuSelection, #lastMenuSelection)
-				if #lastMenuSelection == 1 then -- apparently lua can't reduce count to 0... T_T
+				goToMenu(
+					previousMenu.container,
+					previousMenu.name,
+					previousMenu.direction,
+					previousMenu.lastSize
+				)
+				table.remove(lastMenuSelection, #lastMenuSelection)
+				if #lastMenuSelection == 0 then
 					lastMenuSelection = {}
 				end
 			else

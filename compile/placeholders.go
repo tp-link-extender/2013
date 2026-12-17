@@ -34,14 +34,6 @@ func isWordByte(b byte) bool {
 	return b == '_' || b >= '0' && b <= '9' || b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z'
 }
 
-func wordEnd(src string, i int) int {
-	for i < len(src) && isWordByte(src[i]) {
-		i++
-	}
-
-	return i
-}
-
 // longBracketAt reports whether a long bracket such as [[ or [==[ opens at i, and the equals signs it uses
 func longBracketAt(src string, i int) (string, bool) {
 	if i >= len(src) || src[i] != '[' {
@@ -67,6 +59,32 @@ func isLongOpen(src string, i int) bool {
 	return ok
 }
 
+// skipComment returns the index just after the comment whose body starts at i. Long comments open with [[ or [==[.
+func skipComment(src string, i int) int {
+	if level, ok := longBracketAt(src, i); ok {
+		end := indexOfClosing(src, i+len(level)+2, level)
+		if end < 0 {
+			return len(src)
+		}
+
+		return end
+	}
+
+	for i < len(src) && src[i] != '\n' {
+		i++
+	}
+
+	return i
+}
+
+func wordEnd(src string, i int) int {
+	for i < len(src) && isWordByte(src[i]) {
+		i++
+	}
+
+	return i
+}
+
 // scanLong reads a long string opening at i, recording the placeholders in it, and returns the index after it
 func scanLong(src string, i int, record func(string)) int {
 	level, _ := longBracketAt(src, i)
@@ -80,6 +98,7 @@ func scanLong(src string, i int, record func(string)) int {
 		case isWordByte(src[i]):
 			start := i
 			i = wordEnd(src, i)
+
 			record(src[start:i])
 		default:
 			i++
@@ -103,6 +122,7 @@ func scanQuoted(src string, i int, record func(string)) int {
 		case isWordByte(src[i]):
 			start := i
 			i = wordEnd(src, i)
+
 			record(src[start:i])
 		default:
 			i++
@@ -110,24 +130,6 @@ func scanQuoted(src string, i int, record func(string)) int {
 	}
 
 	return len(src)
-}
-
-// skipComment returns the index just after the comment whose body starts at i. Long comments open with [[ or [==[.
-func skipComment(src string, i int) int {
-	if level, ok := longBracketAt(src, i); ok {
-		end := indexOfClosing(src, i+len(level)+2, level)
-		if end < 0 {
-			return len(src)
-		}
-
-		return end
-	}
-
-	for i < len(src) && src[i] != '\n' {
-		i++
-	}
-
-	return i
 }
 
 // placeholders returns the names, without their underscore, of the placeholders a loadscript needs a value for.
@@ -152,6 +154,7 @@ func placeholders(src string) []string {
 		case isWordByte(src[i]):
 			start := i
 			i = wordEnd(src, i)
+
 			record(src[start:i])
 		default:
 			i++

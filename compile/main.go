@@ -19,52 +19,39 @@ type Script struct {
 	entrypoint, output, config string // "lines" | "dense"
 }
 
-func repoSourceRoot() string {
-	_, file, _, ok := runtime.Caller(0)
-	if !ok {
-		fail("Error locating compiler source directory")
-	}
-	root := filepath.Dir(filepath.Dir(file))
-	if info, err := os.Stat(filepath.Join(root, "Corescripts")); err != nil || !info.IsDir() {
-		fail("Error locating repository root from", file)
-	}
-	return root
-}
-
 var (
-	repoRoot          = repoSourceRoot()
-	assetsPath        = filepath.Join(repoRoot, "Assets")
-	coresPath         = filepath.Join(repoRoot, "Corescripts")
-	keyPath           = filepath.Join(repoRoot, "compile", "PrivateKey.pem")
-	libsPath          = filepath.Join(repoRoot, "Libraries")
-	loadsPath         = filepath.Join(repoRoot, "Loadscripts")
-	outputPath        = filepath.Join(repoRoot, "out")
-	coresTemp         = filepath.Join(outputPath, "corescripts")
+	repoRoot = repoSourceRoot()
+	assetsPath = filepath.Join(repoRoot, "Assets")
+	coresPath = filepath.Join(repoRoot, "Corescripts")
+	keyPath = filepath.Join(repoRoot, "compile", "PrivateKey.pem")
+	libsPath = filepath.Join(repoRoot, "Libraries")
+	loadsPath = filepath.Join(repoRoot, "Loadscripts")
+	outputPath = filepath.Join(repoRoot, "out")
+	coresTemp = filepath.Join(outputPath, "corescripts")
 	pluginsOutputPath = filepath.Join(outputPath, "plugins")
-	pluginsPath       = filepath.Join(repoRoot, "Plugins")
-	renderPath        = filepath.Join(repoRoot, "Render")
-	serverOutputPath  = filepath.Join(outputPath, "server")
-	assetsOut         = filepath.Join(serverOutputPath, "assets")
-	loadsOut          = filepath.Join(serverOutputPath, "loadscripts")
+	pluginsPath = filepath.Join(repoRoot, "Plugins")
+	renderPath = filepath.Join(repoRoot, "Render")
+	serverOutputPath = filepath.Join(outputPath, "server")
+	assetsOut = filepath.Join(serverOutputPath, "assets")
+	loadsOut = filepath.Join(serverOutputPath, "loadscripts")
+	libraries = []Script{
+		{
+			entrypoint: filepath.Join(libsPath, "Fusion", "init.luau"),
+			output: filepath.Join(coresTemp, "10000001.lua"),
+			config: "dense",
+		},
+		{
+			entrypoint: filepath.Join(libsPath, "Red", "init.luau"),
+			output: filepath.Join(coresTemp, "10000002.lua"),
+			config: "dense",
+		},
+		{
+			entrypoint: filepath.Join(libsPath, "Load.luau"),
+			output: filepath.Join(coresTemp, "10000003.lua"),
+			config: "dense",
+		},
+	}
 )
-
-var libraries = []Script{
-	{
-		entrypoint: filepath.Join(libsPath, "Fusion", "init.luau"),
-		output:     filepath.Join(coresTemp, "10000001.lua"),
-		config:     "dense",
-	},
-	{
-		entrypoint: filepath.Join(libsPath, "Red", "init.luau"),
-		output:     filepath.Join(coresTemp, "10000002.lua"),
-		config:     "dense",
-	},
-	{
-		entrypoint: filepath.Join(libsPath, "Load.luau"),
-		output:     filepath.Join(coresTemp, "10000003.lua"),
-		config:     "dense",
-	},
-}
 
 // fail reports a fatal compile error and exits non-zero, so a failed build never looks like a successful one
 func fail(args ...any) {
@@ -85,6 +72,21 @@ func processScript(s Script) error {
 	}
 
 	return nil
+}
+
+func repoSourceRoot() string {
+	_, file, _, ok := runtime.Caller(0)
+	if !ok {
+		fail("Error locating compiler source directory")
+	}
+
+	root := filepath.Dir(filepath.Dir(file))
+
+	if info, err := os.Stat(filepath.Join(root, "Corescripts")); err != nil || !info.IsDir() {
+		fail("Error locating repository root from", file)
+	}
+
+	return root
 }
 
 func signScript(in, out string, sk *rsa.PrivateKey, id string, total *int) error {
@@ -138,8 +140,8 @@ func readScripts(in, out string) ([]Script, error) {
 		nameNoExt := trimExt(n)
 		scripts = append(scripts, Script{
 			entrypoint: filepath.Join(in, entry.Name()),
-			output:     filepath.Join(out, nameNoExt+".lua"),
-			config:     "dense",
+			output: filepath.Join(out, nameNoExt+".lua"),
+			config: "dense",
 		})
 	}
 

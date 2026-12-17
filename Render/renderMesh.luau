@@ -11,7 +11,7 @@ print(`[{game.JobId}] Starting new render for {_RENDER_TYPE} Id {_ASSET_ID}`)
 New "Part" {
 	Parent = workspace,
 	New "SpecialMesh" {
-		MeshId = `{_BASE_URL}/asset?id={_ASSET_ID}`,
+		MeshId = `http://{_BASE_URL}/asset?id={_ASSET_ID}`,
 	},
 }
 

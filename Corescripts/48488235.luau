@@ -3123,11 +3123,19 @@ local function RemoveTeamFrame(nteam)
 			RemoveNeutralTeam()
 		end
 	end
-	for i, key in ipairs(myEntry.MyPlayers) do
+	if not myEntry then
+		AddingFrameLock = false
+		return
+	end
+	for i = #myEntry.MyPlayers, 1, -1 do
+		local key = myEntry.MyPlayers[i]
 		RemovePlayerFromTeam(myEntry, i)
+		key.MyTeam = nil
 		PlayerChanged(key, "TeamColor")
 	end
-	RemoveMiddleBGFrame()
+	if not myEntry.IsHidden then
+		RemoveMiddleBGFrame()
+	end
 	BaseUpdate()
 	AddingFrameLock = false
 end

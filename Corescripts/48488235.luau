@@ -721,7 +721,6 @@ local SelectedPlayerEntry, SelectedPlayer
 local AddingFrameLock = false
 local AddingStatLock = false
 local BaseUpdateLock = false
-local WaitForClickLock = false
 local InPopupWaitForClick = false
 local PlayerChangedLock = false
 local NeutralTeamLock = false
@@ -822,38 +821,28 @@ end
 	exitFunction	function to call when click event is fired
 --]]
 local function WaitForClick(frameParent, polledFunction, exitFunction)
-	if WaitForClickLock then
-		return
-	end
-	WaitForClickLock = true
-	local connection, connection2
-	connection = BigButton.MouseButton1Up:connect(function()
+	local connection, connection2, connection3
+	local function finish()
 		exitFunction()
 		BigButton.Visible = false
 		connection:disconnect()
-		if connection2 then
-			connection2:disconnect()
-		end
-		-- log "mouse up!"
-	end)
+		connection2:disconnect()
+		connection3:disconnect()
+	end
+	connection = BigButton.MouseButton1Up:connect(finish)
 	connection2 = BigButton.MouseMoved:connect(function(nx, ny)
 		polledFunction(nx, ny)
 	end)
-
-	-- log "waiting for click!"
-	BigButton.Visible = true
-	BigButton.Active = true
-	BigButton.Parent = frameParent
-	frameParent.AncestryChanged:connect(function(child, nparent)
+	connection3 = frameParent.AncestryChanged:connect(function(child, nparent)
 		if child == frameParent and nparent == nil then
-			exitFunction()
-			BigButton.Visible = false
-			connection:disconnect()
-			connection2:disconnect()
+			finish()
 			log "forced out of wait for click"
 		end
 	end)
-	WaitForClickLock = false
+
+	BigButton.Visible = true
+	BigButton.Active = true
+	BigButton.Parent = frameParent
 end
 
 ---------------------------

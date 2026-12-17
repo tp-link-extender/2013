@@ -214,7 +214,7 @@ local function endDialog()
 
 	local dialog = currentConversationDialog
 	currentConversationDialog = nil
-	if dialog and dialog.InUse then
+	if dialog and dialog.InUse and reenableDialogScript then
 		local reenableScript = reenableDialogScript:Clone()
 		reenableScript.archivable = false
 		reenableScript.Disabled = false
@@ -316,6 +316,10 @@ local function renewKillswitch(dialog)
 	if currentAbortDialogScript then
 		currentAbortDialogScript:Remove()
 		currentAbortDialogScript = nil
+	end
+
+	if not timeoutScript then
+		return
 	end
 
 	currentAbortDialogScript = Hydrate(timeoutScript:Clone()) {
@@ -452,14 +456,10 @@ end
 
 local function doDialog(dialog: Dialog)
 	local il = Instance.Lock(dialog, player) -- does this even do anything in 2013
-	print("for instance", il)
 	while not il do
 		RunService.Heartbeat:wait()
 		il = Instance.Lock(dialog, player)
-		print("for instance", il)
 	end
-
-	print("testin", dialog)
 
 	if dialog.InUse then
 		Instance.Unlock(dialog)

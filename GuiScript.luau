@@ -50,6 +50,7 @@ local startTime = 0
 local SetCache = {}
 
 local lastEnter = nil
+local isEquipped = false
 
 -- For Restricting Stamper Tool
 local buildingPlate
@@ -895,6 +896,7 @@ function onEquippedLocal(mouse)
 		return 
 	end
 	if Tool.PlayerOwner.Value and Tool.PlayerOwner.Value ~= player then return end 
+	isEquipped = true
 
 	-- For Restricting Stamper Tool
 	if isRestricted.Value then
@@ -946,6 +948,7 @@ end
 
 
 function onUnequippedLocal()
+	isEquipped = false
 	if currStampGui then
 		Tool.SavedState.Value = currStampGui
 		currStampGui.Parent = nil

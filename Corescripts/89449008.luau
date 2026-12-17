@@ -303,7 +303,7 @@ local function UnequipGearMenuClick(element, menu)
 					button[1]
 					and button[1].GearReference.Value == gearToUnequip
 				then
-					slot = button[1].SlotNumber.Text
+					slot = tonumber(button[1].SlotNumber.Text)
 					break
 				end
 			end

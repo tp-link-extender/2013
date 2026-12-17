@@ -345,7 +345,7 @@ local function coreGuiChanged(coreGuiType, enabled)
 		searchFrame.Visible = enabled and backpackIsOpen
 
 		currentLoadout.Visible = enabled
-		backpack.Visible = enabled
+		backpack.Visible = enabled and backpackIsOpen
 		backpackButton.Visible = enabled
 	end
 end

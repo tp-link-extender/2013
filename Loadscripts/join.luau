@@ -57,6 +57,12 @@ pcall(function()
 	game:SetCreatorId(_CREATOR_ID, Enum.CreatorType.User)
 end)
 
+-- Client-side permission level from the signed join loadscript, used to gate staff UI only
+local permissionLevel = Instance.new("IntValue") :: IntValue
+permissionLevel.Name = "MercuryPermissionLevel"
+permissionLevel.Value = _PERMISSION_LEVEL
+permissionLevel.Parent = game
+
 -- Bubble chat.  This is all-encapsulated to allow us to turn it off with a config setting
 pcall(function()
 	Players:SetChatStyle(Enum.ChatStyle.ClassicAndBubble)

@@ -2034,8 +2034,9 @@ local function StatAdded(nchild, playerEntry)
 			local nstat = {}
 			nstat.Name = nchild.Name
 			nstat.Priority = 0
-			if nchild:FindFirstChild "Priority" then
-				nstat.Priority = nchild.Priority
+			local priority = nchild:FindFirstChild "Priority"
+			if priority and priority:IsA "ValueBase" then
+				nstat.Priority = tonumber(priority.Value) or 0
 			end
 			nstat.IsPrimary = false
 			if nchild:FindFirstChild "IsPrimary" then

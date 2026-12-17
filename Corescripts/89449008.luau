@@ -54,6 +54,9 @@ local browsingMenu = false
 
 local mouseEnterCons = {}
 local mouseClickCons = {}
+local buttonDragBeginCons = {}
+local buttonDragStoppedCons = {}
+local itemCons = {}
 
 local characterChildAddedCon, characterChildRemovedCon, backpackAddCon
 
@@ -155,6 +158,25 @@ local function removeFromMap(map, object)
 	end
 end
 
+local function disconnectButtonConnections(button)
+	if not button then
+		return
+	end
+	local connections = {
+		mouseEnterCons[button],
+		mouseClickCons[button],
+		buttonDragBeginCons[button],
+		buttonDragStoppedCons[button],
+	}
+	for _, connection in pairs(connections) do
+		connection:disconnect()
+	end
+	mouseEnterCons[button] = nil
+	mouseClickCons[button] = nil
+	buttonDragBeginCons[button] = nil
+	buttonDragStoppedCons[button] = nil
+end
+
 local function robloxLock(instance)
 	instance.RobloxLocked = true
 	local children = instance:GetChildren()
@@ -186,11 +208,13 @@ local function findEmptySlot()
 	for i = 1, #loadout do
 		if loadout[i]:IsA "Frame" and #loadout[i]:GetChildren() <= 0 then
 			local frameNum = tonumber(string.sub(loadout[i].Name, 5))
-			if frameNum == 0 then
-				frameNum = 10
-			end
-			if not smallestNum or (smallestNum > frameNum) then
-				smallestNum = frameNum
+			if frameNum then
+				if frameNum == 0 then
+					frameNum = 10
+				end
+				if not smallestNum or (smallestNum > frameNum) then
+					smallestNum = frameNum
+				end
 			end
 		end
 	end
@@ -204,6 +228,7 @@ local function inLoadout(gear)
 			local button = children[i]:GetChildren()
 			if
 				#button > 0
+				and button[1]:FindFirstChild "GearReference"
 				and button[1].GearReference.Value
 				and button[1].GearReference.Value == gear
 			then
@@ -291,9 +316,12 @@ local function UnequipGearMenuClick(element, menu)
 	end
 	local num = element.Action
 	if num == 1 then -- remove from loadout
-		unequipGear(menu.Parent.GearReference.Value)
 		local inventoryButton = menu.Parent
+		if not inventoryButton or not inventoryButton:FindFirstChild "GearReference" then
+			return
+		end
 		local gearToUnequip = inventoryButton.GearReference.Value
+		unequipGear(gearToUnequip)
 		local loadoutChildren = currentLoadout:GetChildren()
 		local slot = -1
 		for i = 1, #loadoutChildren do
@@ -301,6 +329,7 @@ local function UnequipGearMenuClick(element, menu)
 				local button = loadoutChildren[i]:GetChildren()
 				if
 					button[1]
+					and button[1]:FindFirstChild "GearReference"
 					and button[1].GearReference.Value == gearToUnequip
 				then
 					slot = tonumber(button[1].SlotNumber.Text)
@@ -308,7 +337,9 @@ local function UnequipGearMenuClick(element, menu)
 				end
 			end
 		end
-		swapGearSlot(slot, nil)
+		if slot ~= -1 then
+			swapGearSlot(slot, nil)
+		end
 	end
 end
 
@@ -371,7 +402,11 @@ local function getGearContextMenu()
 
 			if not IsTouchDevice() then
 				button.MouseButton1Click:connect(function()
-					if button.Active and not gearContextMenu.Parent.Active then
+					if
+						button.Active
+						and gearContextMenu.Parent
+						and not gearContextMenu.Parent.Active
+					then
 						pcall(function()
 							element.DoIt(element, gearContextMenu)
 						end)
@@ -383,12 +418,20 @@ local function getGearContextMenu()
 				end)
 
 				button.MouseEnter:connect(function()
-					if button.Active and gearContextMenu.Parent.Active then
+					if
+						button.Active
+						and gearContextMenu.Parent
+						and gearContextMenu.Parent.Active
+					then
 						highlight(button)
 					end
 				end)
 				button.MouseLeave:connect(function()
-					if button.Active and gearContextMenu.Parent.Active then
+					if
+						button.Active
+						and gearContextMenu.Parent
+						and gearContextMenu.Parent.Active
+					then
 						clearHighlight(button)
 					end
 				end)
@@ -475,17 +518,17 @@ local function resizeGrid()
 				end
 
 				local beginPos
-				buttonClone.DragBegin:connect(function(value)
+				buttonDragBeginCons[buttonClone] = buttonClone.DragBegin:connect(function(value)
 					waitForChild(buttonClone, "Background")
 					buttonClone.Background.ZIndex = 10
 					buttonClone.ZIndex = 10
 					beginPos = value
 				end)
-				buttonClone.DragStopped:connect(function(x, y)
+				buttonDragStoppedCons[buttonClone] = buttonClone.DragStopped:connect(function(x, y)
 					waitForChild(buttonClone, "Background")
 					buttonClone.Background.ZIndex = 1
 					buttonClone.ZIndex = 2
-					if beginPos ~= buttonClone.Position then
+					if beginPos and beginPos ~= buttonClone.Position then
 						if not checkForSwap(buttonClone, x, y) then
 							buttonClone:TweenPosition(
 								beginPos,
@@ -503,7 +546,7 @@ local function resizeGrid()
 						end
 					end
 				end)
-				local clickTime = tick()
+				local clickTime = 0
 				mouseEnterCons[buttonClone] = buttonClone.MouseEnter:connect(
 					function()
 						previewGear(buttonClone)
@@ -585,20 +628,21 @@ local function addToGrid(child: Tool | HopperBin)
 		then
 			if ancestryCon then
 				ancestryCon:disconnect()
+				ancestryCon = nil
 			end
 			if changeCon then
 				changeCon:disconnect()
+				changeCon = nil
 			end
+			itemCons[child] = nil
 
 			for _, v in pairs(backpackItems) do
 				if v == thisObject then
-					if mouseEnterCons[buttons[v]] then
-						mouseEnterCons[buttons[v]]:disconnect()
+					local button = buttons[v]
+					if button then
+						disconnectButtonConnections(button)
+						button:Destroy()
 					end
-					if mouseClickCons[buttons[v]] then
-						mouseClickCons[buttons[v]]:disconnect()
-					end
-					buttons[v].Parent = nil
 					buttons[v] = nil
 					break
 				end
@@ -609,6 +653,7 @@ local function addToGrid(child: Tool | HopperBin)
 		resizeGrid()
 		updateGridActive()
 	end)
+	itemCons[child] = { changeCon, ancestryCon }
 	resizeGrid()
 end
 
@@ -778,7 +823,7 @@ local function setupCharacterConnections()
 	centerGear(currentLoadout:GetChildren())
 end
 
-function removeCharacterConnections()
+local function removeCharacterConnections()
 	if characterChildAddedCon then
 		characterChildAddedCon:disconnect()
 	end
@@ -798,7 +843,11 @@ local function filterGear(terms)
 	local filteredGear = {}
 	for _, v in pairs(backpackItems) do
 		local button = buttons[v]
-		if button then
+		if
+			button
+			and button:FindFirstChild "GearReference"
+			and button.GearReference.Value
+		then
 			local gearString = string.lower(button.GearReference.Value.Name)
 			gearString = trim(gearString)
 			for i = 1, #terms do
@@ -842,13 +891,20 @@ local function showSearchGear(searchTerms)
 end
 
 local function nukeBackpack()
-	while #buttons > 0 do
-		table.remove(buttons)
+	for child, cons in pairs(itemCons) do
+		if cons[1] then
+			cons[1]:disconnect()
+		end
+		if cons[2] then
+			cons[2]:disconnect()
+		end
+	end
+	itemCons = {}
+	for _, button in pairs(buttons) do
+		disconnectButtonConnections(button)
+		button:Destroy()
 	end
 	buttons = {}
-	while #backpackItems > 0 do
-		table.remove(backpackItems)
-	end
 	backpackItems = {}
 	local scrollingFrameChildren = grid.ScrollingFrame:GetChildren()
 	for i = 1, #scrollingFrameChildren do

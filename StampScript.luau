@@ -2750,8 +2750,8 @@ local function onInsertMouseButton1Down()
 	if
 		not (
 			Data.Stamp.CurrentParts
-			or Data.Stamp.CurrentParts[1]
-			or Data.Stamp.CurrentParts[1].Name == "MegaClusterCube"
+			and Data.Stamp.CurrentParts[1]
+			and Data.Stamp.CurrentParts[1].Name == "MegaClusterCube"
 		) or eyeDropperConnection
 	then
 		return
@@ -2763,7 +2763,7 @@ local function onInsertMouseButton1Down()
 	end
 
 	HighScalabilityLine.Dimensions = 1
-	HighScalabilityLine.Start = Data.Stamp.CurrentParts[1].CFrame.p -- TODO: "CFrame is not a valid member of Model" - Heliodex
+	HighScalabilityLine.Start = Data.Stamp.CurrentParts[1].CFrame.p
 end
 
 ------------------------ EyeDropper Code -------------------------------------------

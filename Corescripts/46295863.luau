@@ -2502,6 +2502,11 @@ local function createReportAbuseDialog()
 	cancelButton.MouseButton1Click:connect(closeAndResetDialog)
 
 	reportAbuseButton.MouseButton1Click:connect(function()
+		-- the dialog can be hidden without closeAndResetDialog (e.g. by Escape), so clear any stale combo box first
+		local oldComboBox = reportAbuseFrame:FindFirstChild "PlayersComboBox"
+		if oldComboBox then
+			oldComboBox.Parent = nil
+		end
 		createPlayersDropDown().Parent = reportAbuseFrame
 		table.insert(centerDialogs, shield)
 		GuiService:AddCenterDialog(

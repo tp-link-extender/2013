@@ -836,10 +836,6 @@ end
 
 
 function setUpRestrictions()
-	playerModel = game.Workspace.ActiveParts:FindFirstChild(player.Name .. "'s parts")
-
-	local takenAreas = game.Workspace.BuildingAreas:GetChildren()
-
 	waitForChild(player, "playerNumber")
 		
 	if(player.playerNumber.Value == 0) then

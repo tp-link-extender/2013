@@ -497,7 +497,7 @@ function Chat:CreateMessage(cPlayer, message)
 		TextStrokeTransparency = 0.75,
 		--Active = false;
 	}
-	if cPlayer.Neutral then
+	if not cPlayer or cPlayer.Neutral then
 		pLabel.TextColor3 = Chat:ComputeChatColor(pName)
 	else
 		pLabel.TextColor3 = cPlayer.TeamColor.Color
@@ -532,7 +532,7 @@ function Chat:CreateMessage(cPlayer, message)
 	}
 	mLabel.Text = nString .. message
 
-	if not pName then
+	if not cPlayer then
 		pLabel.Text = ""
 		mLabel.TextColor3 = Color3.new(0, 0.4, 1.0)
 	end

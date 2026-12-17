@@ -227,7 +227,7 @@ local function insertGear(gear, addToSlot)
 			end
 		end
 
-		if pos == 1 and gearSlots[1] ~= "empty" then
+		if not pos then
 			gear:remove()
 			return
 		end -- we are currently full, can't add in

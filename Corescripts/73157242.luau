@@ -1480,7 +1480,7 @@ local function ResolveMegaClusterStamp(
 									)
 
 								if okToStampTerrainBlock then
-									if waterForceTag then
+									if waterForceTag and waterForceDirectionTag then
 										cluster:SetWaterCell(
 											cellPos.X,
 											cellPos.Y,
@@ -1519,7 +1519,11 @@ local function ResolveMegaClusterStamp(
 									end
 								end
 							end
-							stepVect[1] += incrementVect[1]
+							if incrementVect[1] then
+								stepVect[1] += incrementVect[1]
+							else
+								stepVect[1] = Vector3.new(1, 0, 0)
+							end
 						end
 						if incrementVect[2] then
 							while
@@ -2448,7 +2452,7 @@ function RbxStamper.SetupStamperDragger(
 					and cellPos.Y < cMax.Y
 					and cellPos.Z < cMax.Z
 				then
-					if waterForceTag then
+					if waterForceTag and waterForceDirectionTag then
 						cluster:SetWaterCell(
 							cellPos.X,
 							cellPos.Y,
@@ -2833,7 +2837,9 @@ function RbxStamper.SetupStamperDragger(
 					return
 				end
 				movingLock = true
-				DoStamperMouseMove(Mouse)
+				pcall(function()
+					DoStamperMouseMove(Mouse)
+				end)
 				movingLock = false
 			end)
 		)
@@ -2852,8 +2858,10 @@ function RbxStamper.SetupStamperDragger(
 				while movingLock do
 					wait()
 				end
-				stamped.Value = DoStamperMouseUp(Mouse)
-				resetHighScalabilityLine()
+				pcall(function()
+					stamped.Value = DoStamperMouseUp(Mouse)
+					resetHighScalabilityLine()
+				end)
 				stampUpLock = false
 			end)
 		)

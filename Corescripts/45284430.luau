@@ -690,7 +690,7 @@ function RbxGui.GetFontHeight(font, fontSize)
 			error "Unknown FontSize"
 		end
 	else
-		error("Unknown Font " .. font)
+		error(`Unknown Font {font}`)
 	end
 end
 

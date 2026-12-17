@@ -3363,7 +3363,7 @@ function RbxGui.CreateSetPanel(
 	local function loadSectionOfItems(setGui, rows: number, columns: number)
 		local pageSize = rows * columns
 
-		if arrayPosition > #contents then
+		if not contents or arrayPosition > #contents then
 			return
 		end
 

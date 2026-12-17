@@ -20,9 +20,8 @@ end
 local function waitForChild(instance: Instance, name: string)
 	while not instance:FindFirstChild(name) do
 		instance.ChildAdded:wait()
-		return instance:FindFirstChild(name)
 	end
-	return nil
+	return instance:FindFirstChild(name)
 end
 
 local mainFrame: Frame & {

@@ -52,6 +52,22 @@ local function makePopupInvisible()
 	end
 end
 
+local popupShowId = 0
+
+local function showPopup(popup)
+	popupShowId += 1
+	popup.Visible = true
+end
+
+local function hidePopupAfterTween()
+	local showId = popupShowId
+	return function()
+		if showId == popupShowId then
+			makePopupInvisible()
+		end
+	end
+end
+
 local function showOneButton()
 	local popup = gui:FindFirstChild "Popup" :: Popup
 	if not popup then
@@ -87,7 +103,7 @@ local function makeFriend(fromPlayer, toPlayer)
 		path(`thumbs/avatar.ashx?userId={fromPlayer.userId}&x=352&y=352`)
 
 	showTwoButtons()
-	popup.Visible = true
+	showPopup(popup)
 	popup.AcceptButton.Text = "Accept"
 	popup.DeclineButton.Text = "Decline"
 	popup:TweenSize(
@@ -101,7 +117,6 @@ local function makeFriend(fromPlayer, toPlayer)
 	local yesCon, noCon
 
 	yesCon = popup.AcceptButton.MouseButton1Click:connect(function()
-		popup.Visible = false
 		toPlayer:RequestFriendship(fromPlayer)
 		if yesCon then
 			yesCon:disconnect()
@@ -115,12 +130,11 @@ local function makeFriend(fromPlayer, toPlayer)
 			Enum.EasingStyle.Quart,
 			1,
 			true,
-			makePopupInvisible()
+			hidePopupAfterTween()
 		)
 	end)
 
 	noCon = popup.DeclineButton.MouseButton1Click:connect(function()
-		popup.Visible = false
 		toPlayer:RevokeFriendship(fromPlayer)
 		friendRequestBlacklist[fromPlayer] = true
 		print "pop up blacklist"
@@ -136,7 +150,7 @@ local function makeFriend(fromPlayer, toPlayer)
 			Enum.EasingStyle.Quart,
 			1,
 			true,
-			makePopupInvisible()
+			hidePopupAfterTween()
 		)
 	end)
 end
@@ -234,7 +248,7 @@ if teleportEnabled then
 				Enum.EasingStyle.Quart,
 				1,
 				true,
-				makePopupInvisible()
+				hidePopupAfterTween()
 			)
 		end)
 		GuiService:AddCenterDialog(
@@ -243,7 +257,7 @@ if teleportEnabled then
 			--ShowFunction
 			function()
 				showOneButton()
-				gui:FindFirstChild("Popup").Visible = true
+				showPopup(popup)
 				popup:TweenSize(
 					UDim2.new(0, 330, 0, 350),
 					Enum.EasingDirection.Out,
@@ -260,7 +274,7 @@ if teleportEnabled then
 					Enum.EasingStyle.Quart,
 					1,
 					true,
-					makePopupInvisible()
+					hidePopupAfterTween()
 				)
 			end
 		)
@@ -286,7 +300,7 @@ if teleportEnabled then
 				Enum.EasingStyle.Quart,
 				1,
 				true,
-				makePopupInvisible()
+				hidePopupAfterTween()
 			)
 		end
 
@@ -310,7 +324,7 @@ if teleportEnabled then
 						Enum.EasingStyle.Quart,
 						1,
 						true,
-						makePopupInvisible()
+						hidePopupAfterTween()
 					)
 				end)
 				GuiService:AddCenterDialog(
@@ -319,7 +333,7 @@ if teleportEnabled then
 					--ShowFunction
 					function()
 						showOneButton()
-						getPopup().Visible = true
+						showPopup(popup)
 						popup:TweenSize(
 							UDim2.new(0, 330, 0, 350),
 							Enum.EasingDirection.Out,
@@ -336,7 +350,7 @@ if teleportEnabled then
 							Enum.EasingStyle.Quart,
 							1,
 							true,
-							makePopupInvisible()
+							hidePopupAfterTween()
 						)
 					end
 				)
@@ -359,7 +373,7 @@ if teleportEnabled then
 					showTwoButtons()
 					popup.AcceptButton.Text = "Leave"
 					popup.DeclineButton.Text = "Stay"
-					gui:FindFirstChild("Popup").Visible = true
+					showPopup(popup)
 					popup:TweenSize(
 						UDim2.new(0, 330, 0, 350),
 						Enum.EasingDirection.Out,
@@ -376,14 +390,14 @@ if teleportEnabled then
 						Enum.EasingStyle.Quart,
 						1,
 						true,
-						makePopupInvisible()
+						hidePopupAfterTween()
 					)
 				end
 			)
 		end)
 
 		if centerDialogSuccess == false then
-			gui:FindFirstChild("Popup").Visible = true
+			showPopup(popup)
 			popup.AcceptButton.Text = "Leave"
 			popup.DeclineButton.Text = "Stay"
 			popup:TweenSize(

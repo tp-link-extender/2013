@@ -3006,6 +3006,7 @@ local function RemovePlayerFrame(tplayer)
 	AddingFrameLock = true
 
 	local tteam
+	local found = false
 	for i, key in ipairs(PlayerFrames) do
 		if tplayer == key.Player then
 			if PopUpClipFrame.Parent == key.Frame then
@@ -3014,7 +3015,13 @@ local function RemovePlayerFrame(tplayer)
 			key.Frame:Destroy()
 			tteam = key.MyTeam
 			table.remove(PlayerFrames, i)
+			found = true
+			break
 		end
+	end
+	if not found then
+		AddingFrameLock = false
+		return
 	end
 	if tteam then
 		for j, tentry in ipairs(tteam.MyPlayers) do

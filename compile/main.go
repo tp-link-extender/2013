@@ -64,7 +64,12 @@ func processScript(s Script) error {
 	configPath := fmt.Sprintf("../%s.json5", s.config)
 	cmd := exec.Command("darklua", "process", "-c", configPath, s.entrypoint, s.output)
 
-	return cmd.Run()
+	// include darklua's output, as its exit status alone doesn't say what went wrong
+	if out, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("darklua failed on %s: %w\n%s", s.entrypoint, err, out)
+	}
+
+	return nil
 }
 
 func signScript(in, out string, sk *rsa.PrivateKey, id string, total *int) error {
@@ -104,7 +109,7 @@ func trimExt(n string) string {
 func readScripts(in, out string) ([]Script, error) {
 	readDir, err := os.ReadDir(in)
 	if err != nil {
-		return nil, fmt.Errorf("failed to read cores directory: %w", err)
+		return nil, fmt.Errorf("failed to read %s: %w", in, err)
 	}
 
 	var scripts []Script

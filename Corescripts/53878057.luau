@@ -106,8 +106,6 @@ local guiTweenSpeed = 0.5
 
 local firstInstanceOfLoadout = false
 
-local inventory = {}
-
 local gearSlots = {}
 for i = 1, maxNumLoadoutItems do
 	gearSlots[i] = "empty"
@@ -668,15 +666,6 @@ local function hideToolTip(button, _)
 	end
 end
 
-local function removeFromInventory(child)
-	for i = 1, #inventory do
-		if inventory[i] == child then
-			table.remove(inventory, i)
-			inventory[i] = nil
-		end
-	end
-end
-
 local function addingPlayerChild(
 	child,
 	equipped,
@@ -885,7 +874,6 @@ local function addingPlayerChild(
 			if childChangeCon then
 				childChangeCon:disconnect()
 			end
-			removeFromInventory(child)
 		elseif newParent == Players.LocalPlayer.Backpack then
 			normaliseButton(gearClone)
 		end
@@ -920,29 +908,6 @@ local function addingPlayerChild(
 			end
 		end
 	end)
-end
-
-local function addToInventory(child)
-	if not child:IsA "Tool" or not child:IsA "HopperBin" then
-		return
-	end
-
-	local slot
-	for i = 1, #inventory do
-		if inventory[i] and inventory[i] == child then
-			return
-		elseif not inventory[i] then
-			slot = i
-		end
-	end
-
-	if slot then
-		inventory[slot] = child
-	elseif #inventory < 1 then
-		inventory[1] = child
-	else
-		inventory[#inventory + 1] = child
-	end
 end
 
 local function spreadOutGear()
@@ -1025,13 +990,11 @@ local function setupBackpackListener()
 			end
 		end
 		addingPlayerChild(child)
-		addToInventory(child)
 	end)
 end
 
 local function playerCharacterChildAdded(child)
 	addingPlayerChild(child, true)
-	addToInventory(child)
 end
 
 local function activateLoadout()

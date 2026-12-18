@@ -199,7 +199,10 @@ delay(0, function()
 
 	-- Now start the connection
 	NetworkServer:Start(_SERVER_PORT)
-	Visit:SetPing(_SERVER_PRESENCE_URL, 30)
+	-- Studio has no presence URL and its command-line scripts cannot call SetPing.
+	if _SERVER_PRESENCE_URL ~= "" then
+		Visit:SetPing(_SERVER_PRESENCE_URL, 30)
+	end
 	ScriptContext:SetTimeout(10)
 	ScriptContext.ScriptsDisabled = false
 

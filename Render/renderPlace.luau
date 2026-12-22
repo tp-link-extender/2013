@@ -9,6 +9,10 @@ local function capture()
 	game:SetPlaceID(_ASSET_ID, false)
 	game:Load(_MAP_LOCATION)
 
+	-- RCC draws StarterGui when there is no local player. Only clear the render job's copy.
+	game:GetService("StarterGui"):ClearAllChildren()
+	game:GetService("CoreGui"):ClearAllChildren()
+
 	if not workspace.CurrentCamera then
 		local target = Vector3.new(0, 0, 0)
 		for _, item in ipairs(workspace:GetChildren()) do

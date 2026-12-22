@@ -3571,6 +3571,7 @@ declare _IS_STUDIO_JOIN: string
 declare _USERNAME: any
 declare _MAP_LOCATION: string
 declare _MESH_LOCATION: string
+declare _MODEL_LOCATION: string
 -- declare _MAP_LOCATION_EXISTS: boolean
 declare _SERVER: boolean
 declare _CLIENT: boolean

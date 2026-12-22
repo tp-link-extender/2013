@@ -9,10 +9,10 @@ type QDir = string
 type QFont = string
 type Object = Instance
 
-declare class Enum
+declare extern type Enum with
 end
 
-declare class EnumItem
+declare extern type EnumItem with
     Name: string
     Value: number
 end
@@ -29,56 +29,56 @@ declare function Spawn<T...>(callback: (T...) -> ())
 declare function version(): string
 declare function printidentity(prefix: string?)
 
-declare class EnumAASamples extends EnumItem end
-declare class EnumAASamples_INTERNAL extends Enum
+declare extern type EnumAASamples extends EnumItem with end
+declare extern type EnumAASamples_INTERNAL extends Enum with
 	["4"]: EnumAASamples
 	["8"]: EnumAASamples
 	None: EnumAASamples
 end
-declare class EnumAccessType extends EnumItem end
-declare class EnumAccessType_INTERNAL extends Enum
+declare extern type EnumAccessType extends EnumItem with end
+declare extern type EnumAccessType_INTERNAL extends Enum with
 	Everyone: EnumAccessType
 	Friends: EnumAccessType
 	InviteOnly: EnumAccessType
 	Me: EnumAccessType
 end
-declare class EnumActionType extends EnumItem end
-declare class EnumActionType_INTERNAL extends Enum
+declare extern type EnumActionType extends EnumItem with end
+declare extern type EnumActionType_INTERNAL extends Enum with
 	Draw: EnumActionType
 	Lose: EnumActionType
 	Nothing: EnumActionType
 	Pause: EnumActionType
 	Win: EnumActionType
 end
-declare class EnumAnimationPriority extends EnumItem end
-declare class EnumAnimationPriority_INTERNAL extends Enum
+declare extern type EnumAnimationPriority extends EnumItem with end
+declare extern type EnumAnimationPriority_INTERNAL extends Enum with
 	Action: EnumAnimationPriority
 	Core: EnumAnimationPriority
 	Idle: EnumAnimationPriority
 	Movement: EnumAnimationPriority
 end
-declare class EnumAntialiasing extends EnumItem end
-declare class EnumAntialiasing_INTERNAL extends Enum
+declare extern type EnumAntialiasing extends EnumItem with end
+declare extern type EnumAntialiasing_INTERNAL extends Enum with
 	Automatic: EnumAntialiasing
 	Off: EnumAntialiasing
 	On: EnumAntialiasing
 end
-declare class EnumAxis extends EnumItem end
-declare class EnumAxis_INTERNAL extends Enum
+declare extern type EnumAxis extends EnumItem with end
+declare extern type EnumAxis_INTERNAL extends Enum with
 	X: EnumAxis
 	Y: EnumAxis
 	Z: EnumAxis
 end
-declare class EnumBinType extends EnumItem end
-declare class EnumBinType_INTERNAL extends Enum
+declare extern type EnumBinType extends EnumItem with end
+declare extern type EnumBinType_INTERNAL extends Enum with
 	Clone: EnumBinType
 	GameTool: EnumBinType
 	Grab: EnumBinType
 	Hammer: EnumBinType
 	Script: EnumBinType
 end
-declare class EnumBodyPart extends EnumItem end
-declare class EnumBodyPart_INTERNAL extends Enum
+declare extern type EnumBodyPart extends EnumItem with end
+declare extern type EnumBodyPart_INTERNAL extends Enum with
 	Head: EnumBodyPart
 	LeftArm: EnumBodyPart
 	LeftLeg: EnumBodyPart
@@ -86,29 +86,29 @@ declare class EnumBodyPart_INTERNAL extends Enum
 	RightLeg: EnumBodyPart
 	Torso: EnumBodyPart
 end
-declare class EnumButton extends EnumItem end
-declare class EnumButton_INTERNAL extends Enum
+declare extern type EnumButton extends EnumItem with end
+declare extern type EnumButton_INTERNAL extends Enum with
 	Dismount: EnumButton
 	Jump: EnumButton
 end
-declare class EnumButtonStyle extends EnumItem end
-declare class EnumButtonStyle_INTERNAL extends Enum
+declare extern type EnumButtonStyle extends EnumItem with end
+declare extern type EnumButtonStyle_INTERNAL extends Enum with
 	Custom: EnumButtonStyle
 	RobloxButton: EnumButtonStyle
 	RobloxButtonDefault: EnumButtonStyle
 end
-declare class EnumCameraMode extends EnumItem end
-declare class EnumCameraMode_INTERNAL extends Enum
+declare extern type EnumCameraMode extends EnumItem with end
+declare extern type EnumCameraMode_INTERNAL extends Enum with
 	Classic: EnumCameraMode
 	LockFirstPerson: EnumCameraMode
 end
-declare class EnumCameraPanMode extends EnumItem end
-declare class EnumCameraPanMode_INTERNAL extends Enum
+declare extern type EnumCameraPanMode extends EnumItem with end
+declare extern type EnumCameraPanMode_INTERNAL extends Enum with
 	Classic: EnumCameraPanMode
 	EdgeBump: EnumCameraPanMode
 end
-declare class EnumCameraType extends EnumItem end
-declare class EnumCameraType_INTERNAL extends Enum
+declare extern type EnumCameraType extends EnumItem with end
+declare extern type EnumCameraType_INTERNAL extends Enum with
 	Attach: EnumCameraType
 	Custom: EnumCameraType
 	Fixed: EnumCameraType
@@ -117,16 +117,16 @@ declare class EnumCameraType_INTERNAL extends Enum
 	Track: EnumCameraType
 	Watch: EnumCameraType
 end
-declare class EnumCellBlock extends EnumItem end
-declare class EnumCellBlock_INTERNAL extends Enum
+declare extern type EnumCellBlock extends EnumItem with end
+declare extern type EnumCellBlock_INTERNAL extends Enum with
 	CornerWedge: EnumCellBlock
 	HorizontalWedge: EnumCellBlock
 	InverseCornerWedge: EnumCellBlock
 	Solid: EnumCellBlock
 	VerticalWedge: EnumCellBlock
 end
-declare class EnumCellMaterial extends EnumItem end
-declare class EnumCellMaterial_INTERNAL extends Enum
+declare extern type EnumCellMaterial extends EnumItem with end
+declare extern type EnumCellMaterial_INTERNAL extends Enum with
 	Aluminum: EnumCellMaterial
 	Asphalt: EnumCellMaterial
 	BluePlastic: EnumCellMaterial
@@ -146,77 +146,77 @@ declare class EnumCellMaterial_INTERNAL extends Enum
 	WoodLog: EnumCellMaterial
 	WoodPlank: EnumCellMaterial
 end
-declare class EnumCellOrientation extends EnumItem end
-declare class EnumCellOrientation_INTERNAL extends Enum
+declare extern type EnumCellOrientation extends EnumItem with end
+declare extern type EnumCellOrientation_INTERNAL extends Enum with
 	NegX: EnumCellOrientation
 	NegZ: EnumCellOrientation
 	X: EnumCellOrientation
 	Z: EnumCellOrientation
 end
-declare class EnumCenterDialogType extends EnumItem end
-declare class EnumCenterDialogType_INTERNAL extends Enum
+declare extern type EnumCenterDialogType extends EnumItem with end
+declare extern type EnumCenterDialogType_INTERNAL extends Enum with
 	ModalDialog: EnumCenterDialogType
 	PlayerInitiatedDialog: EnumCenterDialogType
 	QuitDialog: EnumCenterDialogType
 	UnsolicitedDialog: EnumCenterDialogType
 end
-declare class EnumChatColor extends EnumItem end
-declare class EnumChatColor_INTERNAL extends Enum
+declare extern type EnumChatColor extends EnumItem with end
+declare extern type EnumChatColor_INTERNAL extends Enum with
 	Blue: EnumChatColor
 	Green: EnumChatColor
 	Red: EnumChatColor
 end
-declare class EnumChatMode extends EnumItem end
-declare class EnumChatMode_INTERNAL extends Enum
+declare extern type EnumChatMode extends EnumItem with end
+declare extern type EnumChatMode_INTERNAL extends Enum with
 	Menu: EnumChatMode
 	TextAndMenu: EnumChatMode
 end
-declare class EnumChatStyle extends EnumItem end
-declare class EnumChatStyle_INTERNAL extends Enum
+declare extern type EnumChatStyle extends EnumItem with end
+declare extern type EnumChatStyle_INTERNAL extends Enum with
 	Bubble: EnumChatStyle
 	Classic: EnumChatStyle
 	ClassicAndBubble: EnumChatStyle
 end
-declare class EnumConcurrencyModel extends EnumItem end
-declare class EnumConcurrencyModel_INTERNAL extends Enum
+declare extern type EnumConcurrencyModel extends EnumItem with end
+declare extern type EnumConcurrencyModel_INTERNAL extends Enum with
 	Empirical: EnumConcurrencyModel
 	Logical: EnumConcurrencyModel
 	Safe: EnumConcurrencyModel
 	Serial: EnumConcurrencyModel
 end
-declare class EnumControlMode extends EnumItem end
-declare class EnumControlMode_INTERNAL extends Enum
+declare extern type EnumControlMode extends EnumItem with end
+declare extern type EnumControlMode_INTERNAL extends Enum with
 	Classic: EnumControlMode
 	MouseLockSwitch: EnumControlMode
 end
-declare class EnumCoreGuiType extends EnumItem end
-declare class EnumCoreGuiType_INTERNAL extends Enum
+declare extern type EnumCoreGuiType extends EnumItem with end
+declare extern type EnumCoreGuiType_INTERNAL extends Enum with
 	All: EnumCoreGuiType
 	Backpack: EnumCoreGuiType
 	Chat: EnumCoreGuiType
 	Health: EnumCoreGuiType
 	PlayerList: EnumCoreGuiType
 end
-declare class EnumCreatorType extends EnumItem end
-declare class EnumCreatorType_INTERNAL extends Enum
+declare extern type EnumCreatorType extends EnumItem with end
+declare extern type EnumCreatorType_INTERNAL extends Enum with
 	Group: EnumCreatorType
 	User: EnumCreatorType
 end
-declare class EnumCurrencyType extends EnumItem end
-declare class EnumCurrencyType_INTERNAL extends Enum
+declare extern type EnumCurrencyType extends EnumItem with end
+declare extern type EnumCurrencyType_INTERNAL extends Enum with
 	Default: EnumCurrencyType
 	Robux: EnumCurrencyType
 	Tix: EnumCurrencyType
 end
-declare class EnumD3DDEVTYPE extends EnumItem end
-declare class EnumD3DDEVTYPE_INTERNAL extends Enum
+declare extern type EnumD3DDEVTYPE extends EnumItem with end
+declare extern type EnumD3DDEVTYPE_INTERNAL extends Enum with
 	D3DDEVTYPE_HAL: EnumD3DDEVTYPE
 	D3DDEVTYPE_NULLREF: EnumD3DDEVTYPE
 	D3DDEVTYPE_REF: EnumD3DDEVTYPE
 	D3DDEVTYPE_SW: EnumD3DDEVTYPE
 end
-declare class EnumD3DFORMAT extends EnumItem end
-declare class EnumD3DFORMAT_INTERNAL extends Enum
+declare extern type EnumD3DFORMAT extends EnumItem with end
+declare extern type EnumD3DFORMAT_INTERNAL extends Enum with
 	D3DFMT_A16B16G16R16: EnumD3DFORMAT
 	D3DFMT_A16B16G16R16F: EnumD3DFORMAT
 	D3DFMT_A1R5G5B5: EnumD3DFORMAT
@@ -268,26 +268,26 @@ declare class EnumD3DFORMAT_INTERNAL extends Enum
 	D3DFMT_X8L8V8U8: EnumD3DFORMAT
 	D3DFMT_X8R8G8B8: EnumD3DFORMAT
 end
-declare class EnumDialogPurpose extends EnumItem end
-declare class EnumDialogPurpose_INTERNAL extends Enum
+declare extern type EnumDialogPurpose extends EnumItem with end
+declare extern type EnumDialogPurpose_INTERNAL extends Enum with
 	Help: EnumDialogPurpose
 	Quest: EnumDialogPurpose
 	Shop: EnumDialogPurpose
 end
-declare class EnumDialogTone extends EnumItem end
-declare class EnumDialogTone_INTERNAL extends Enum
+declare extern type EnumDialogTone extends EnumItem with end
+declare extern type EnumDialogTone_INTERNAL extends Enum with
 	Enemy: EnumDialogTone
 	Friendly: EnumDialogTone
 	Neutral: EnumDialogTone
 end
-declare class EnumEasingDirection extends EnumItem end
-declare class EnumEasingDirection_INTERNAL extends Enum
+declare extern type EnumEasingDirection extends EnumItem with end
+declare extern type EnumEasingDirection_INTERNAL extends Enum with
 	In: EnumEasingDirection
 	InOut: EnumEasingDirection
 	Out: EnumEasingDirection
 end
-declare class EnumEasingStyle extends EnumItem end
-declare class EnumEasingStyle_INTERNAL extends Enum
+declare extern type EnumEasingStyle extends EnumItem with end
+declare extern type EnumEasingStyle_INTERNAL extends Enum with
 	Back: EnumEasingStyle
 	Bounce: EnumEasingStyle
 	Elastic: EnumEasingStyle
@@ -297,8 +297,8 @@ declare class EnumEasingStyle_INTERNAL extends Enum
 	Quint: EnumEasingStyle
 	Sine: EnumEasingStyle
 end
-declare class EnumEnviromentalPhysicsThrottle extends EnumItem end
-declare class EnumEnviromentalPhysicsThrottle_INTERNAL extends Enum
+declare extern type EnumEnviromentalPhysicsThrottle extends EnumItem with end
+declare extern type EnumEnviromentalPhysicsThrottle_INTERNAL extends Enum with
 	Always: EnumEnviromentalPhysicsThrottle
 	DefaultAuto: EnumEnviromentalPhysicsThrottle
 	Disabled: EnumEnviromentalPhysicsThrottle
@@ -307,33 +307,33 @@ declare class EnumEnviromentalPhysicsThrottle_INTERNAL extends Enum
 	Skip4: EnumEnviromentalPhysicsThrottle
 	Skip8: EnumEnviromentalPhysicsThrottle
 end
-declare class EnumErrorReporting extends EnumItem end
-declare class EnumErrorReporting_INTERNAL extends Enum
+declare extern type EnumErrorReporting extends EnumItem with end
+declare extern type EnumErrorReporting_INTERNAL extends Enum with
 	DontReport: EnumErrorReporting
 	Prompt: EnumErrorReporting
 	Report: EnumErrorReporting
 end
-declare class EnumExplosionType extends EnumItem end
-declare class EnumExplosionType_INTERNAL extends Enum
+declare extern type EnumExplosionType extends EnumItem with end
+declare extern type EnumExplosionType_INTERNAL extends Enum with
 	Craters: EnumExplosionType
 	CratersAndDebris: EnumExplosionType
 	NoCraters: EnumExplosionType
 end
-declare class EnumFilterResult extends EnumItem end
-declare class EnumFilterResult_INTERNAL extends Enum
+declare extern type EnumFilterResult extends EnumItem with end
+declare extern type EnumFilterResult_INTERNAL extends Enum with
 	Accepted: EnumFilterResult
 	Rejected: EnumFilterResult
 end
-declare class EnumFont extends EnumItem end
-declare class EnumFont_INTERNAL extends Enum
+declare extern type EnumFont extends EnumItem with end
+declare extern type EnumFont_INTERNAL extends Enum with
 	Arial: EnumFont
 	ArialBold: EnumFont
 	Legacy: EnumFont
 	SourceSans: EnumFont
 	SourceSansBold: EnumFont
 end
-declare class EnumFontSize extends EnumItem end
-declare class EnumFontSize_INTERNAL extends Enum
+declare extern type EnumFontSize extends EnumItem with end
+declare extern type EnumFontSize_INTERNAL extends Enum with
 	Size10: EnumFontSize
 	Size11: EnumFontSize
 	Size12: EnumFontSize
@@ -345,15 +345,15 @@ declare class EnumFontSize_INTERNAL extends Enum
 	Size8: EnumFontSize
 	Size9: EnumFontSize
 end
-declare class EnumFormFactor extends EnumItem end
-declare class EnumFormFactor_INTERNAL extends Enum
+declare extern type EnumFormFactor extends EnumItem with end
+declare extern type EnumFormFactor_INTERNAL extends Enum with
 	Brick: EnumFormFactor
 	Custom: EnumFormFactor
 	Plate: EnumFormFactor
 	Symmetric: EnumFormFactor
 end
-declare class EnumFrameStyle extends EnumItem end
-declare class EnumFrameStyle_INTERNAL extends Enum
+declare extern type EnumFrameStyle extends EnumItem with end
+declare extern type EnumFrameStyle_INTERNAL extends Enum with
 	ChatBlue: EnumFrameStyle
 	ChatGreen: EnumFrameStyle
 	ChatRed: EnumFrameStyle
@@ -361,40 +361,40 @@ declare class EnumFrameStyle_INTERNAL extends Enum
 	RobloxRound: EnumFrameStyle
 	RobloxSquare: EnumFrameStyle
 end
-declare class EnumFramerateManagerMode extends EnumItem end
-declare class EnumFramerateManagerMode_INTERNAL extends Enum
+declare extern type EnumFramerateManagerMode extends EnumItem with end
+declare extern type EnumFramerateManagerMode_INTERNAL extends Enum with
 	Automatic: EnumFramerateManagerMode
 	Off: EnumFramerateManagerMode
 	On: EnumFramerateManagerMode
 end
-declare class EnumFriendRequestEvent extends EnumItem end
-declare class EnumFriendRequestEvent_INTERNAL extends Enum
+declare extern type EnumFriendRequestEvent extends EnumItem with end
+declare extern type EnumFriendRequestEvent_INTERNAL extends Enum with
 	Accept: EnumFriendRequestEvent
 	Deny: EnumFriendRequestEvent
 	Issue: EnumFriendRequestEvent
 	Revoke: EnumFriendRequestEvent
 end
-declare class EnumFriendStatus extends EnumItem end
-declare class EnumFriendStatus_INTERNAL extends Enum
+declare extern type EnumFriendStatus extends EnumItem with end
+declare extern type EnumFriendStatus_INTERNAL extends Enum with
 	Friend: EnumFriendStatus
 	FriendRequestReceived: EnumFriendStatus
 	FriendRequestSent: EnumFriendStatus
 	NotFriend: EnumFriendStatus
 	Unknown: EnumFriendStatus
 end
-declare class EnumFunctionalTestResult extends EnumItem end
-declare class EnumFunctionalTestResult_INTERNAL extends Enum
+declare extern type EnumFunctionalTestResult extends EnumItem with end
+declare extern type EnumFunctionalTestResult_INTERNAL extends Enum with
 	Error: EnumFunctionalTestResult
 	Passed: EnumFunctionalTestResult
 	Warning: EnumFunctionalTestResult
 end
-declare class EnumGearGenreSetting extends EnumItem end
-declare class EnumGearGenreSetting_INTERNAL extends Enum
+declare extern type EnumGearGenreSetting extends EnumItem with end
+declare extern type EnumGearGenreSetting_INTERNAL extends Enum with
 	AllGenres: EnumGearGenreSetting
 	MatchingGenreOnly: EnumGearGenreSetting
 end
-declare class EnumGearType extends EnumItem end
-declare class EnumGearType_INTERNAL extends Enum
+declare extern type EnumGearType extends EnumItem with end
+declare extern type EnumGearType_INTERNAL extends Enum with
 	BuildingTools: EnumGearType
 	Explosives: EnumGearType
 	MeleeWeapons: EnumGearType
@@ -405,8 +405,8 @@ declare class EnumGearType_INTERNAL extends Enum
 	SocialItems: EnumGearType
 	Transport: EnumGearType
 end
-declare class EnumGenre extends EnumItem end
-declare class EnumGenre_INTERNAL extends Enum
+declare extern type EnumGenre extends EnumItem with end
+declare extern type EnumGenre_INTERNAL extends Enum with
 	Adventure: EnumGenre
 	All: EnumGenre
 	Fantasy: EnumGenre
@@ -422,39 +422,39 @@ declare class EnumGenre_INTERNAL extends Enum
 	War: EnumGenre
 	WildWest: EnumGenre
 end
-declare class EnumGraphicsMode extends EnumItem end
-declare class EnumGraphicsMode_INTERNAL extends Enum
+declare extern type EnumGraphicsMode extends EnumItem with end
+declare extern type EnumGraphicsMode_INTERNAL extends Enum with
 	Automatic: EnumGraphicsMode
 	Direct3D: EnumGraphicsMode
 	NoGraphics: EnumGraphicsMode
 	OpenGL: EnumGraphicsMode
 end
-declare class EnumHandlesStyle extends EnumItem end
-declare class EnumHandlesStyle_INTERNAL extends Enum
+declare extern type EnumHandlesStyle extends EnumItem with end
+declare extern type EnumHandlesStyle_INTERNAL extends Enum with
 	Movement: EnumHandlesStyle
 	Resize: EnumHandlesStyle
 end
-declare class EnumHttpContentType extends EnumItem end
-declare class EnumHttpContentType_INTERNAL extends Enum
+declare extern type EnumHttpContentType extends EnumItem with end
+declare extern type EnumHttpContentType_INTERNAL extends Enum with
 	ApplicationJson: EnumHttpContentType
 	ApplicationUrlEncoded: EnumHttpContentType
 	ApplicationXml: EnumHttpContentType
 	TextPlain: EnumHttpContentType
 	TextXml: EnumHttpContentType
 end
-declare class EnumInOut extends EnumItem end
-declare class EnumInOut_INTERNAL extends Enum
+declare extern type EnumInOut extends EnumItem with end
+declare extern type EnumInOut_INTERNAL extends Enum with
 	Center: EnumInOut
 	Edge: EnumInOut
 	Inset: EnumInOut
 end
-declare class EnumInfoType extends EnumItem end
-declare class EnumInfoType_INTERNAL extends Enum
+declare extern type EnumInfoType extends EnumItem with end
+declare extern type EnumInfoType_INTERNAL extends Enum with
 	Asset: EnumInfoType
 	Product: EnumInfoType
 end
-declare class EnumInputType extends EnumItem end
-declare class EnumInputType_INTERNAL extends Enum
+declare extern type EnumInputType extends EnumItem with end
+declare extern type EnumInputType_INTERNAL extends Enum with
 	Action1: EnumInputType
 	Action2: EnumInputType
 	Action3: EnumInputType
@@ -469,8 +469,8 @@ declare class EnumInputType_INTERNAL extends Enum
 	Throtle: EnumInputType
 	UpDown: EnumInputType
 end
-declare class EnumJointType extends EnumItem end
-declare class EnumJointType_INTERNAL extends Enum
+declare extern type EnumJointType extends EnumItem with end
+declare extern type EnumJointType_INTERNAL extends Enum with
 	Glue: EnumJointType
 	None: EnumJointType
 	Rotate: EnumJointType
@@ -479,25 +479,25 @@ declare class EnumJointType_INTERNAL extends Enum
 	Snap: EnumJointType
 	Weld: EnumJointType
 end
-declare class EnumKeywordFilterType extends EnumItem end
-declare class EnumKeywordFilterType_INTERNAL extends Enum
+declare extern type EnumKeywordFilterType extends EnumItem with end
+declare extern type EnumKeywordFilterType_INTERNAL extends Enum with
 	Exclude: EnumKeywordFilterType
 	Include: EnumKeywordFilterType
 end
-declare class EnumLeftRight extends EnumItem end
-declare class EnumLeftRight_INTERNAL extends Enum
+declare extern type EnumLeftRight extends EnumItem with end
+declare extern type EnumLeftRight_INTERNAL extends Enum with
 	Center: EnumLeftRight
 	Left: EnumLeftRight
 	Right: EnumLeftRight
 end
-declare class EnumLevelOfDetailSetting extends EnumItem end
-declare class EnumLevelOfDetailSetting_INTERNAL extends Enum
+declare extern type EnumLevelOfDetailSetting extends EnumItem with end
+declare extern type EnumLevelOfDetailSetting_INTERNAL extends Enum with
 	High: EnumLevelOfDetailSetting
 	Low: EnumLevelOfDetailSetting
 	Medium: EnumLevelOfDetailSetting
 end
-declare class EnumMaterial extends EnumItem end
-declare class EnumMaterial_INTERNAL extends Enum
+declare extern type EnumMaterial extends EnumItem with end
+declare extern type EnumMaterial_INTERNAL extends Enum with
 	Brick: EnumMaterial
 	Concrete: EnumMaterial
 	CorrodedMetal: EnumMaterial
@@ -515,15 +515,15 @@ declare class EnumMaterial_INTERNAL extends Enum
 	SmoothPlastic: EnumMaterial
 	Wood: EnumMaterial
 end
-declare class EnumMembershipType extends EnumItem end
-declare class EnumMembershipType_INTERNAL extends Enum
+declare extern type EnumMembershipType extends EnumItem with end
+declare extern type EnumMembershipType_INTERNAL extends Enum with
 	BuildersClub: EnumMembershipType
 	None: EnumMembershipType
 	OutrageousBuildersClub: EnumMembershipType
 	TurboBuildersClub: EnumMembershipType
 end
-declare class EnumMeshType extends EnumItem end
-declare class EnumMeshType_INTERNAL extends Enum
+declare extern type EnumMeshType extends EnumItem with end
+declare extern type EnumMeshType_INTERNAL extends Enum with
 	Brick: EnumMeshType
 	CornerWedge: EnumMeshType
 	Cylinder: EnumMeshType
@@ -537,22 +537,22 @@ declare class EnumMeshType_INTERNAL extends Enum
 	Torso: EnumMeshType
 	Wedge: EnumMeshType
 end
-declare class EnumMoveState extends EnumItem end
-declare class EnumMoveState_INTERNAL extends Enum
+declare extern type EnumMoveState extends EnumItem with end
+declare extern type EnumMoveState_INTERNAL extends Enum with
 	AirFree: EnumMoveState
 	Coasting: EnumMoveState
 	Pushing: EnumMoveState
 	Stopped: EnumMoveState
 	Stopping: EnumMoveState
 end
-declare class EnumNameOcclusion extends EnumItem end
-declare class EnumNameOcclusion_INTERNAL extends Enum
+declare extern type EnumNameOcclusion extends EnumItem with end
+declare extern type EnumNameOcclusion_INTERNAL extends Enum with
 	EnemyOcclusion: EnumNameOcclusion
 	NoOcclusion: EnumNameOcclusion
 	OccludeAll: EnumNameOcclusion
 end
-declare class EnumNormalId extends EnumItem end
-declare class EnumNormalId_INTERNAL extends Enum
+declare extern type EnumNormalId extends EnumItem with end
+declare extern type EnumNormalId_INTERNAL extends Enum with
 	Back: EnumNormalId
 	Bottom: EnumNormalId
 	Front: EnumNormalId
@@ -560,53 +560,53 @@ declare class EnumNormalId_INTERNAL extends Enum
 	Right: EnumNormalId
 	Top: EnumNormalId
 end
-declare class EnumPacketPriority extends EnumItem end
-declare class EnumPacketPriority_INTERNAL extends Enum
+declare extern type EnumPacketPriority extends EnumItem with end
+declare extern type EnumPacketPriority_INTERNAL extends Enum with
 	HIGH_PRIORITY: EnumPacketPriority
 	IMMEDIATE_PRIORITY: EnumPacketPriority
 	LOW_PRIORITY: EnumPacketPriority
 	MEDIUM_PRIORITY: EnumPacketPriority
 end
-declare class EnumPacketReliability extends EnumItem end
-declare class EnumPacketReliability_INTERNAL extends Enum
+declare extern type EnumPacketReliability extends EnumItem with end
+declare extern type EnumPacketReliability_INTERNAL extends Enum with
 	RELIABLE: EnumPacketReliability
 	RELIABLE_ORDERED: EnumPacketReliability
 	RELIABLE_SEQUENCED: EnumPacketReliability
 	UNRELIABLE: EnumPacketReliability
 	UNRELIABLE_SEQUENCED: EnumPacketReliability
 end
-declare class EnumPartType extends EnumItem end
-declare class EnumPartType_INTERNAL extends Enum
+declare extern type EnumPartType extends EnumItem with end
+declare extern type EnumPartType_INTERNAL extends Enum with
 	Ball: EnumPartType
 	Block: EnumPartType
 	Cylinder: EnumPartType
 end
-declare class EnumPhysicsReceiveMethod extends EnumItem end
-declare class EnumPhysicsReceiveMethod_INTERNAL extends Enum
+declare extern type EnumPhysicsReceiveMethod extends EnumItem with end
+declare extern type EnumPhysicsReceiveMethod_INTERNAL extends Enum with
 	Direct: EnumPhysicsReceiveMethod
 	Interpolation: EnumPhysicsReceiveMethod
 end
-declare class EnumPhysicsSendMethod extends EnumItem end
-declare class EnumPhysicsSendMethod_INTERNAL extends Enum
+declare extern type EnumPhysicsSendMethod extends EnumItem with end
+declare extern type EnumPhysicsSendMethod_INTERNAL extends Enum with
 	ErrorComputation: EnumPhysicsSendMethod
 	ErrorComputation2: EnumPhysicsSendMethod
 	RoundRobin: EnumPhysicsSendMethod
 	TopNErrors: EnumPhysicsSendMethod
 end
-declare class EnumPlayerChatType extends EnumItem end
-declare class EnumPlayerChatType_INTERNAL extends Enum
+declare extern type EnumPlayerChatType extends EnumItem with end
+declare extern type EnumPlayerChatType_INTERNAL extends Enum with
 	All: EnumPlayerChatType
 	Team: EnumPlayerChatType
 	Whisper: EnumPlayerChatType
 end
-declare class EnumPriorityMethod extends EnumItem end
-declare class EnumPriorityMethod_INTERNAL extends Enum
+declare extern type EnumPriorityMethod extends EnumItem with end
+declare extern type EnumPriorityMethod_INTERNAL extends Enum with
 	AccumulatedError: EnumPriorityMethod
 	FIFO: EnumPriorityMethod
 	LastError: EnumPriorityMethod
 end
-declare class EnumPrismSides extends EnumItem end
-declare class EnumPrismSides_INTERNAL extends Enum
+declare extern type EnumPrismSides extends EnumItem with end
+declare extern type EnumPrismSides_INTERNAL extends Enum with
 	["10"]: EnumPrismSides
 	["20"]: EnumPrismSides
 	["3"]: EnumPrismSides
@@ -614,16 +614,16 @@ declare class EnumPrismSides_INTERNAL extends Enum
 	["6"]: EnumPrismSides
 	["8"]: EnumPrismSides
 end
-declare class EnumPrivilegeType extends EnumItem end
-declare class EnumPrivilegeType_INTERNAL extends Enum
+declare extern type EnumPrivilegeType extends EnumItem with end
+declare extern type EnumPrivilegeType_INTERNAL extends Enum with
 	Admin: EnumPrivilegeType
 	Banned: EnumPrivilegeType
 	Member: EnumPrivilegeType
 	Owner: EnumPrivilegeType
 	Visitor: EnumPrivilegeType
 end
-declare class EnumPyramidSides extends EnumItem end
-declare class EnumPyramidSides_INTERNAL extends Enum
+declare extern type EnumPyramidSides extends EnumItem with end
+declare extern type EnumPyramidSides_INTERNAL extends Enum with
 	["10"]: EnumPyramidSides
 	["20"]: EnumPyramidSides
 	["3"]: EnumPyramidSides
@@ -632,8 +632,8 @@ declare class EnumPyramidSides_INTERNAL extends Enum
 	["6"]: EnumPyramidSides
 	["8"]: EnumPyramidSides
 end
-declare class EnumQualityLevel extends EnumItem end
-declare class EnumQualityLevel_INTERNAL extends Enum
+declare extern type EnumQualityLevel extends EnumItem with end
+declare extern type EnumQualityLevel_INTERNAL extends Enum with
 	Automatic: EnumQualityLevel
 	Level01: EnumQualityLevel
 	Level02: EnumQualityLevel
@@ -657,8 +657,8 @@ declare class EnumQualityLevel_INTERNAL extends Enum
 	Level20: EnumQualityLevel
 	Level21: EnumQualityLevel
 end
-declare class EnumResolution extends EnumItem end
-declare class EnumResolution_INTERNAL extends Enum
+declare extern type EnumResolution extends EnumItem with end
+declare extern type EnumResolution_INTERNAL extends Enum with
 	["1024x600"]: EnumResolution
 	["1024x768"]: EnumResolution
 	["1152x864"]: EnumResolution
@@ -679,8 +679,8 @@ declare class EnumResolution_INTERNAL extends Enum
 	["800x600"]: EnumResolution
 	Automatic: EnumResolution
 end
-declare class EnumReverbType extends EnumItem end
-declare class EnumReverbType_INTERNAL extends Enum
+declare extern type EnumReverbType extends EnumItem with end
+declare extern type EnumReverbType_INTERNAL extends Enum with
 	Alley: EnumReverbType
 	Arena: EnumReverbType
 	Auditorium: EnumReverbType
@@ -706,20 +706,20 @@ declare class EnumReverbType_INTERNAL extends Enum
 	StoneRoom: EnumReverbType
 	UnderWater: EnumReverbType
 end
-declare class EnumRuntimeUndoBehavior extends EnumItem end
-declare class EnumRuntimeUndoBehavior_INTERNAL extends Enum
+declare extern type EnumRuntimeUndoBehavior extends EnumItem with end
+declare extern type EnumRuntimeUndoBehavior_INTERNAL extends Enum with
 	Aggregate: EnumRuntimeUndoBehavior
 	Hybrid: EnumRuntimeUndoBehavior
 	Snapshot: EnumRuntimeUndoBehavior
 end
-declare class EnumSaveFilter extends EnumItem end
-declare class EnumSaveFilter_INTERNAL extends Enum
+declare extern type EnumSaveFilter extends EnumItem with end
+declare extern type EnumSaveFilter_INTERNAL extends Enum with
 	SaveAll: EnumSaveFilter
 	SaveGame: EnumSaveFilter
 	SaveWorld: EnumSaveFilter
 end
-declare class EnumSavedQualitySetting extends EnumItem end
-declare class EnumSavedQualitySetting_INTERNAL extends Enum
+declare extern type EnumSavedQualitySetting extends EnumItem with end
+declare extern type EnumSavedQualitySetting_INTERNAL extends Enum with
 	Automatic: EnumSavedQualitySetting
 	QualityLevel1: EnumSavedQualitySetting
 	QualityLevel10: EnumSavedQualitySetting
@@ -732,27 +732,27 @@ declare class EnumSavedQualitySetting_INTERNAL extends Enum
 	QualityLevel8: EnumSavedQualitySetting
 	QualityLevel9: EnumSavedQualitySetting
 end
-declare class EnumShadow extends EnumItem end
-declare class EnumShadow_INTERNAL extends Enum
+declare extern type EnumShadow extends EnumItem with end
+declare extern type EnumShadow_INTERNAL extends Enum with
 	All: EnumShadow
 	Automatic: EnumShadow
 	CharacterOnly: EnumShadow
 	Off: EnumShadow
 end
-declare class EnumSizeConstraint extends EnumItem end
-declare class EnumSizeConstraint_INTERNAL extends Enum
+declare extern type EnumSizeConstraint extends EnumItem with end
+declare extern type EnumSizeConstraint_INTERNAL extends Enum with
 	RelativeXX: EnumSizeConstraint
 	RelativeXY: EnumSizeConstraint
 	RelativeYY: EnumSizeConstraint
 end
-declare class EnumSleepAdjustMethod extends EnumItem end
-declare class EnumSleepAdjustMethod_INTERNAL extends Enum
+declare extern type EnumSleepAdjustMethod extends EnumItem with end
+declare extern type EnumSleepAdjustMethod_INTERNAL extends Enum with
 	AverageInterval: EnumSleepAdjustMethod
 	LastSample: EnumSleepAdjustMethod
 	None: EnumSleepAdjustMethod
 end
-declare class EnumSoundType extends EnumItem end
-declare class EnumSoundType_INTERNAL extends Enum
+declare extern type EnumSoundType extends EnumItem with end
+declare extern type EnumSoundType_INTERNAL extends Enum with
 	Boing: EnumSoundType
 	Bomb: EnumSoundType
 	Break: EnumSoundType
@@ -769,8 +769,8 @@ declare class EnumSoundType_INTERNAL extends Enum
 	Swoosh: EnumSoundType
 	Victory: EnumSoundType
 end
-declare class EnumSpecialKey extends EnumItem end
-declare class EnumSpecialKey_INTERNAL extends Enum
+declare extern type EnumSpecialKey extends EnumItem with end
+declare extern type EnumSpecialKey_INTERNAL extends Enum with
 	ChatHotkey: EnumSpecialKey
 	End: EnumSpecialKey
 	Home: EnumSpecialKey
@@ -778,13 +778,13 @@ declare class EnumSpecialKey_INTERNAL extends Enum
 	PageDown: EnumSpecialKey
 	PageUp: EnumSpecialKey
 end
-declare class EnumStatus extends EnumItem end
-declare class EnumStatus_INTERNAL extends Enum
+declare extern type EnumStatus extends EnumItem with end
+declare extern type EnumStatus_INTERNAL extends Enum with
 	Confusion: EnumStatus
 	Poison: EnumStatus
 end
-declare class EnumStuff extends EnumItem end
-declare class EnumStuff_INTERNAL extends Enum
+declare extern type EnumStuff extends EnumItem with end
+declare extern type EnumStuff_INTERNAL extends Enum with
 	Bodies: EnumStuff
 	Costumes: EnumStuff
 	Faces: EnumStuff
@@ -800,21 +800,21 @@ declare class EnumStuff_INTERNAL extends Enum
 	TShirts: EnumStuff
 	Torsos: EnumStuff
 end
-declare class EnumStyle extends EnumItem end
-declare class EnumStyle_INTERNAL extends Enum
+declare extern type EnumStyle extends EnumItem with end
+declare extern type EnumStyle_INTERNAL extends Enum with
 	AlternatingSupports: EnumStyle
 	BridgeStyleSupports: EnumStyle
 	NoSupports: EnumStyle
 end
-declare class EnumSurfaceConstraint extends EnumItem end
-declare class EnumSurfaceConstraint_INTERNAL extends Enum
+declare extern type EnumSurfaceConstraint extends EnumItem with end
+declare extern type EnumSurfaceConstraint_INTERNAL extends Enum with
 	Hinge: EnumSurfaceConstraint
 	Motor: EnumSurfaceConstraint
 	None: EnumSurfaceConstraint
 	SteppingMotor: EnumSurfaceConstraint
 end
-declare class EnumSurfaceType extends EnumItem end
-declare class EnumSurfaceType_INTERNAL extends Enum
+declare extern type EnumSurfaceType extends EnumItem with end
+declare extern type EnumSurfaceType_INTERNAL extends Enum with
 	Glue: EnumSurfaceType
 	Hinge: EnumSurfaceType
 	Inlet: EnumSurfaceType
@@ -827,36 +827,36 @@ declare class EnumSurfaceType_INTERNAL extends Enum
 	Unjoinable: EnumSurfaceType
 	Weld: EnumSurfaceType
 end
-declare class EnumSwipeDirection extends EnumItem end
-declare class EnumSwipeDirection_INTERNAL extends Enum
+declare extern type EnumSwipeDirection extends EnumItem with end
+declare extern type EnumSwipeDirection_INTERNAL extends Enum with
 	Down: EnumSwipeDirection
 	Left: EnumSwipeDirection
 	None: EnumSwipeDirection
 	Right: EnumSwipeDirection
 	Up: EnumSwipeDirection
 end
-declare class EnumTeleportState extends EnumItem end
-declare class EnumTeleportState_INTERNAL extends Enum
+declare extern type EnumTeleportState extends EnumItem with end
+declare extern type EnumTeleportState_INTERNAL extends Enum with
 	Failed: EnumTeleportState
 	InProgress: EnumTeleportState
 	RequestedFromServer: EnumTeleportState
 	Started: EnumTeleportState
 	WaitingForServer: EnumTeleportState
 end
-declare class EnumTextXAlignment extends EnumItem end
-declare class EnumTextXAlignment_INTERNAL extends Enum
+declare extern type EnumTextXAlignment extends EnumItem with end
+declare extern type EnumTextXAlignment_INTERNAL extends Enum with
 	Center: EnumTextXAlignment
 	Left: EnumTextXAlignment
 	Right: EnumTextXAlignment
 end
-declare class EnumTextYAlignment extends EnumItem end
-declare class EnumTextYAlignment_INTERNAL extends Enum
+declare extern type EnumTextYAlignment extends EnumItem with end
+declare extern type EnumTextYAlignment_INTERNAL extends Enum with
 	Bottom: EnumTextYAlignment
 	Center: EnumTextYAlignment
 	Top: EnumTextYAlignment
 end
-declare class EnumThreadPoolConfig extends EnumItem end
-declare class EnumThreadPoolConfig_INTERNAL extends Enum
+declare extern type EnumThreadPoolConfig extends EnumItem with end
+declare extern type EnumThreadPoolConfig_INTERNAL extends Enum with
 	Auto: EnumThreadPoolConfig
 	PerCore1: EnumThreadPoolConfig
 	PerCore2: EnumThreadPoolConfig
@@ -869,38 +869,38 @@ declare class EnumThreadPoolConfig_INTERNAL extends Enum
 	Threads4: EnumThreadPoolConfig
 	Threads8: EnumThreadPoolConfig
 end
-declare class EnumTickCountSampleMethod extends EnumItem end
-declare class EnumTickCountSampleMethod_INTERNAL extends Enum
+declare extern type EnumTickCountSampleMethod extends EnumItem with end
+declare extern type EnumTickCountSampleMethod_INTERNAL extends Enum with
 	Benchmark: EnumTickCountSampleMethod
 	Fast: EnumTickCountSampleMethod
 	Precise: EnumTickCountSampleMethod
 end
-declare class EnumTopBottom extends EnumItem end
-declare class EnumTopBottom_INTERNAL extends Enum
+declare extern type EnumTopBottom extends EnumItem with end
+declare extern type EnumTopBottom_INTERNAL extends Enum with
 	Bottom: EnumTopBottom
 	Center: EnumTopBottom
 	Top: EnumTopBottom
 end
-declare class EnumTweenStatus extends EnumItem end
-declare class EnumTweenStatus_INTERNAL extends Enum
+declare extern type EnumTweenStatus extends EnumItem with end
+declare extern type EnumTweenStatus_INTERNAL extends Enum with
 	Canceled: EnumTweenStatus
 	Completed: EnumTweenStatus
 end
-declare class EnumUploadSetting extends EnumItem end
-declare class EnumUploadSetting_INTERNAL extends Enum
+declare extern type EnumUploadSetting extends EnumItem with end
+declare extern type EnumUploadSetting_INTERNAL extends Enum with
 	Always: EnumUploadSetting
 	Ask: EnumUploadSetting
 	Never: EnumUploadSetting
 end
-declare class EnumUserInputState extends EnumItem end
-declare class EnumUserInputState_INTERNAL extends Enum
+declare extern type EnumUserInputState extends EnumItem with end
+declare extern type EnumUserInputState_INTERNAL extends Enum with
 	Begin: EnumUserInputState
 	Change: EnumUserInputState
 	End: EnumUserInputState
 	None: EnumUserInputState
 end
-declare class EnumUserInputType extends EnumItem end
-declare class EnumUserInputType_INTERNAL extends Enum
+declare extern type EnumUserInputType extends EnumItem with end
+declare extern type EnumUserInputType_INTERNAL extends Enum with
 	Focus: EnumUserInputType
 	Keyboard: EnumUserInputType
 	MouseButton1: EnumUserInputType
@@ -911,14 +911,14 @@ declare class EnumUserInputType_INTERNAL extends Enum
 	None: EnumUserInputType
 	Touch: EnumUserInputType
 end
-declare class EnumVideoQualitySettings extends EnumItem end
-declare class EnumVideoQualitySettings_INTERNAL extends Enum
+declare extern type EnumVideoQualitySettings extends EnumItem with end
+declare extern type EnumVideoQualitySettings_INTERNAL extends Enum with
 	HighResolution: EnumVideoQualitySettings
 	LowResolution: EnumVideoQualitySettings
 	MediumResolution: EnumVideoQualitySettings
 end
-declare class EnumWaterDirection extends EnumItem end
-declare class EnumWaterDirection_INTERNAL extends Enum
+declare extern type EnumWaterDirection extends EnumItem with end
+declare extern type EnumWaterDirection_INTERNAL extends Enum with
 	NegX: EnumWaterDirection
 	NegY: EnumWaterDirection
 	NegZ: EnumWaterDirection
@@ -926,8 +926,8 @@ declare class EnumWaterDirection_INTERNAL extends Enum
 	Y: EnumWaterDirection
 	Z: EnumWaterDirection
 end
-declare class EnumWaterForce extends EnumItem end
-declare class EnumWaterForce_INTERNAL extends Enum
+declare extern type EnumWaterForce extends EnumItem with end
+declare extern type EnumWaterForce_INTERNAL extends Enum with
 	Max: EnumWaterForce
 	Medium: EnumWaterForce
 	None: EnumWaterForce
@@ -1042,7 +1042,7 @@ type ENUM_LIST = {
 } & { GetEnums: (self: ENUM_LIST) -> { Enum } }
 declare Enum: ENUM_LIST
 
-declare class Axes
+declare extern type Axes with
 	Back: boolean
 	Bottom: boolean
 	Front: boolean
@@ -1054,7 +1054,7 @@ declare class Axes
 	Z: boolean
 end
 
-declare class BrickColor
+declare extern type BrickColor with
 	Color: Color3
 	Name: string
 	Number: number
@@ -1063,7 +1063,7 @@ declare class BrickColor
 	r: number
 end
 
-declare class CFrame
+declare extern type CFrame with
 	X: number
 	Y: number
 	Z: number
@@ -1083,7 +1083,7 @@ declare class CFrame
 	p: Vector3
 end
 
-declare class Color3
+declare extern type Color3 with
 	b: number
 	g: number
 	r: number
@@ -1091,7 +1091,7 @@ end
 
 
 
-declare class Faces
+declare extern type Faces with
 	Back: boolean
 	Bottom: boolean
 	Front: boolean
@@ -1100,14 +1100,14 @@ declare class Faces
 	Top: boolean
 end
 
-declare class RBXScriptConnection
+declare extern type RBXScriptConnection with
 	connected: boolean
 	function disconnect(self): ()
 end
 
 
 
-declare class Ray
+declare extern type Ray with
 	Direction: Vector3
 	Origin: Vector3
 	Unit: Ray
@@ -1115,17 +1115,17 @@ declare class Ray
 	function Distance(self, point: Vector3): number
 end
 
-declare class Region3
+declare extern type Region3 with
 	CFrame: CFrame
 	Size: Vector3
 end
 
-declare class Region3int16
+declare extern type Region3int16 with
 	Max: Vector3int16
 	Min: Vector3int16
 end
 
-declare class UDim
+declare extern type UDim with
 	Offset: number
 	Scale: number
 	function __add(self, other: UDim): UDim
@@ -1133,7 +1133,7 @@ declare class UDim
 	function __unm(self): UDim
 end
 
-declare class UDim2
+declare extern type UDim2 with
 	Height: UDim
 	Width: UDim
 	X: UDim
@@ -1143,7 +1143,7 @@ declare class UDim2
 	function __unm(self): UDim2
 end
 
-declare class Vector2
+declare extern type Vector2 with
 	X: number
 	Y: number
 	function __add(self, other: Vector2): Vector2
@@ -1156,7 +1156,7 @@ declare class Vector2
 	unit: Vector2
 end
 
-declare class Vector2int16
+declare extern type Vector2int16 with
 	X: number
 	Y: number
 	function __add(self, other: Vector2int16): Vector2int16
@@ -1166,7 +1166,7 @@ declare class Vector2int16
 	function __unm(self): Vector2int16
 end
 
-declare class Vector3
+declare extern type Vector3 with
 	Magnitude: number
 	Unit: Vector3
 	X: number
@@ -1182,7 +1182,7 @@ declare class Vector3
 	function __unm(self): Vector3
 end
 
-declare class Vector3int16
+declare extern type Vector3int16 with
 	X: number
 	Y: number
 	Z: number
@@ -1215,7 +1215,7 @@ type HttpResponseData = {
     Body: string?,
 }
 
-declare class Instance
+declare extern type Instance with
 	AncestryChanged: RBXScriptSignal<Instance, Instance?>
 	Archivable: boolean
 	Changed: RBXScriptSignal<string>
@@ -1242,7 +1242,7 @@ declare class Instance
 	function WaitForChild(self, name: string, timeout: number): Instance?
 end
 
-declare class Accoutrement extends Instance
+declare extern type Accoutrement extends Instance with
 	AttachmentForward: Vector3
 	AttachmentPoint: CFrame
 	AttachmentPos: Vector3
@@ -1250,21 +1250,21 @@ declare class Accoutrement extends Instance
 	AttachmentUp: Vector3
 end
 
-declare class Hat extends Accoutrement
+declare extern type Hat extends Accoutrement with
 end
 
-declare class AdvancedDragger extends Instance
+declare extern type AdvancedDragger extends Instance with
 end
 
-declare class Animation extends Instance
+declare extern type Animation extends Instance with
 	AnimationId: Content
 end
 
-declare class AnimationController extends Instance
+declare extern type AnimationController extends Instance with
 	function LoadAnimation(self, animation: Animation): Instance
 end
 
-declare class AnimationTrack extends Instance
+declare extern type AnimationTrack extends Instance with
 	KeyframeReached: RBXScriptSignal<string>
 	function AdjustSpeed(self, speed: number?): ()
 	function AdjustWeight(self, weight: number?, fadeTime: number?): ()
@@ -1272,14 +1272,14 @@ declare class AnimationTrack extends Instance
 	function Stop(self, fadeTime: number?): ()
 end
 
-declare class AnimationTrackState extends Instance
+declare extern type AnimationTrackState extends Instance with
 end
 
-declare class Animator extends Instance
+declare extern type Animator extends Instance with
 	function LoadAnimation(self, animation: Animation): AnimationTrack
 end
 
-declare class AssetService extends Instance
+declare extern type AssetService extends Instance with
 	function GetAssetVersions(self, placeId: number, pageNum: number?): { [any]: any }
 	function GetCreatorAssetID(self, creationID: number): number
 	function GetPlacePermissions(self, placeId: number): { [any]: any }
@@ -1290,7 +1290,7 @@ declare class AssetService extends Instance
 	function SetPlacePermissions(self, placeId: number, accessType: EnumAccessType?, inviteList: { any }?): boolean
 end
 
-declare class BadgeService extends Instance
+declare extern type BadgeService extends Instance with
 	BadgeAwarded: RBXScriptSignal<string>
 	function AwardBadge(self, userId: number, badgeId: number): boolean
 	function IsDisabled(self, badgeId: number): boolean
@@ -1304,17 +1304,17 @@ declare class BadgeService extends Instance
 	function UserHasBadge(self, userId: number, badgeId: number): boolean
 end
 
-declare class BasePlayerGui extends Instance
+declare extern type BasePlayerGui extends Instance with
 end
 
-declare class CoreGui extends BasePlayerGui
+declare extern type CoreGui extends BasePlayerGui with
 	Version: number
 end
 
-declare class PlayerGui extends BasePlayerGui
+declare extern type PlayerGui extends BasePlayerGui with
 end
 
-declare class StarterGui extends BasePlayerGui
+declare extern type StarterGui extends BasePlayerGui with
 	CoreGuiChangedSignal: RBXScriptSignal<EnumCoreGuiType, boolean>
 	ResetPlayerGuiOnSpawn: boolean
 	ShowDevelopmentGui: boolean
@@ -1322,55 +1322,55 @@ declare class StarterGui extends BasePlayerGui
 	function SetCoreGuiEnabled(self, coreGuiType: EnumCoreGuiType, enabled: boolean): ()
 end
 
-declare class BaseScript extends Instance
+declare extern type BaseScript extends Instance with
 	Disabled: boolean
 	LinkedSource: Content
 end
 
-declare class CoreScript extends BaseScript
+declare extern type CoreScript extends BaseScript with
 end
 
-declare class StarterScript extends CoreScript
+declare extern type StarterScript extends CoreScript with
 end
 
-declare class Script extends BaseScript
+declare extern type Script extends BaseScript with
 	Source: ProtectedString
 end
 
-declare class LocalScript extends Script
+declare extern type LocalScript extends Script with
 end
 
-declare class BindableEvent extends Instance
+declare extern type BindableEvent extends Instance with
 	Event: RBXScriptSignal<...any>
 	function Fire(self, ...: any): ()
 end
 
-declare class BindableFunction extends Instance
+declare extern type BindableFunction extends Instance with
 	OnInvoke: (...any) -> ...any
 	function Invoke(self, ...: any): ...any
 end
 
-declare class BodyMover extends Instance
+declare extern type BodyMover extends Instance with
 end
 
-declare class BodyAngularVelocity extends BodyMover
+declare extern type BodyAngularVelocity extends BodyMover with
 	P: number
 	angularvelocity: Vector3
 	maxTorque: Vector3
 end
 
-declare class BodyForce extends BodyMover
+declare extern type BodyForce extends BodyMover with
 	force: Vector3
 end
 
-declare class BodyGyro extends BodyMover
+declare extern type BodyGyro extends BodyMover with
 	D: number
 	P: number
 	cframe: CFrame
 	maxTorque: Vector3
 end
 
-declare class BodyPosition extends BodyMover
+declare extern type BodyPosition extends BodyMover with
 	D: number
 	P: number
 	ReachedTarget: RBXScriptSignal<>
@@ -1380,12 +1380,12 @@ declare class BodyPosition extends BodyMover
 	position: Vector3
 end
 
-declare class BodyThrust extends BodyMover
+declare extern type BodyThrust extends BodyMover with
 	force: Vector3
 	location: Vector3
 end
 
-declare class BodyVelocity extends BodyMover
+declare extern type BodyVelocity extends BodyMover with
 	P: number
 	function GetLastForce(self): Vector3
 	function lastForce(self): Vector3
@@ -1393,7 +1393,7 @@ declare class BodyVelocity extends BodyMover
 	velocity: Vector3
 end
 
-declare class RocketPropulsion extends BodyMover
+declare extern type RocketPropulsion extends BodyMover with
 	CartoonFactor: number
 	MaxSpeed: number
 	MaxThrust: number
@@ -1410,36 +1410,36 @@ declare class RocketPropulsion extends BodyMover
 	function Fire(self): ()
 end
 
-declare class BoolValue extends Instance
+declare extern type BoolValue extends Instance with
 	Changed: RBXScriptSignal<boolean>
 	Value: boolean
 end
 
-declare class BrickColorValue extends Instance
+declare extern type BrickColorValue extends Instance with
 	Changed: RBXScriptSignal<BrickColor>
 	Value: BrickColor
 end
 
-declare class Button extends Instance
+declare extern type Button extends Instance with
 	Click: RBXScriptSignal<>
 	function SetActive(self, active: boolean): ()
 end
 
-declare class CFrameValue extends Instance
+declare extern type CFrameValue extends Instance with
 	Changed: RBXScriptSignal<CFrame>
 	Value: CFrame
 end
 
-declare class CacheableContentProvider extends Instance
+declare extern type CacheableContentProvider extends Instance with
 end
 
-declare class MeshContentProvider extends CacheableContentProvider
+declare extern type MeshContentProvider extends CacheableContentProvider with
 end
 
-declare class TextureContentProvider extends CacheableContentProvider
+declare extern type TextureContentProvider extends CacheableContentProvider with
 end
 
-declare class Camera extends Instance
+declare extern type Camera extends Instance with
 	CameraSubject: Humanoid | BasePart | nil
 	CameraType: EnumCameraType
 	CoordinateFrame: CFrame
@@ -1457,7 +1457,7 @@ declare class Camera extends Instance
 	function Zoom(self, distance: number): boolean
 end
 
-declare class ChangeHistoryService extends Instance
+declare extern type ChangeHistoryService extends Instance with
 	function GetCanRedo(self): any
 	function GetCanUndo(self): any
 	function Redo(self): ()
@@ -1467,10 +1467,10 @@ declare class ChangeHistoryService extends Instance
 	function Undo(self): ()
 end
 
-declare class CharacterAppearance extends Instance
+declare extern type CharacterAppearance extends Instance with
 end
 
-declare class BodyColors extends CharacterAppearance
+declare extern type BodyColors extends CharacterAppearance with
 	HeadColor: BrickColor
 	LeftArmColor: BrickColor
 	LeftLegColor: BrickColor
@@ -1479,70 +1479,70 @@ declare class BodyColors extends CharacterAppearance
 	TorsoColor: BrickColor
 end
 
-declare class CharacterMesh extends CharacterAppearance
+declare extern type CharacterMesh extends CharacterAppearance with
 	BaseTextureId: number
 	BodyPart: EnumBodyPart
 	MeshId: number
 	OverlayTextureId: number
 end
 
-declare class Clothing extends CharacterAppearance
+declare extern type Clothing extends CharacterAppearance with
 end
 
-declare class Pants extends Clothing
+declare extern type Pants extends Clothing with
 	PantsTemplate: Content
 end
 
-declare class Shirt extends Clothing
+declare extern type Shirt extends Clothing with
 	ShirtTemplate: Content
 end
 
-declare class ShirtGraphic extends CharacterAppearance
+declare extern type ShirtGraphic extends CharacterAppearance with
 	Graphic: Content
 end
 
-declare class Skin extends CharacterAppearance
+declare extern type Skin extends CharacterAppearance with
 	SkinColor: BrickColor
 end
 
-declare class Chat extends Instance
+declare extern type Chat extends Instance with
 	Chatted: RBXScriptSignal<BasePart, string, EnumChatColor>
 	function Chat(self, partOrCharacter: Instance, message: string, color: EnumChatColor?): ()
 end
 
-declare class ChatFilter extends Instance
+declare extern type ChatFilter extends Instance with
 end
 
-declare class ClickDetector extends Instance
+declare extern type ClickDetector extends Instance with
 	MaxActivationDistance: number
 	MouseClick: RBXScriptSignal<Player>
 	MouseHoverEnter: RBXScriptSignal<Player>
 	MouseHoverLeave: RBXScriptSignal<Player>
 end
 
-declare class ClusterPacketCache extends Instance
+declare extern type ClusterPacketCache extends Instance with
 end
 
-declare class CollectionService extends Instance
+declare extern type CollectionService extends Instance with
 	ItemAdded: RBXScriptSignal<Instance>
 	ItemRemoved: RBXScriptSignal<Instance>
 	function GetCollection(self, class: string): { Instance }
 end
 
-declare class Color3Value extends Instance
+declare extern type Color3Value extends Instance with
 	Changed: RBXScriptSignal<Color3>
 	Value: Color3
 end
 
-declare class Configuration extends Instance
+declare extern type Configuration extends Instance with
 end
 
-declare class ContentFilter extends Instance
+declare extern type ContentFilter extends Instance with
 	function SetFilterLimits(self, outstandingRequests: number, cacheSize: number): ()
 	function SetFilterUrl(self, url: string): ()
 end
 
-declare class ContentProvider extends Instance
+declare extern type ContentProvider extends Instance with
 	BaseUrl: string
 	RequestQueueSize: number
 	function Preload(self, contentId: Content): ()
@@ -1552,7 +1552,7 @@ declare class ContentProvider extends Instance
 	function SetThreadPool(self, count: number): ()
 end
 
-declare class ContextActionService extends Instance
+declare extern type ContextActionService extends Instance with
 	ContextButtonEnabled: boolean
 	LocalToolEquipped: RBXScriptSignal<Tool>
 	LocalToolUnequipped: RBXScriptSignal<Tool>
@@ -1561,39 +1561,39 @@ declare class ContextActionService extends Instance
 	function GetCurrentLocalToolIcon(self): string
 end
 
-declare class Controller extends Instance
+declare extern type Controller extends Instance with
 	ButtonChanged: RBXScriptSignal<EnumButton>
 	function BindButton(self, button: EnumButton, caption: string): ()
 	function GetButton(self, button: EnumButton): boolean
 	function UnbindButton(self, button: EnumButton): ()
 end
 
-declare class HumanoidController extends Controller
+declare extern type HumanoidController extends Controller with
 end
 
-declare class SkateboardController extends Controller
+declare extern type SkateboardController extends Controller with
 	AxisChanged: RBXScriptSignal<string>
 	Steer: number
 	Throttle: number
 end
 
-declare class VehicleController extends Controller
+declare extern type VehicleController extends Controller with
 end
 
-declare class ControllerService extends Instance
+declare extern type ControllerService extends Instance with
 end
 
-declare class CookiesService extends Instance
+declare extern type CookiesService extends Instance with
 end
 
-declare class CustomEvent extends Instance
+declare extern type CustomEvent extends Instance with
 	ReceiverConnected: RBXScriptSignal<Instance>
 	ReceiverDisconnected: RBXScriptSignal<Instance>
 	function GetAttachedReceivers(self): { Instance }
 	function SetValue(self, newValue: number): ()
 end
 
-declare class CustomEventReceiver extends Instance
+declare extern type CustomEventReceiver extends Instance with
 	EventConnected: RBXScriptSignal<Instance>
 	EventDisconnected: RBXScriptSignal<Instance>
 	Source: Object
@@ -1601,40 +1601,40 @@ declare class CustomEventReceiver extends Instance
 	function GetCurrentValue(self): number
 end
 
-declare class DataModelMesh extends Instance
+declare extern type DataModelMesh extends Instance with
 	Offset: Vector3
 	Scale: Vector3
 	VertexColor: Vector3
 end
 
-declare class BevelMesh extends DataModelMesh
+declare extern type BevelMesh extends DataModelMesh with
 end
 
-declare class BlockMesh extends BevelMesh
+declare extern type BlockMesh extends BevelMesh with
 end
 
-declare class CylinderMesh extends BevelMesh
+declare extern type CylinderMesh extends BevelMesh with
 end
 
-declare class FileMesh extends DataModelMesh
+declare extern type FileMesh extends DataModelMesh with
 	MeshId: Content
 	TextureId: Content
 end
 
-declare class SpecialMesh extends FileMesh
+declare extern type SpecialMesh extends FileMesh with
 	MeshType: EnumMeshType
 end
 
-declare class DataStoreService extends Instance
+declare extern type DataStoreService extends Instance with
 	function GetGlobalDataStore(self): Instance
 end
 
-declare class Debris extends Instance
+declare extern type Debris extends Instance with
 	function AddItem(self, item: Instance, lifetime: number?): ()
 	function SetLegacyMaxItems(self, enabled: boolean): ()
 end
 
-declare class DebugSettings extends Instance
+declare extern type DebugSettings extends Instance with
 	AltCdnFailureCount: number
 	AltCdnSuccessCount: number
 	AvailablePhysicalMemory: number
@@ -1695,13 +1695,13 @@ declare class DebugSettings extends Instance
 	function SetBlockingRemove(self, value: boolean): ()
 end
 
-declare class DebuggerBreakpoint extends Instance
+declare extern type DebuggerBreakpoint extends Instance with
 	Condition: string
 	IsEnabled: boolean
 	Line: number
 end
 
-declare class DebuggerManager extends Instance
+declare extern type DebuggerManager extends Instance with
 	DebuggerAdded: RBXScriptSignal<Instance>
 	DebuggerRemoved: RBXScriptSignal<Instance>
 	DebuggingEnabled: boolean
@@ -1710,12 +1710,12 @@ declare class DebuggerManager extends Instance
 	function GetDebuggers(self): { Instance }
 end
 
-declare class DebuggerWatch extends Instance
+declare extern type DebuggerWatch extends Instance with
 	Expression: string
 	function CheckSyntax(self): ()
 end
 
-declare class Dialog extends Instance
+declare extern type Dialog extends Instance with
 	ConversationDistance: number
 	DialogChoiceSelected: RBXScriptSignal<Player, DialogChoice>
 	InUse: boolean
@@ -1725,12 +1725,12 @@ declare class Dialog extends Instance
 	function SignalDialogChoiceSelected(self, player: Instance, dialogChoice: Instance): ()
 end
 
-declare class DialogChoice extends Instance
+declare extern type DialogChoice extends Instance with
 	ResponseDialog: string
 	UserDialog: string
 end
 
-declare class DoubleConstrainedValue extends Instance
+declare extern type DoubleConstrainedValue extends Instance with
 	Changed: RBXScriptSignal<number>
 	ConstrainedValue: number
 	MaxValue: number
@@ -1738,14 +1738,14 @@ declare class DoubleConstrainedValue extends Instance
 	Value: number
 end
 
-declare class Dragger extends Instance
+declare extern type Dragger extends Instance with
 	function AxisRotate(self, axis: EnumAxis?): ()
 	function MouseDown(self, mousePart: Instance, pointOnMousePart: Vector3, parts: { Instance }): ()
 	function MouseMove(self, mouseRay: Ray): ()
 	function MouseUp(self): ()
 end
 
-declare class Explosion extends Instance
+declare extern type Explosion extends Instance with
 	BlastPressure: number
 	BlastRadius: number
 	ExplosionType: EnumExplosionType
@@ -1753,45 +1753,45 @@ declare class Explosion extends Instance
 	Position: Vector3
 end
 
-declare class FWService extends Instance
+declare extern type FWService extends Instance with
 end
 
-declare class FaceInstance extends Instance
+declare extern type FaceInstance extends Instance with
 	Face: EnumNormalId
 end
 
-declare class Decal extends FaceInstance
+declare extern type Decal extends FaceInstance with
 	Shiny: number
 	Specular: number
 	Texture: Content
 	Transparency: number
 end
 
-declare class Texture extends Decal
+declare extern type Texture extends Decal with
 	StudsPerTileU: number
 	StudsPerTileV: number
 end
 
-declare class FastLogSettings extends Instance
+declare extern type FastLogSettings extends Instance with
 	function DumpLogs(self, filename: string): ()
 	function Print(self, message: string): ()
 	function SetVariable(self, group: string, channel: string?): ()
 end
 
-declare class Feature extends Instance
+declare extern type Feature extends Instance with
 	FaceId: EnumNormalId
 	InOut: EnumInOut
 	LeftRight: EnumLeftRight
 	TopBottom: EnumTopBottom
 end
 
-declare class Hole extends Feature
+declare extern type Hole extends Feature with
 end
 
-declare class MotorFeature extends Feature
+declare extern type MotorFeature extends Feature with
 end
 
-declare class Fire extends Instance
+declare extern type Fire extends Instance with
 	Color: Color3
 	Enabled: boolean
 	Heat: number
@@ -1799,13 +1799,13 @@ declare class Fire extends Instance
 	Size: number
 end
 
-declare class FlagStandService extends Instance
+declare extern type FlagStandService extends Instance with
 end
 
-declare class ForceField extends Instance
+declare extern type ForceField extends Instance with
 end
 
-declare class FriendService extends Instance
+declare extern type FriendService extends Instance with
 	function SetBreakFriendUrl(self, url: string): ()
 	function SetCreateFriendRequestUrl(self, url: string): ()
 	function SetDeleteFriendRequestUrl(self, url: string): ()
@@ -1815,7 +1815,7 @@ declare class FriendService extends Instance
 	function SetMakeFriendUrl(self, url: string): ()
 end
 
-declare class FunctionalTest extends Instance
+declare extern type FunctionalTest extends Instance with
 	Description: string
 	function Error(self, message: string?): ()
 	function Failed(self, message: string?): ()
@@ -1824,12 +1824,12 @@ declare class FunctionalTest extends Instance
 	function Warn(self, message: string?): ()
 end
 
-declare class GamePassService extends Instance
+declare extern type GamePassService extends Instance with
 	function PlayerHasPass(self, player: Instance, gamePassId: number): boolean
 	function SetPlayerHasPassUrl(self, playerHasPassUrl: string): ()
 end
 
-declare class GameSettings extends Instance
+declare extern type GameSettings extends Instance with
 	BubbleChatLifetime: number
 	BubbleChatMaxBubbles: number
 	ChatHistory: number
@@ -1847,10 +1847,10 @@ declare class GameSettings extends Instance
 	VideoRecordingChangeRequest: RBXScriptSignal<boolean>
 end
 
-declare class Geometry extends Instance
+declare extern type Geometry extends Instance with
 end
 
-declare class GlobalDataStore extends Instance
+declare extern type GlobalDataStore extends Instance with
 	function GetAsync(self, key: string): (any, { [string]: any })
 	function IncrementAsync(self, key: string, delta: number?, userIds: { number }?, options: { [string]: any }?): (number, { [string]: any })
 	function OnUpdate(self, key: string, callback: ((...any) -> ...any)): RBXScriptConnection
@@ -1858,15 +1858,15 @@ declare class GlobalDataStore extends Instance
 	function UpdateAsync(self, key: string, transformFunction: ((any, { [string]: any }) -> (any, { number }?, {}?))): (any, { [string]: any })
 end
 
-declare class GuiBase extends Instance
+declare extern type GuiBase extends Instance with
 end
 
-declare class GuiBase2d extends GuiBase
+declare extern type GuiBase2d extends GuiBase with
 	AbsolutePosition: Vector2
 	AbsoluteSize: Vector2
 end
 
-declare class GuiObject extends GuiBase2d
+declare extern type GuiObject extends GuiBase2d with
 	Active: boolean
 	BackgroundColor3: Color3
 	BackgroundTransparency: number
@@ -1902,14 +1902,14 @@ declare class GuiObject extends GuiBase2d
 	function TweenSizeAndPosition(self, endSize: UDim2, endPosition: UDim2, easingDirection: EnumEasingDirection?, easingStyle: EnumEasingStyle?, time: number?, override: boolean?, callback: ((...any) -> ...any)?): boolean
 end
 
-declare class Frame extends GuiObject
+declare extern type Frame extends GuiObject with
 	Style: EnumFrameStyle
 end
 
-declare class NotificationObject extends Frame
+declare extern type NotificationObject extends Frame with
 end
 
-declare class GuiButton extends GuiObject
+declare extern type GuiButton extends GuiObject with
 	AutoButtonColor: boolean
 	Modal: boolean
 	MouseButton1Click: RBXScriptSignal<>
@@ -1923,13 +1923,13 @@ declare class GuiButton extends GuiObject
 	function SetVerb(self, verb: string): ()
 end
 
-declare class ImageButton extends GuiButton
+declare extern type ImageButton extends GuiButton with
 	Image: Content
 	ImageRectOffset: Vector2
 	ImageRectSize: Vector2
 end
 
-declare class TextButton extends GuiButton
+declare extern type TextButton extends GuiButton with
 	Font: EnumFont
 	FontSize: EnumFontSize
 	Text: string
@@ -1945,16 +1945,16 @@ declare class TextButton extends GuiButton
 	TextYAlignment: EnumTextYAlignment
 end
 
-declare class GuiLabel extends GuiObject
+declare extern type GuiLabel extends GuiObject with
 end
 
-declare class ImageLabel extends GuiLabel
+declare extern type ImageLabel extends GuiLabel with
 	Image: Content
 	ImageRectOffset: Vector2
 	ImageRectSize: Vector2
 end
 
-declare class TextLabel extends GuiLabel
+declare extern type TextLabel extends GuiLabel with
 	Font: EnumFont
 	FontSize: EnumFontSize
 	Text: string
@@ -1970,15 +1970,15 @@ declare class TextLabel extends GuiLabel
 	TextYAlignment: EnumTextYAlignment
 end
 
-declare class NotificationBox extends GuiObject
+declare extern type NotificationBox extends GuiObject with
 end
 
-declare class Scale9Frame extends GuiObject
+declare extern type Scale9Frame extends GuiObject with
 	ScaleEdgeSize: Vector2int16
 	SlicePrefix: string
 end
 
-declare class TextBox extends GuiObject
+declare extern type TextBox extends GuiObject with
 	ClearTextOnFocus: boolean
 	FocusLost: RBXScriptSignal<boolean>
 	Font: EnumFont
@@ -1998,10 +1998,10 @@ declare class TextBox extends GuiObject
 	function CaptureFocus(self): ()
 end
 
-declare class LayerCollector extends GuiBase2d
+declare extern type LayerCollector extends GuiBase2d with
 end
 
-declare class BillboardGui extends LayerCollector
+declare extern type BillboardGui extends LayerCollector with
 	Active: boolean
 	Adornee: Object
 	AlwaysOnTop: boolean
@@ -2013,13 +2013,13 @@ declare class BillboardGui extends LayerCollector
 	StudsOffset: Vector3
 end
 
-declare class ScreenGui extends LayerCollector
+declare extern type ScreenGui extends LayerCollector with
 end
 
-declare class GuiMain extends ScreenGui
+declare extern type GuiMain extends ScreenGui with
 end
 
-declare class SurfaceGui extends LayerCollector
+declare extern type SurfaceGui extends LayerCollector with
 	Active: boolean
 	Adornee: Object
 	CanvasSize: Vector2
@@ -2027,13 +2027,13 @@ declare class SurfaceGui extends LayerCollector
 	Face: EnumNormalId
 end
 
-declare class GuiBase3d extends GuiBase
+declare extern type GuiBase3d extends GuiBase with
 	Color: BrickColor
 	Transparency: number
 	Visible: boolean
 end
 
-declare class FloorWire extends GuiBase3d
+declare extern type FloorWire extends GuiBase3d with
 	CycleOffset: number
 	From: Object
 	StudsBetweenTextures: number
@@ -2044,21 +2044,21 @@ declare class FloorWire extends GuiBase3d
 	WireRadius: number
 end
 
-declare class PVAdornment extends GuiBase3d
+declare extern type PVAdornment extends GuiBase3d with
 	Adornee: Object
 end
 
-declare class SelectionBox extends PVAdornment
+declare extern type SelectionBox extends PVAdornment with
 end
 
-declare class PartAdornment extends GuiBase3d
+declare extern type PartAdornment extends GuiBase3d with
 	Adornee: BasePart?
 end
 
-declare class HandlesBase extends PartAdornment
+declare extern type HandlesBase extends PartAdornment with
 end
 
-declare class ArcHandles extends HandlesBase
+declare extern type ArcHandles extends HandlesBase with
 	Axes: Axes
 	MouseButton1Down: RBXScriptSignal<EnumAxis>
 	MouseButton1Up: RBXScriptSignal<EnumAxis>
@@ -2067,7 +2067,7 @@ declare class ArcHandles extends HandlesBase
 	MouseLeave: RBXScriptSignal<EnumAxis>
 end
 
-declare class Handles extends HandlesBase
+declare extern type Handles extends HandlesBase with
 	Faces: Faces
 	MouseButton1Down: RBXScriptSignal<EnumNormalId>
 	MouseButton1Up: RBXScriptSignal<EnumNormalId>
@@ -2077,36 +2077,36 @@ declare class Handles extends HandlesBase
 	Style: EnumHandlesStyle
 end
 
-declare class SurfaceSelection extends PartAdornment
+declare extern type SurfaceSelection extends PartAdornment with
 	TargetSurface: EnumNormalId
 end
 
-declare class SelectionLasso extends GuiBase3d
+declare extern type SelectionLasso extends GuiBase3d with
 	Humanoid: Object
 end
 
-declare class SelectionPartLasso extends SelectionLasso
+declare extern type SelectionPartLasso extends SelectionLasso with
 	Part: Object
 end
 
-declare class SelectionPointLasso extends SelectionLasso
+declare extern type SelectionPointLasso extends SelectionLasso with
 	Point: Vector3
 end
 
-declare class TextureTrail extends GuiBase3d
+declare extern type TextureTrail extends GuiBase3d with
 end
 
-declare class GuiItem extends Instance
+declare extern type GuiItem extends Instance with
 end
 
-declare class Backpack extends GuiItem
+declare extern type Backpack extends GuiItem with
 end
 
-declare class BackpackItem extends GuiItem
+declare extern type BackpackItem extends GuiItem with
 	TextureId: Content
 end
 
-declare class HopperBin extends BackpackItem
+declare extern type HopperBin extends BackpackItem with
 	Active: boolean
 	BinType: EnumBinType
 	Deselected: RBXScriptSignal<>
@@ -2115,7 +2115,7 @@ declare class HopperBin extends BackpackItem
 	function ToggleSelect(self): ()
 end
 
-declare class Tool extends BackpackItem
+declare extern type Tool extends BackpackItem with
 	Activated: RBXScriptSignal<>
 	CanBeDropped: boolean
 	Deactivated: RBXScriptSignal<>
@@ -2130,31 +2130,31 @@ declare class Tool extends BackpackItem
 	Unequipped: RBXScriptSignal<>
 end
 
-declare class Flag extends Tool
+declare extern type Flag extends Tool with
 	TeamColor: BrickColor
 end
 
-declare class ButtonBindingWidget extends GuiItem
+declare extern type ButtonBindingWidget extends GuiItem with
 end
 
-declare class GuiRoot extends GuiItem
+declare extern type GuiRoot extends GuiItem with
 end
 
-declare class Hopper extends GuiItem
+declare extern type Hopper extends GuiItem with
 end
 
-declare class LocalBackpack extends GuiItem
+declare extern type LocalBackpack extends GuiItem with
 	function GetOldSchoolBackpack(self): boolean
 	function SetOldSchoolBackpack(self, show: boolean): ()
 end
 
-declare class PlayerHUD extends GuiItem
+declare extern type PlayerHUD extends GuiItem with
 end
 
-declare class StarterPack extends GuiItem
+declare extern type StarterPack extends GuiItem with
 end
 
-declare class GuiService extends Instance
+declare extern type GuiService extends Instance with
 	BrowserWindowClosed: RBXScriptSignal<>
 	EscapeKeyPressed: RBXScriptSignal<>
 	IsModalDialog: boolean
@@ -2175,10 +2175,10 @@ declare class GuiService extends Instance
 	function SetGlobalGuiInset(self, x1: number, y1: number, x2: number, y2: number): ()
 end
 
-declare class GuidRegistryService extends Instance
+declare extern type GuidRegistryService extends Instance with
 end
 
-declare class HttpService extends Instance
+declare extern type HttpService extends Instance with
 	HttpEnabled: boolean
 	function GetAsync(self, url: string, nocache: boolean?): string
 	function JSONDecode(self, input: string): any
@@ -2187,7 +2187,7 @@ declare class HttpService extends Instance
 	function UrlEncode(self, input: string): string
 end
 
-declare class Humanoid extends Instance
+declare extern type Humanoid extends Instance with
 	Climbing: RBXScriptSignal<number>
 	CustomStatusAdded: RBXScriptSignal<string>
 	CustomStatusRemoved: RBXScriptSignal<string>
@@ -2233,7 +2233,7 @@ declare class Humanoid extends Instance
 	function UnequipTools(self): ()
 end
 
-declare class InsertService extends Instance
+declare extern type InsertService extends Instance with
 	function GetBaseSets(self): { any }
 	function GetCollection(self, categoryId: number): { any }
 	function GetFreeDecals(self, searchText: string, pageNum: number): { any }
@@ -2255,10 +2255,10 @@ declare class InsertService extends Instance
 	function SetUserSetsUrl(self, userSetsUrl: string): ()
 end
 
-declare class InstancePacketCache extends Instance
+declare extern type InstancePacketCache extends Instance with
 end
 
-declare class IntConstrainedValue extends Instance
+declare extern type IntConstrainedValue extends Instance with
 	Changed: RBXScriptSignal<number>
 	ConstrainedValue: number
 	MaxValue: number
@@ -2266,71 +2266,71 @@ declare class IntConstrainedValue extends Instance
 	Value: number
 end
 
-declare class IntValue extends Instance
+declare extern type IntValue extends Instance with
 	Changed: RBXScriptSignal<number>
 	Value: number
 end
 
-declare class JointInstance extends Instance
+declare extern type JointInstance extends Instance with
 	C0: CFrame
 	C1: CFrame
 	Part0: BasePart?
 	Part1: BasePart?
 end
 
-declare class DynamicRotate extends JointInstance
+declare extern type DynamicRotate extends JointInstance with
 	BaseAngle: number
 end
 
-declare class RotateP extends DynamicRotate
+declare extern type RotateP extends DynamicRotate with
 end
 
-declare class RotateV extends DynamicRotate
+declare extern type RotateV extends DynamicRotate with
 end
 
-declare class Glue extends JointInstance
+declare extern type Glue extends JointInstance with
 	F0: Vector3
 	F1: Vector3
 	F2: Vector3
 	F3: Vector3
 end
 
-declare class ManualSurfaceJointInstance extends JointInstance
+declare extern type ManualSurfaceJointInstance extends JointInstance with
 end
 
-declare class ManualGlue extends ManualSurfaceJointInstance
+declare extern type ManualGlue extends ManualSurfaceJointInstance with
 end
 
-declare class ManualWeld extends ManualSurfaceJointInstance
+declare extern type ManualWeld extends ManualSurfaceJointInstance with
 end
 
-declare class Motor extends JointInstance
+declare extern type Motor extends JointInstance with
 	CurrentAngle: number
 	DesiredAngle: number
 	MaxVelocity: number
 	function SetDesiredAngle(self, value: number): ()
 end
 
-declare class Motor6D extends Motor
+declare extern type Motor6D extends Motor with
 end
 
-declare class Rotate extends JointInstance
+declare extern type Rotate extends JointInstance with
 end
 
-declare class Snap extends JointInstance
+declare extern type Snap extends JointInstance with
 end
 
-declare class VelocityMotor extends JointInstance
+declare extern type VelocityMotor extends JointInstance with
 	CurrentAngle: number
 	DesiredAngle: number
 	Hole: Object
 	MaxVelocity: number
 end
 
-declare class Weld extends JointInstance
+declare extern type Weld extends JointInstance with
 end
 
-declare class JointsService extends Instance
+declare extern type JointsService extends Instance with
 	function ClearJoinAfterMoveJoints(self): ()
 	function CreateJoinAfterMoveJoints(self): ()
 	function SetJoinAfterMoveInstance(self, joinInstance: Instance): ()
@@ -2338,14 +2338,14 @@ declare class JointsService extends Instance
 	function ShowPermissibleJoints(self): ()
 end
 
-declare class Keyframe extends Instance
+declare extern type Keyframe extends Instance with
 	Time: number
 	function AddPose(self, pose: Pose): ()
 	function GetPoses(self): { Instance }
 	function RemovePose(self, pose: Pose): ()
 end
 
-declare class KeyframeSequence extends Instance
+declare extern type KeyframeSequence extends Instance with
 	Loop: boolean
 	Priority: EnumAnimationPriority
 	function AddKeyframe(self, keyframe: Keyframe): ()
@@ -2353,7 +2353,7 @@ declare class KeyframeSequence extends Instance
 	function RemoveKeyframe(self, keyframe: Keyframe): ()
 end
 
-declare class KeyframeSequenceProvider extends Instance
+declare extern type KeyframeSequenceProvider extends Instance with
 	function GetAnimations(self, userId: number, page: number?): { [any]: any }
 	function GetKeyframeSequence(self, assetId: Content): Instance
 	function GetKeyframeSequenceById(self, assetId: number, useCache: boolean): Instance
@@ -2361,24 +2361,24 @@ declare class KeyframeSequenceProvider extends Instance
 	function RegisterKeyframeSequence(self, keyframeSequence: Instance): Content
 end
 
-declare class Light extends Instance
+declare extern type Light extends Instance with
 	Brightness: number
 	Color: Color3
 	Enabled: boolean
 	Shadows: boolean
 end
 
-declare class PointLight extends Light
+declare extern type PointLight extends Light with
 	Range: number
 end
 
-declare class SpotLight extends Light
+declare extern type SpotLight extends Light with
 	Angle: number
 	Face: EnumNormalId
 	Range: number
 end
 
-declare class Lighting extends Instance
+declare extern type Lighting extends Instance with
 	Ambient: Color3
 	Brightness: number
 	ColorShift_Bottom: Color3
@@ -2400,13 +2400,13 @@ declare class Lighting extends Instance
 	function SetMinutesAfterMidnight(self, minutes: number): ()
 end
 
-declare class LocalWorkspace extends Instance
+declare extern type LocalWorkspace extends Instance with
 end
 
-declare class LoginService extends Instance
+declare extern type LoginService extends Instance with
 end
 
-declare class LuaSettings extends Instance
+declare extern type LuaSettings extends Instance with
 	AreScriptStartsReported: boolean
 	DefaultWaitTime: number
 	GcFrequency: number
@@ -2416,10 +2416,10 @@ declare class LuaSettings extends Instance
 	WaitingThreadsBudget: number
 end
 
-declare class LuaWebService extends Instance
+declare extern type LuaWebService extends Instance with
 end
 
-declare class MarketplaceService extends Instance
+declare extern type MarketplaceService extends Instance with
 	ClientPurchaseSuccess: RBXScriptSignal<string, number, number>
 	PromptProductPurchaseFinished: RBXScriptSignal<number, number, boolean>
 	PromptProductPurchaseRequested: RBXScriptSignal<Player, number, boolean, EnumCurrencyType>
@@ -2438,17 +2438,17 @@ declare class MarketplaceService extends Instance
 	function SignalPromptPurchaseFinished(self, player: Instance, assetId: number, success: boolean): ()
 end
 
-declare class Message extends Instance
+declare extern type Message extends Instance with
 	Text: string
 end
 
-declare class Hint extends Message
+declare extern type Hint extends Message with
 end
 
-declare class ModuleScript extends Instance
+declare extern type ModuleScript extends Instance with
 end
 
-declare class Mouse extends Instance
+declare extern type Mouse extends Instance with
 	Button1Down: RBXScriptSignal<>
 	Button1Up: RBXScriptSignal<>
 	Button2Down: RBXScriptSignal<>
@@ -2472,21 +2472,21 @@ declare class Mouse extends Instance
 	Y: number
 end
 
-declare class PlayerMouse extends Mouse
+declare extern type PlayerMouse extends Mouse with
 end
 
-declare class PluginMouse extends Mouse
+declare extern type PluginMouse extends Mouse with
 end
 
-declare class NetworkMarker extends Instance
+declare extern type NetworkMarker extends Instance with
 	Received: RBXScriptSignal<>
 end
 
-declare class NetworkPeer extends Instance
+declare extern type NetworkPeer extends Instance with
 	function SetOutgoingKBPSLimit(self, limit: number): ()
 end
 
-declare class NetworkClient extends NetworkPeer
+declare extern type NetworkClient extends NetworkPeer with
 	ConnectionAccepted: RBXScriptSignal<string, Instance>
 	ConnectionFailed: RBXScriptSignal<string, number, string>
 	ConnectionRejected: RBXScriptSignal<string>
@@ -2495,7 +2495,7 @@ declare class NetworkClient extends NetworkPeer
 	function PlayerConnect(self, userId: number, server: string, serverPort: number, clientPort: number?, threadSleepTime: number?): Instance
 end
 
-declare class NetworkServer extends NetworkPeer
+declare extern type NetworkServer extends NetworkPeer with
 	DataBasicFiltered: RBXScriptSignal<Instance, EnumFilterResult, Instance, string>
 	DataCustomFiltered: RBXScriptSignal<Instance, EnumFilterResult, Instance, string>
 	IncommingConnection: RBXScriptSignal<string, Instance>
@@ -2508,7 +2508,7 @@ declare class NetworkServer extends NetworkPeer
 	function SetIsPlayerAuthenticationRequired(self, value: boolean): ()
 end
 
-declare class NetworkReplicator extends Instance
+declare extern type NetworkReplicator extends Instance with
 	Disconnection: RBXScriptSignal<string, boolean>
 	MachineAddress: string
 	Port: number
@@ -2522,11 +2522,11 @@ declare class NetworkReplicator extends Instance
 	function SetPropSyncExpiration(self, seconds: number): ()
 end
 
-declare class ServerReplicator extends NetworkReplicator
+declare extern type ServerReplicator extends NetworkReplicator with
 	TicketProcessed: RBXScriptSignal<number, boolean, number>
 end
 
-declare class NetworkSettings extends Instance
+declare extern type NetworkSettings extends Instance with
 	ArePhysicsRejectionsReported: boolean
 	CanSendPacketBufferLimit: number
 	DataGCRate: number
@@ -2567,20 +2567,20 @@ declare class NetworkSettings extends Instance
 	WaitingForCharacterLogRate: number
 end
 
-declare class NumberValue extends Instance
+declare extern type NumberValue extends Instance with
 	Changed: RBXScriptSignal<number>
 	Value: number
 end
 
-declare class ObjectValue extends Instance
+declare extern type ObjectValue extends Instance with
 	Changed: RBXScriptSignal<Instance?>
 	Value: Instance?
 end
 
-declare class PVInstance extends Instance
+declare extern type PVInstance extends Instance with
 end
 
-declare class BasePart extends PVInstance
+declare extern type BasePart extends PVInstance with
 	Anchored: boolean
 	BackParamA: number
 	BackParamB: number
@@ -2636,31 +2636,31 @@ declare class BasePart extends PVInstance
 	function Resize(self, normalId: EnumNormalId, deltaAmount: number): boolean
 end
 
-declare class CornerWedgePart extends BasePart
+declare extern type CornerWedgePart extends BasePart with
 end
 
-declare class FormFactorPart extends BasePart
+declare extern type FormFactorPart extends BasePart with
 	FormFactor: EnumFormFactor
 	formFactor: EnumFormFactor
 end
 
-declare class Part extends FormFactorPart
+declare extern type Part extends FormFactorPart with
 	Shape: EnumPartType
 end
 
-declare class FlagStand extends Part
+declare extern type FlagStand extends Part with
 	FlagCaptured: RBXScriptSignal<Instance>
 	TeamColor: BrickColor
 end
 
-declare class Platform extends Part
+declare extern type Platform extends Part with
 end
 
-declare class Seat extends Part
+declare extern type Seat extends Part with
 	Disabled: boolean
 end
 
-declare class SkateboardPlatform extends Part
+declare extern type SkateboardPlatform extends Part with
 	Controller: Object
 	ControllingHumanoid: Object
 	Equipped: RBXScriptSignal<Instance, Instance>
@@ -2672,31 +2672,31 @@ declare class SkateboardPlatform extends Part
 	function ApplySpecificImpulse(self, impulseWorld: Vector3): ()
 end
 
-declare class SpawnLocation extends Part
+declare extern type SpawnLocation extends Part with
 	AllowTeamChangeOnTouch: boolean
 	Duration: number
 	Neutral: boolean
 	TeamColor: BrickColor
 end
 
-declare class WedgePart extends FormFactorPart
+declare extern type WedgePart extends FormFactorPart with
 end
 
-declare class ParallelRampPart extends BasePart
+declare extern type ParallelRampPart extends BasePart with
 end
 
-declare class PrismPart extends BasePart
+declare extern type PrismPart extends BasePart with
 	Sides: EnumPrismSides
 end
 
-declare class PyramidPart extends BasePart
+declare extern type PyramidPart extends BasePart with
 	Sides: EnumPyramidSides
 end
 
-declare class RightAngleRampPart extends BasePart
+declare extern type RightAngleRampPart extends BasePart with
 end
 
-declare class Terrain extends BasePart
+declare extern type Terrain extends BasePart with
 	MaxExtents: Region3int16
 	function AutowedgeCell(self, x: number, y: number, z: number): boolean
 	function AutowedgeCells(self, region: Region3int16): ()
@@ -2716,11 +2716,11 @@ declare class Terrain extends BasePart
 	function WorldToCellPreferSolid(self, position: Vector3): Vector3
 end
 
-declare class TrussPart extends BasePart
+declare extern type TrussPart extends BasePart with
 	Style: EnumStyle
 end
 
-declare class VehicleSeat extends BasePart
+declare extern type VehicleSeat extends BasePart with
 	AreHingesDetected: number
 	Disabled: boolean
 	HeadsUpDisplay: boolean
@@ -2731,7 +2731,7 @@ declare class VehicleSeat extends BasePart
 	TurnSpeed: number
 end
 
-declare class Model extends PVInstance
+declare extern type Model extends PVInstance with
 	PrimaryPart: BasePart?
 	function BreakJoints(self): ()
 	function GetModelCFrame(self): CFrame
@@ -2743,10 +2743,10 @@ declare class Model extends PVInstance
 	function TranslateBy(self, offset: Vector3): ()
 end
 
-declare class RootInstance extends Model
+declare extern type RootInstance extends Model with
 end
 
-declare class Workspace extends RootInstance
+declare extern type Workspace extends RootInstance with
 	CurrentCamera: Object
 	DistributedGameTime: number
 	StreamingEnabled: boolean
@@ -2767,10 +2767,10 @@ declare class Workspace extends RootInstance
 	function ZoomToExtents(self): ()
 end
 
-declare class Status extends Model
+declare extern type Status extends Model with
 end
 
-declare class PersonalServerService extends Instance
+declare extern type PersonalServerService extends Instance with
 	RoleSets: string
 	function Demote(self, player: Instance): ()
 	function GetRoleSets(self, placeId: number): string
@@ -2780,13 +2780,13 @@ declare class PersonalServerService extends Instance
 	function SetPersonalServerSetRankUrl(self, personalServerSetRankUrl: string): ()
 end
 
-declare class PhysicsPacketCache extends Instance
+declare extern type PhysicsPacketCache extends Instance with
 end
 
-declare class PhysicsService extends Instance
+declare extern type PhysicsService extends Instance with
 end
 
-declare class PhysicsSettings extends Instance
+declare extern type PhysicsSettings extends Instance with
 	AllowSleep: boolean
 	AreAnchorsShown: boolean
 	AreAssembliesShown: boolean
@@ -2808,7 +2808,7 @@ declare class PhysicsSettings extends Instance
 	ThrottleAdjustTime: number
 end
 
-declare class Player extends Instance
+declare extern type Player extends Instance with
 	AccountAge: number
 	AppearanceDidLoad: boolean
 	CameraMode: EnumCameraMode
@@ -2871,7 +2871,7 @@ declare class Player extends Instance
 	userId: number
 end
 
-declare class Players extends Instance
+declare extern type Players extends Instance with
 	BubbleChat: boolean
 	CharacterAutoLoads: boolean
 	ClassicChat: boolean
@@ -2904,7 +2904,7 @@ declare class Players extends Instance
 	function SetAbuseReportUrl(self, url: string): ()
 end
 
-declare class Plugin extends Instance
+declare extern type Plugin extends Instance with
 	Deactivation: RBXScriptSignal<>
 	function Activate(self, exclusiveMouse: boolean): ()
 	function CreateToolbar(self, name: string): Instance
@@ -2915,11 +2915,11 @@ declare class Plugin extends Instance
 	function SetSetting(self, key: string, value: any): ()
 end
 
-declare class PluginManager extends Instance
+declare extern type PluginManager extends Instance with
 	function CreatePlugin(self): Instance
 end
 
-declare class Pose extends Instance
+declare extern type Pose extends Instance with
 	CFrame: CFrame
 	MaskWeight: number
 	Weight: number
@@ -2928,49 +2928,49 @@ declare class Pose extends Instance
 	function RemoveSubPose(self, pose: Pose): ()
 end
 
-declare class RayValue extends Instance
+declare extern type RayValue extends Instance with
 	Changed: RBXScriptSignal<Ray>
 	Value: Ray
 end
 
-declare class ReflectionMetadata extends Instance
+declare extern type ReflectionMetadata extends Instance with
 end
 
-declare class ReflectionMetadataCallbacks extends Instance
+declare extern type ReflectionMetadataCallbacks extends Instance with
 end
 
-declare class ReflectionMetadataClasses extends Instance
+declare extern type ReflectionMetadataClasses extends Instance with
 end
 
-declare class ReflectionMetadataEvents extends Instance
+declare extern type ReflectionMetadataEvents extends Instance with
 end
 
-declare class ReflectionMetadataFunctions extends Instance
+declare extern type ReflectionMetadataFunctions extends Instance with
 end
 
-declare class ReflectionMetadataItem extends Instance
+declare extern type ReflectionMetadataItem extends Instance with
 	Browsable: boolean
 	Deprecated: boolean
 	IsBackend: boolean
 	summary: string
 end
 
-declare class ReflectionMetadataClass extends ReflectionMetadataItem
+declare extern type ReflectionMetadataClass extends ReflectionMetadataItem with
 	ExplorerImageIndex: number
 	ExplorerOrder: number
 	PreferredParent: string
 end
 
-declare class ReflectionMetadataMember extends ReflectionMetadataItem
+declare extern type ReflectionMetadataMember extends ReflectionMetadataItem with
 end
 
-declare class ReflectionMetadataProperties extends Instance
+declare extern type ReflectionMetadataProperties extends Instance with
 end
 
-declare class ReflectionMetadataYieldFunctions extends Instance
+declare extern type ReflectionMetadataYieldFunctions extends Instance with
 end
 
-declare class RemoteEvent extends Instance
+declare extern type RemoteEvent extends Instance with
 	OnClientEvent: RBXScriptSignal<...any>
 	OnServerEvent: RBXScriptSignal<(Player, ...any)>
 	function FireAllClients(self, ...: any): ()
@@ -2978,14 +2978,14 @@ declare class RemoteEvent extends Instance
 	function FireServer(self, ...: any): ()
 end
 
-declare class RemoteFunction extends Instance
+declare extern type RemoteFunction extends Instance with
 	OnClientInvoke: (...any) -> ...any
 	OnServerInvoke: (player: Player, ...any) -> ...any
 	function InvokeClient(self, player: Player, ...: any): ...any
 	function InvokeServer(self, ...: any): ...any
 end
 
-declare class RenderHooksService extends Instance
+declare extern type RenderHooksService extends Instance with
 	function CaptureMetrics(self): ()
 	function DisableQueue(self, qId: number): ()
 	function EnableAdorns(self, enabled: boolean): ()
@@ -3002,7 +3002,7 @@ declare class RenderHooksService extends Instance
 	function ResizeWindow(self, width: number, height: number): ()
 end
 
-declare class RenderSettings extends Instance
+declare extern type RenderSettings extends Instance with
 	AASamples: EnumAASamples
 	AlwaysDrawConnectors: boolean
 	Antialiasing: EnumAntialiasing
@@ -3024,10 +3024,10 @@ declare class RenderSettings extends Instance
 	graphicsMode: EnumGraphicsMode
 end
 
-declare class ReplicatedStorage extends Instance
+declare extern type ReplicatedStorage extends Instance with
 end
 
-declare class RunService extends Instance
+declare extern type RunService extends Instance with
 	Heartbeat: RBXScriptSignal<number>
 	RenderStepped: RBXScriptSignal<>
 	Stepped: RBXScriptSignal<number, number>
@@ -3036,10 +3036,10 @@ declare class RunService extends Instance
 	function Stop(self): ()
 end
 
-declare class RuntimeScriptService extends Instance
+declare extern type RuntimeScriptService extends Instance with
 end
 
-declare class ScriptContext extends Instance
+declare extern type ScriptContext extends Instance with
 	CamelCaseViolation: RBXScriptSignal<Instance, string, Instance>
 	GarbageCollectionFrequency: number
 	GarbageCollectionLimit: number
@@ -3056,7 +3056,7 @@ declare class ScriptContext extends Instance
 	function SetTimeout(self, seconds: number): ()
 end
 
-declare class ScriptDebugger extends Instance
+declare extern type ScriptDebugger extends Instance with
 	BreakpointAdded: RBXScriptSignal<Instance>
 	BreakpointRemoved: RBXScriptSignal<Instance>
 	CurrentLine: number
@@ -3085,26 +3085,26 @@ declare class ScriptDebugger extends Instance
 	function StepOver(self): ()
 end
 
-declare class ScriptInformationProvider extends Instance
+declare extern type ScriptInformationProvider extends Instance with
 	function SetAssetUrl(self, url: string): ()
 end
 
-declare class ScriptService extends Instance
+declare extern type ScriptService extends Instance with
 end
 
-declare class Selection extends Instance
+declare extern type Selection extends Instance with
 	SelectionChanged: RBXScriptSignal<>
 	function Get(self): { Instance }
 	function Set(self, selection: { Instance }): ()
 end
 
-declare class ServerScriptService extends Instance
+declare extern type ServerScriptService extends Instance with
 end
 
-declare class ServerStorage extends Instance
+declare extern type ServerStorage extends Instance with
 end
 
-declare class ServiceProvider extends Instance
+declare extern type ServiceProvider extends Instance with
 	Close: RBXScriptSignal<>
 	CloseLate: RBXScriptSignal<>
 	ServiceAdded: RBXScriptSignal<Instance>
@@ -3113,7 +3113,7 @@ declare class ServiceProvider extends Instance
 	function GetService(self, className: string): Instance
 end
 
-declare class DataModel extends ServiceProvider
+declare extern type DataModel extends ServiceProvider with
 	AllowedGearTypeChanged: RBXScriptSignal<>
 	CreatorId: number
 	CreatorType: EnumCreatorType
@@ -3171,7 +3171,7 @@ declare class DataModel extends ServiceProvider
 	function ToggleTools(self): ()
 end
 
-declare class App extends DataModel
+declare extern type App extends DataModel with
 	Id: number
 	function ConnectToGame(self, placeId: number, actionName: string?): ()
 	function FollowUser(self, userId: number): ()
@@ -3180,16 +3180,16 @@ declare class App extends DataModel
 	function UnloadGame(self): ()
 end
 
-declare class GenericSettings extends ServiceProvider
+declare extern type GenericSettings extends ServiceProvider with
 end
 
-declare class UserSettings extends GenericSettings
+declare extern type UserSettings extends GenericSettings with
 	GameSettings: UserGameSettings
 	function GetService(self, service: "UserGameSettings"): UserGameSettings
 	function Reset(self): ()
 end
 
-declare class Sky extends Instance
+declare extern type Sky extends Instance with
 	CelestialBodiesShown: boolean
 	SkyboxBk: Content
 	SkyboxDn: Content
@@ -3200,7 +3200,7 @@ declare class Sky extends Instance
 	StarCount: number
 end
 
-declare class Smoke extends Instance
+declare extern type Smoke extends Instance with
 	Color: Color3
 	Enabled: boolean
 	Opacity: number
@@ -3208,7 +3208,7 @@ declare class Smoke extends Instance
 	Size: number
 end
 
-declare class SocialService extends Instance
+declare extern type SocialService extends Instance with
 	function SetBestFriendUrl(self, bestFriendUrl: string): ()
 	function SetFriendUrl(self, friendUrl: string): ()
 	function SetGroupRankUrl(self, groupRankUrl: string): ()
@@ -3218,7 +3218,7 @@ declare class SocialService extends Instance
 	function SetStuffUrl(self, stuffUrl: string): ()
 end
 
-declare class Sound extends Instance
+declare extern type Sound extends Instance with
 	IsPaused: boolean
 	IsPlaying: boolean
 	Looped: boolean
@@ -3231,10 +3231,10 @@ declare class Sound extends Instance
 	function Stop(self): ()
 end
 
-declare class StockSound extends Sound
+declare extern type StockSound extends Sound with
 end
 
-declare class SoundService extends Instance
+declare extern type SoundService extends Instance with
 	AmbientReverb: EnumReverbType
 	DistanceFactor: number
 	DopplerScale: number
@@ -3242,19 +3242,19 @@ declare class SoundService extends Instance
 	function PlayStockSound(self, sound: EnumSoundType): ()
 end
 
-declare class Sparkles extends Instance
+declare extern type Sparkles extends Instance with
 	Color: Color3
 	Enabled: boolean
 	SparkleColor: Color3
 end
 
-declare class SpawnerService extends Instance
+declare extern type SpawnerService extends Instance with
 end
 
-declare class StarterGear extends Instance
+declare extern type StarterGear extends Instance with
 end
 
-declare class Stats extends Instance
+declare extern type Stats extends Instance with
 	MinReportInterval: number
 	ReporterType: string
 	function Report(self, category: string, data: { [any]: any }): ()
@@ -3263,34 +3263,34 @@ declare class Stats extends Instance
 	function SetReportUrl(self, url: string): ()
 end
 
-declare class StatsItem extends Instance
+declare extern type StatsItem extends Instance with
 	function GetValue(self): number
 	function GetValueString(self): string
 end
 
-declare class ProfilingItem extends StatsItem
+declare extern type ProfilingItem extends StatsItem with
 	function GetTimes(self, window: number?): any
 	function GetTimesForFrames(self, frames: number?): any
 end
 
-declare class RunningAverageItemDouble extends StatsItem
+declare extern type RunningAverageItemDouble extends StatsItem with
 end
 
-declare class RunningAverageItemInt extends StatsItem
+declare extern type RunningAverageItemInt extends StatsItem with
 end
 
-declare class RunningAverageTimeIntervalItem extends StatsItem
+declare extern type RunningAverageTimeIntervalItem extends StatsItem with
 end
 
-declare class TotalCountTimeIntervalItem extends StatsItem
+declare extern type TotalCountTimeIntervalItem extends StatsItem with
 end
 
-declare class StringValue extends Instance
+declare extern type StringValue extends Instance with
 	Changed: RBXScriptSignal<string>
 	Value: string
 end
 
-declare class StudioTool extends Instance
+declare extern type StudioTool extends Instance with
 	Activated: RBXScriptSignal<>
 	Deactivated: RBXScriptSignal<>
 	Enabled: boolean
@@ -3298,7 +3298,7 @@ declare class StudioTool extends Instance
 	Unequipped: RBXScriptSignal<>
 end
 
-declare class TaskScheduler extends Instance
+declare extern type TaskScheduler extends Instance with
 	AreArbitersThrottled: boolean
 	Concurrency: EnumConcurrencyModel
 	NumRunningJobs: number
@@ -3315,7 +3315,7 @@ declare class TaskScheduler extends Instance
 	function AddDummyJob(self, exclusive: boolean?, fps: number?): ()
 end
 
-declare class Team extends Instance
+declare extern type Team extends Instance with
 	AutoAssignable: boolean
 	AutoColorCharacters: boolean
 	Score: number
@@ -3323,11 +3323,11 @@ declare class Team extends Instance
 	function GetPlayers(self): { Player }
 end
 
-declare class Teams extends Instance
+declare extern type Teams extends Instance with
 	function RebalanceTeams(self): ()
 end
 
-declare class TeleportService extends Instance
+declare extern type TeleportService extends Instance with
 	ConfirmationCallback: (message: string, placeId: number, spawnName: string) -> boolean
 	CustomizedTeleportUI: boolean
 	ErrorCallback: (message: string) -> ()
@@ -3337,11 +3337,11 @@ declare class TeleportService extends Instance
 	function TeleportToSpawnByName(self, placeId: number, spawnName: string, player: Player?): ()
 end
 
-declare class TerrainRegion extends Instance
+declare extern type TerrainRegion extends Instance with
 	SizeInCells: Vector3
 end
 
-declare class TestService extends Instance
+declare extern type TestService extends Instance with
 	AutoRuns: boolean
 	Description: string
 	ErrorCount: number
@@ -3369,23 +3369,23 @@ declare class TestService extends Instance
 	function Warn(self, condition: boolean, description: string, source: Instance?, line: number?): ()
 end
 
-declare class TextService extends Instance
+declare extern type TextService extends Instance with
 end
 
-declare class TimerService extends Instance
+declare extern type TimerService extends Instance with
 end
 
-declare class Toolbar extends Instance
+declare extern type Toolbar extends Instance with
 	function CreateButton(self, text: string, tooltip: string, iconname: string): Instance
 end
 
-declare class TouchTransmitter extends Instance
+declare extern type TouchTransmitter extends Instance with
 end
 
-declare class TweenService extends Instance
+declare extern type TweenService extends Instance with
 end
 
-declare class UserGameSettings extends Instance
+declare extern type UserGameSettings extends Instance with
 	AllTutorialsDisabled: boolean
 	ControlMode: EnumControlMode
 	Fullscreen: boolean
@@ -3399,7 +3399,7 @@ declare class UserGameSettings extends Instance
 	function SetTutorialState(self, tutorialId: string, value: boolean): ()
 end
 
-declare class UserInputService extends Instance
+declare extern type UserInputService extends Instance with
 	GamepadEnabled: boolean
 	InputBegan: RBXScriptSignal<Instance>
 	InputChanged: RBXScriptSignal<Instance>
@@ -3423,12 +3423,12 @@ declare class UserInputService extends Instance
 	function ZoomCamera(self, zoomDelta: number): ()
 end
 
-declare class Vector3Value extends Instance
+declare extern type Vector3Value extends Instance with
 	Changed: RBXScriptSignal<Vector3>
 	Value: Vector3
 end
 
-declare class VirtualUser extends Instance
+declare extern type VirtualUser extends Instance with
 	function Button1Down(self, position: Vector2, camera: CFrame?): ()
 	function Button1Up(self, position: Vector2, camera: CFrame?): ()
 	function Button2Down(self, position: Vector2, camera: CFrame?): ()
@@ -3444,7 +3444,7 @@ declare class VirtualUser extends Instance
 	function TypeKey(self, key: string): ()
 end
 
-declare class Visit extends Instance
+declare extern type Visit extends Instance with
 	function SetPing(self, pingUrl: string, interval: number): ()
 	function SetUploadUrl(self, url: string): ()
 end
@@ -3531,7 +3531,7 @@ type Studio = any -- This class is a mess
 -- It doesn't exist in the API dump since it must have been redefined in 349 (2018/08/07) (which should never happen)
 -- Since Mercury uses several FFlags, the types defined under it use nonexistent enums as well
 
-declare class GlobalSettings extends GenericSettings
+declare extern type GlobalSettings extends GenericSettings with
     Lua: LuaSettings
 	["Game Options"]: GameSettings
 	["Task Scheduler"]: TaskScheduler
@@ -3545,7 +3545,7 @@ declare class GlobalSettings extends GenericSettings
     function GetFVariables(self, name: string): { [any]: any } -- of course I can't test this, because "An error occured"
 end
 
-declare class ThumbnailGenerator extends Instance -- Tap in rcc before carrot gets it
+declare extern type ThumbnailGenerator extends Instance with -- Tap in rcc before carrot gets it
 	function Click(self, format: "PNG" | "OBJ", x: number, y: number, hideSky: boolean, crop: boolean?): string
 end -- "Stop looking back, what God has for you, you have not seen before and it's not back there!! #NewCreature #GetOutofYourOwnWay #RCCService" - Josh Brown @JoshLB, sometime in 2016
 

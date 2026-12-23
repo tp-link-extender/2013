@@ -187,9 +187,9 @@ end
 
 function easing.Exponential.OutIn(t, b, c)
 	if t < 0.5 then
-		return t.Exponential.Out(t * 2, b, c / 2)
+		return easing.Exponential.Out(t * 2, b, c / 2)
 	end
-	return t.Exponential.In((t * 2) - 1, b + c / 2, c / 2)
+	return easing.Exponential.In((t * 2) - 1, b + c / 2, c / 2)
 end
 
 function easing.Circular.In(t, b, c)

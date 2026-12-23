@@ -3731,9 +3731,12 @@ local MaterialNames = {
 	"Water",
 }
 
+-- The selector's event fires material values rather than enum items
 local StringChoices = {}
+local ValueMaterialNames = {}
 for k, v in pairs(EnumMaterialNames) do
-	StringChoices[v] = k
+	StringChoices[v] = k.Value
+	ValueMaterialNames[k.Value] = v
 end
 
 function RbxGui.CreateTerrainMaterialSelector(size, position)
@@ -3759,7 +3762,7 @@ function RbxGui.CreateTerrainMaterialSelector(size, position)
 	local currentMaterial: number = 1
 
 	local function updateMaterialChoice(choice)
-		currentMaterial = (StringChoices[choice] :: unknown) :: number
+		currentMaterial = StringChoices[choice]
 		terrainMaterialSelectionChanged:Fire(currentMaterial)
 	end
 
@@ -3868,13 +3871,14 @@ function RbxGui.CreateTerrainMaterialSelector(size, position)
 	end
 
 	local function forceTerrainMaterialSelection(newMaterialType)
-		if not newMaterialType or currentMaterial == newMaterialType then
+		if not newMaterialType then
 			return
+		elseif type(newMaterialType) ~= "number" then
+			newMaterialType = newMaterialType.Value
 		end
 
-		local matName = EnumMaterialNames[newMaterialType]
-			or MaterialNames[newMaterialType]
-		if not matName then
+		local matName = ValueMaterialNames[newMaterialType]
+		if not matName or currentMaterial == newMaterialType then
 			return
 		end
 		local buttons = scrollFrame:GetChildren()

@@ -436,8 +436,9 @@ local function paintWith(
 )
 	local setCells = fn(cellPos)
 
+	-- Water cells are set along with their direction in setWaterDirection
 	if currentMaterial == waterMaterial then
-		return
+		return setCells
 	end
 	for i = 1, #setCells do
 		SetCell(
@@ -469,7 +470,7 @@ local function paint(startPos)
 	end
 
 	if currentMaterial == waterMaterial then
-		return setWaterDirection(cellPos, setCells)
+		setWaterDirection(cellPos, setCells)
 	end
 
 	return setCells

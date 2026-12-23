@@ -137,11 +137,11 @@ local function partSelected(name, id, terrainShape)
 	setPanelVisibility(false)
 
 	showLoadingDialog()
-	lastStampModel = getRbxStamper().GetStampModel(id, terrainShape)
+	lastStampModel = getRbxStamper().GetStampModel(id, terrainShape) -- nil if it failed to load
 	updateRecentParts(name, id, terrainShape)
 	hideLoadingDialog()
 
-	if lastStampModel.Name == "MegaClusterCube" then
+	if lastStampModel and lastStampModel.Name == "MegaClusterCube" then
 		local clusterTag = lastStampModel:FindFirstChild "ClusterMaterial"
 		-- we are going to stamp water, send info to stamper about this
 		if
@@ -178,7 +178,7 @@ local function updateWaterInfo()
 	lastStampModel = getRbxStamper().GetStampModel(currStampId)
 	hideLoadingDialog()
 
-	if lastStampModel.Name == "MegaClusterCube" then
+	if lastStampModel and lastStampModel.Name == "MegaClusterCube" then
 		local clusterTag = lastStampModel:FindFirstChild "ClusterMaterial"
 		-- we are going to stamp water, send info to stamper about this
 		if clusterTag and clusterTag.Value.X == 17 then

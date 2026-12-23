@@ -366,12 +366,7 @@ function ConfirmationPopup.Create(
 	popup.confirmationFrame = New "Frame" {
 		Name = "ConfirmationFrame",
 		Size = UDim2.new(0, 280, 0, 160),
-		Position = UDim2.new(
-			0.5,
-			-popup.confirmationFrame.Size.X.Offset / 2,
-			0.5,
-			-popup.confirmationFrame.Size.Y.Offset / 2
-		),
+		Position = UDim2.new(0.5, -140, 0.5, -80),
 		Style = Enum.FrameStyle.RobloxRound,
 		Parent = screenGui,
 	}

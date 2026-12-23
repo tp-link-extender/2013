@@ -261,7 +261,10 @@ local function propsApplier(obj)
 			end
 		end
 
-		obj.Parent = parent
+		-- Hydrated objects may already have a parent, which should be kept if a new one isn't given
+		if parent ~= nil then
+			obj.Parent = parent
+		end
 
 		return obj
 	end

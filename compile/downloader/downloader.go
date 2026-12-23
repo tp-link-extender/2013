@@ -6,7 +6,9 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"path/filepath"
 	"strconv"
+	"time"
 )
 
 type ApiResponse struct {
@@ -15,93 +17,79 @@ type ApiResponse struct {
 
 const out = "../../Assets"
 
+var client = http.Client{Timeout: 5 * time.Minute}
+
+// get returns the body at url, treating any status but 200 as an error
+func get(url string, header http.Header) ([]byte, error) {
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, fmt.Errorf("creating request: %w", err)
+	}
+
+	req.Header = header
+
+	res, err := client.Do(req)
+	if err != nil {
+		return nil, err
+	}
+
+	defer res.Body.Close()
+
+	if res.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("status %d", res.StatusCode)
+	}
+
+	return io.ReadAll(res.Body)
+}
+
+func fail(args ...any) {
+	fmt.Fprintln(os.Stderr, args...)
+	os.Exit(1)
+}
+
 func main() {
 	fmt.Println("downloader lel")
 
 	if len(os.Args) < 2 {
-		fmt.Println("usage: <assetid>")
-		return
+		fail("usage: <assetid>")
 	}
 
 	key := os.Getenv("OPEN_CLOUD_KEY")
 	if key == "" {
-		fmt.Fprintln(os.Stderr, "error: OPEN_CLOUD_KEY is not set")
-		os.Exit(1)
+		fail("error: OPEN_CLOUD_KEY is not set")
 	}
 
 	id := os.Args[1]
 
 	// the id is used in the request path and the output filename, so only accept a plain number
-	if _, err := strconv.ParseInt(id, 10, 64); err != nil {
-		fmt.Println("error: asset id must be a number")
-		return
+	if _, err := strconv.ParseUint(id, 10, 64); err != nil {
+		fail("error: asset id must be a number")
 	}
 
-	req, err := http.NewRequest("GET", "https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, nil)
+	body, err := get("https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, http.Header{"X-Api-Key": {key}})
 	if err != nil {
-		fmt.Println("error creating request:", err)
-		return
-	}
-
-	req.Header.Add("x-api-key", key)
-
-	var client http.Client
-
-	res, err := client.Do(req)
-	if err != nil {
-		fmt.Println("error fetching asset:", err)
-		return
-	}
-
-	defer res.Body.Close()
-
-	if res.StatusCode != 200 {
-		fmt.Println("error fetching asset: status", res.StatusCode)
-		return
-	}
-
-	body, err := io.ReadAll(res.Body)
-	if err != nil {
-		fmt.Println("error reading response body:", err)
-		return
+		fail("error fetching asset:", err)
 	}
 
 	var response ApiResponse
 
 	if err := json.Unmarshal(body, &response); err != nil {
-		fmt.Println("error parsing response:", err)
-		return
+		fail("error parsing response:", err)
 	}
-
-	loc := response.Location
 
 	fmt.Println("Got location")
 
-	res2, err := http.Get(loc)
+	// read in full before the file is made, as the compiler would copy a partial one from the assets directory
+	asset, err := get(response.Location, http.Header{})
 	if err != nil {
-		fmt.Println("error downloading asset:", err)
-		return
+		fail("error downloading asset:", err)
 	}
 
-	defer res2.Body.Close()
-
-	if res2.StatusCode != 200 {
-		fmt.Println("error downloading asset: status", res2.StatusCode)
-		return
+	path := filepath.Join(out, id)
+	if err := os.WriteFile(path, asset, 0o644); err != nil {
+		os.Remove(path)
+		fail("error saving asset to file:", err)
 	}
 
-	file, err := os.Create(out + "/" + id)
-	if err != nil {
-		fmt.Println("error creating file:", err)
-		return
-	}
-
-	defer file.Close()
-
-	if _, err = io.Copy(file, res2.Body); err != nil {
-		fmt.Println("error saving asset to file:", err)
-		return
-	}
-
-	fmt.Println("Downloaded asset to", out+"/"+id)
+	fmt.Println("Downloaded asset to", path)
 }

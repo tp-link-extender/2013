@@ -658,18 +658,19 @@ function breadthFill(x, y, z)
 				yDepthChecks[i].zPos
 			)
 
-			if
-				not (processing and currYDepthChecks and #currYDepthChecks > 0)
-			then
+			if not processing then
 				return
 			end
 
-			for j = 1, #currYDepthChecks do
-				table.insert(newYChecks, {
-					xPos = currYDepthChecks[j].xPos,
-					yPos = currYDepthChecks[j].yPos,
-					zPos = currYDepthChecks[j].zPos,
-				})
+			-- Will be nil if the cell was already filled from another cell in its layer
+			if currYDepthChecks then
+				for j = 1, #currYDepthChecks do
+					table.insert(newYChecks, {
+						xPos = currYDepthChecks[j].xPos,
+						yPos = currYDepthChecks[j].yPos,
+						zPos = currYDepthChecks[j].zPos,
+					})
+				end
 			end
 		end
 		yDepthChecks = newYChecks

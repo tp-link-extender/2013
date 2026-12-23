@@ -6,7 +6,6 @@ print "[Mercury]: Loaded Host corescript"
 local BadgeService = game:GetService "BadgeService"
 local ChangeHistoryService = game:GetService "ChangeHistoryService"
 local ContentProvider = game:GetService "ContentProvider"
-local HttpService = game:GetService "HttpService"
 local InsertService = game:GetService "InsertService"
 local Players = game:GetService "Players"
 local RunService = game:GetService "RunService"
@@ -87,8 +86,9 @@ local function validateJoin(player: Player): boolean
 		urlEncode(_SERVER_TICKET)
 	)
 
-	local ok, response = pcall(function()
-		return HttpService:GetAsync(validateUrl)
+	-- The request yields, which the 2013 engine's pcall doesn't allow, so with pcall every join would be rejected. ypcall allows it
+	local ok, response = ypcall(function()
+		return game:HttpGetAsync(validateUrl)
 	end)
 
 	return ok and response == "OK"

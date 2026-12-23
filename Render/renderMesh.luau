@@ -11,11 +11,11 @@ print(`[{game.JobId}] Starting new render for {_RENDER_TYPE} Id {_ASSET_ID}`)
 New "Part" {
 	Parent = workspace,
 	New "SpecialMesh" {
-		MeshId = `http://{_BASE_URL}/asset?id={_ASSET_ID}`,
+		MeshId = _MESH_LOCATION, -- carries a download ticket, as the mesh may still be pending review
 	},
 }
 
-local click = ThumbnailGenerator:Click("PNG", 840, 840, true, true) -- crop it
+local click = ThumbnailGenerator:Click("PNG", 1024, 1024, true, true) -- crop it
 
 print(`[{game.JobId}] Successfully rendered mesh`)
 

@@ -78,6 +78,9 @@ local function CreateButtons(frame, buttons, yPos, ySize)
 			TextColor3 = Color3.new(1, 1, 1),
 			Parent = frame,
 		}
+		if obj.Function then
+			buttonObjs[buttonNum].MouseButton1Click:connect(obj.Function)
+		end
 
 		buttonNum += 1
 	end

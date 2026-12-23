@@ -6,6 +6,7 @@ print "[Mercury]: Loaded Host corescript"
 local BadgeService = game:GetService "BadgeService"
 local ChangeHistoryService = game:GetService "ChangeHistoryService"
 local ContentProvider = game:GetService "ContentProvider"
+local HttpService = game:GetService "HttpService"
 local InsertService = game:GetService "InsertService"
 local Players = game:GetService "Players"
 local RunService = game:GetService "RunService"
@@ -49,31 +50,35 @@ local function urlEncode(value: string): string
 end
 
 local function rejectPlayer(player: Player)
-	pcall(function()
+	if not pcall(function()
+		player:Kick()
+	end) then
 		player:Destroy()
-	end)
-	pcall(function()
-		player.Parent = nil
-	end)
+	end
 end
 
-local function validateJoin(player: Player): boolean
-	if _PLACE_ID == 0 then
-		return true
+-- Never log the raw error. The engine may include both tickets in the URL.
+local function requestFailure(response: any): string
+	local message = string.lower(tostring(response))
+	local status = string.match(message, "http%s*[:%s]*(%d%d%d)")
+		or string.match(message, "status%s*[:%s]*(%d%d%d)")
+	if status then
+		return "HTTP " .. status
+	elseif string.find(message, "trust check", 1, true) then
+		return "HttpService trust check failed"
+	elseif string.find(message, "enabled", 1, true) or string.find(message, "disabled", 1, true) then
+		return "HttpService disabled"
+	elseif string.find(message, "permission", 1, true) or string.find(message, "identity", 1, true) then
+		return "HttpService permission denied"
+	elseif string.find(message, "timed out", 1, true) or string.find(message, "timeout", 1, true) then
+		return "HttpService timeout"
 	end
+	return "HttpService request failed"
+end
 
+local function joinRejectionReason(player: Player, ticket: string): string?
 	if _SERVER_TICKET == "" then
-		return false
-	end
-
-	local appearance = player.CharacterAppearance
-	if type(appearance) ~= "string" then
-		return false
-	end
-
-	local ticket = string.match(appearance, "[?&]joinTicket=([^&#]+)")
-	if not ticket or ticket == "" then
-		return false
+		return "missing server ticket"
 	end
 
 	local validateUrl = string.format(
@@ -86,12 +91,18 @@ local function validateJoin(player: Player): boolean
 		urlEncode(_SERVER_TICKET)
 	)
 
-	-- The request yields, which the 2013 engine's pcall doesn't allow, so with pcall every join would be rejected. ypcall allows it
+	-- GetAsync yields in 2013. A one-use ticket must never use a cached response.
 	local ok, response = ypcall(function()
-		return game:HttpGetAsync(validateUrl)
+		return HttpService:GetAsync(validateUrl, true)
 	end)
 
-	return ok and response == "OK"
+	if not ok then
+		return requestFailure(response)
+	end
+	if response ~= "OK" then
+		return "validation denied"
+	end
+	return nil
 end
 
 delay(0, function()
@@ -169,8 +180,9 @@ delay(0, function()
 				local ticket = type(appearance) == "string"
 					and string.match(appearance, "[?&]joinTicket=([^&#]+)")
 				if ticket and ticket ~= "" then
-					if not validateJoin(player) then
-						print(`[Mercury]: Rejected join for user {player.userId}`)
+					local reason = joinRejectionReason(player, ticket)
+					if reason and player.Parent ~= nil then
+						print(`[Mercury]: Rejected join for user {player.userId} ({reason})`)
 						rejectPlayer(player)
 					end
 
@@ -197,9 +209,17 @@ delay(0, function()
 		game:Load(mapLoc)
 	end
 
+	-- Map loading can restore HttpEnabled from the place file.
+	if _PLACE_ID ~= 0 and not HttpService.HttpEnabled then
+		HttpService.HttpEnabled = true
+	end
+
 	-- Now start the connection
 	NetworkServer:Start(_SERVER_PORT)
-	Visit:SetPing(_SERVER_PRESENCE_URL, 30)
+	-- Studio has no presence URL and its command-line scripts cannot call SetPing.
+	if _SERVER_PRESENCE_URL ~= "" then
+		Visit:SetPing(_SERVER_PRESENCE_URL, 30)
+	end
 	ScriptContext:SetTimeout(10)
 	ScriptContext.ScriptsDisabled = false
 

@@ -224,9 +224,12 @@ local ok, err: string = pcall(function()
 	print "Connecting events for player"
 	player.Idled:connect(onPlayerIdled)
 
-	pcall(function()
-		player.Name = _USERNAME
-	end)
+	-- Studio numbers test players on the server when their default name is still "Player".
+	if _USER_ID ~= 0 then
+		pcall(function()
+			player.Name = _USERNAME
+		end)
+	end
 	player.CharacterAppearance = _CHAR_APPEARANCE
 	Visit:SetUploadUrl ""
 	print "Setup complete"

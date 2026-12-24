@@ -45,11 +45,6 @@ var (
 			output: filepath.Join(coresTemp, "10000002.lua"),
 			config: "dense",
 		},
-		{
-			entrypoint: filepath.Join(libsPath, "Load.luau"),
-			output: filepath.Join(coresTemp, "10000003.lua"),
-			config: "dense",
-		},
 	}
 )
 

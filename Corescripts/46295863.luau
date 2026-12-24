@@ -1735,6 +1735,10 @@ if UserSettings then
 			if hotkeysConn then
 				hotkeysConn:disconnect()
 			end
+			-- The hotkeys are still connected if the menu was closed since, and opening a page of a hidden menu would make the next Escape close it instead of showing it
+			if currentMenuSelection == nil then
+				return
+			end
 			if key == "r" then
 				confirmReset()
 			elseif key == "l" then

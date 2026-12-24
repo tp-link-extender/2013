@@ -399,8 +399,6 @@ local function LoadProgressBar(text)
 
 	cancelValues.bindForCancel.Event:connect(function(_)
 		cancelValues.cancelActions = true -- Set the flag that everything should stop.
-
-		coroutine.Yield()
 	end)
 end
 

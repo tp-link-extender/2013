@@ -61,8 +61,9 @@ local function validateJoin(player: Player): boolean
 		urlEncode(_SERVER_TICKET)
 	)
 
+	-- A one-use ticket must never use a cached response
 	local ok, response = pcall(function()
-		return HttpService:GetAsync(validateUrl)
+		return HttpService:GetAsync(validateUrl, true)
 	end)
 
 	return ok and response == "OK"

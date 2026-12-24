@@ -27,12 +27,12 @@ local function ticketsToRemove(tickets: { string }): ({ string }, string?)
 		Site.urlEncode(_SERVER_TICKET)
 	)
 
-	-- PostAsync yields, which only ypcall allows in 2013
+	-- Tickets need no escaping in JSON, as only those of a safe alphabet are admitted. PostAsync yields, which only ypcall allows in 2013
 	local ok, response = ypcall(function()
 		return HttpService:PostAsync(
 			checkUrl,
-			table.concat(tickets, "\n"),
-			Enum.HttpContentType.TextPlain
+			`["{table.concat(tickets, '","')}"]`,
+			Enum.HttpContentType.ApplicationJson
 		)
 	end)
 
@@ -116,6 +116,11 @@ end
 
 -- Starts checking a player whose join ticket the Site accepted
 return function(player: Player, ticket: string, reject: (player: Player) -> ())
+	-- One malformed ticket would make the Site refuse the whole request
+	if #ticket > 64 or not string.match(ticket, "^[A-Za-z0-9_%-]+$") then
+		return
+	end
+
 	admitted[ticket] = { player = player, reject = reject }
 
 	if not running then

@@ -129,8 +129,8 @@ local function findLowPoint(x, y, z)
 	local lowestPoint = maxYExtents + 1
 	for i = -radius, radius do
 		local zPos = z + i
-		for _ = -radius, radius do
-			local xPos = x + i
+		for j = -radius, radius do
+			local xPos = x + j
 			local cellMat = GetCell(c, xPos, y, zPos)
 			if cellMat == Enum.CellMaterial.Empty then
 				local emptyDepth = findLowestEmptyCell(xPos, y, zPos)

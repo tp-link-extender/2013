@@ -43,11 +43,11 @@ return function(
 		`[{game.JobId}] Got part {part.Name} ({part.ClassName}) at {part.Position}`
 	)
 
-	local cameraPosition = (
-		part.CFrame
-		* CFrame.Angles(math.rad(view.Pitch or 0), math.rad(view.Yaw), 0)
-		* CFrame.new(0, view.CamHeight or 0, -view.Distance)
-	).p
+	local cameraPosition = (part.CFrame * CFrame.Angles(
+		math.rad(view.Pitch or 0),
+		math.rad(view.Yaw),
+		0
+	) * CFrame.new(0, view.CamHeight or 0, -view.Distance)).p
 	local aimPoint = part.Position + Vector3.new(0, view.AimHeight, 0)
 
 	workspace.CurrentCamera = New "Camera" {
@@ -60,9 +60,7 @@ return function(
 
 	local click = ThumbnailGenerator:Click("PNG", 840, 840, true)
 
-	print(
-		`[{game.JobId}] Rendered {description} (click length {#click})`
-	)
+	print(`[{game.JobId}] Rendered {description} (click length {#click})`)
 
 	Render.Upload(`Completed\n{click}`)
 end

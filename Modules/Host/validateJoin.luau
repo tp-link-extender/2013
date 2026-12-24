@@ -6,9 +6,11 @@ local HttpService = game:GetService "HttpService"
 local url = "https://" .. _BASE_URL -- can't use the BaseUrl module because ContentProvider.BaseUrl isn't set yet
 
 local function urlEncode(value: string): string
-	return (tostring(value):gsub("[^%w_%.%-~]", function(char)
-		return string.format("%%%02X", string.byte(char))
-	end))
+	return (
+		tostring(value):gsub("[^%w_%.%-~]", function(char)
+			return string.format("%%%02X", string.byte(char))
+		end)
+	)
 end
 
 -- Never log the raw error. The engine may include both tickets in the URL.
@@ -20,11 +22,20 @@ local function requestFailure(response: any): string
 		return "HTTP " .. status
 	elseif string.find(message, "trust check", 1, true) then
 		return "HttpService trust check failed"
-	elseif string.find(message, "enabled", 1, true) or string.find(message, "disabled", 1, true) then
+	elseif
+		string.find(message, "enabled", 1, true)
+		or string.find(message, "disabled", 1, true)
+	then
 		return "HttpService disabled"
-	elseif string.find(message, "permission", 1, true) or string.find(message, "identity", 1, true) then
+	elseif
+		string.find(message, "permission", 1, true)
+		or string.find(message, "identity", 1, true)
+	then
 		return "HttpService permission denied"
-	elseif string.find(message, "timed out", 1, true) or string.find(message, "timeout", 1, true) then
+	elseif
+		string.find(message, "timed out", 1, true)
+		or string.find(message, "timeout", 1, true)
+	then
 		return "HttpService timeout"
 	end
 	return "HttpService request failed"
@@ -80,7 +91,9 @@ return function(player: Player, reject: (player: Player) -> ())
 			if ticket and ticket ~= "" then
 				local reason = joinRejectionReason(player, ticket)
 				if reason and player.Parent ~= nil then
-					print(`[Mercury]: Rejected join for user {player.userId} ({reason})`)
+					print(
+						`[Mercury]: Rejected join for user {player.userId} ({reason})`
+					)
 					reject(player)
 				end
 
@@ -90,7 +103,9 @@ return function(player: Player, reject: (player: Player) -> ())
 			wait(0.1)
 		end
 
-		print(`[Mercury]: Rejected join without a join ticket for user {player.userId}`)
+		print(
+			`[Mercury]: Rejected join without a join ticket for user {player.userId}`
+		)
 		reject(player)
 	end)
 end

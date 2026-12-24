@@ -6,7 +6,7 @@ local ChangeHistoryService = game:GetService "ChangeHistoryService"
 local CoreGui = game:GetService "CoreGui"
 local New = require("../Modules/New").New
 
--- local CreateStandardLabel = require "../Modules/Terrain/CreateStandardLabel"
+local CreateStandardLabel = require "../Modules/Terrain/CreateStandardLabel"
 
 ---------------
 --PLUGIN SETUP-
@@ -649,13 +649,13 @@ end
 
 -- Create/Remove mode
 -- Create the build mode gui.
--- local buildModeLabel = CreateStandardLabel(
--- 	"BuildModeLabel",
--- 	UDim2.new(0, 8, 0, 10),
--- 	UDim2.new(0, 67, 0, 14),
--- 	"Build Mode:",
--- 	elevationFrame
--- )
+CreateStandardLabel(
+	"BuildModeLabel",
+	UDim2.new(0, 8, 0, 10),
+	UDim2.new(0, 67, 0, 14),
+	"Build Mode:",
+	elevationFrame
+)
 local _, buildModeSet = CreateStandardDropdown(
 	"BuildModeDropdown",
 	UDim2.new(0, 1, 0, 26),

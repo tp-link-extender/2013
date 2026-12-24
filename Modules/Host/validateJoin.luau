@@ -4,6 +4,7 @@
 local HttpService = game:GetService "HttpService"
 
 local Site = require "./Site"
+local removePlayers = require "./removePlayers"
 
 local function joinRejectionReason(player: Player, ticket: string): string?
 	if _SERVER_TICKET == "" then
@@ -54,11 +55,17 @@ return function(player: Player, reject: (player: Player) -> ())
 				and string.match(appearance, "[?&]joinTicket=([^&#]+)")
 			if ticket and ticket ~= "" then
 				local reason = joinRejectionReason(player, ticket)
-				if reason and player.Parent ~= nil then
+				if player.Parent == nil then
+					return
+				end
+
+				if reason then
 					print(
 						`[Mercury]: Rejected join for user {player.userId} ({reason})`
 					)
 					reject(player)
+				else
+					removePlayers(player, ticket, reject)
 				end
 
 				return

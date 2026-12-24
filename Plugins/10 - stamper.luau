@@ -331,6 +331,7 @@ function createGui()
 	local function recentButton()
 		return New "ImageButton" {
 			Style = Enum.ButtonStyle.RobloxButton,
+			Size = UDim2.new(0, 50, 0, 50),
 		}
 	end
 
@@ -343,7 +344,6 @@ function createGui()
 
 	recentButtonStack[1].Button = Hydrate(recentButton()) {
 		Name = "RecentButtonOne",
-		Size = UDim2.new(0, 50, 0, 50),
 		Parent = recentsFrame,
 	}
 	recentButtonStack[2].Button = Hydrate(recentButton()) {

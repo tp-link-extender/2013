@@ -3,43 +3,7 @@
 
 local HttpService = game:GetService "HttpService"
 
-local url = "https://" .. _BASE_URL -- can't use the BaseUrl module because ContentProvider.BaseUrl isn't set yet
-
-local function urlEncode(value: string): string
-	return (
-		tostring(value):gsub("[^%w_%.%-~]", function(char)
-			return string.format("%%%02X", string.byte(char))
-		end)
-	)
-end
-
--- Never log the raw error. The engine may include both tickets in the URL.
-local function requestFailure(response: any): string
-	local message = string.lower(tostring(response))
-	local status = string.match(message, "http%s*[:%s]*(%d%d%d)")
-		or string.match(message, "status%s*[:%s]*(%d%d%d)")
-	if status then
-		return "HTTP " .. status
-	elseif string.find(message, "trust check", 1, true) then
-		return "HttpService trust check failed"
-	elseif
-		string.find(message, "enabled", 1, true)
-		or string.find(message, "disabled", 1, true)
-	then
-		return "HttpService disabled"
-	elseif
-		string.find(message, "permission", 1, true)
-		or string.find(message, "identity", 1, true)
-	then
-		return "HttpService permission denied"
-	elseif
-		string.find(message, "timed out", 1, true)
-		or string.find(message, "timeout", 1, true)
-	then
-		return "HttpService timeout"
-	end
-	return "HttpService request failed"
-end
+local Site = require "./Site"
 
 local function joinRejectionReason(player: Player, ticket: string): string?
 	if _SERVER_TICKET == "" then
@@ -48,12 +12,12 @@ local function joinRejectionReason(player: Player, ticket: string): string?
 
 	local validateUrl = string.format(
 		"%s/api/game/validatejoin?ticket=%s&userId=%d&username=%s&placeId=%d&serverTicket=%s",
-		url,
-		urlEncode(ticket),
+		Site.url,
+		Site.urlEncode(ticket),
 		player.userId,
-		urlEncode(player.Name),
+		Site.urlEncode(player.Name),
 		_PLACE_ID,
-		urlEncode(_SERVER_TICKET)
+		Site.urlEncode(_SERVER_TICKET)
 	)
 
 	-- GetAsync yields, which only ypcall allows in 2013. A one-use ticket must never use a cached response.
@@ -62,7 +26,7 @@ local function joinRejectionReason(player: Player, ticket: string): string?
 	end)
 
 	if not ok then
-		return requestFailure(response)
+		return Site.requestFailure(response)
 	end
 	if response ~= "OK" then
 		return "validation denied"

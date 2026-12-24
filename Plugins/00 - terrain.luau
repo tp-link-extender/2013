@@ -6,6 +6,7 @@ end
 local ChangeHistoryService = game:GetService "ChangeHistoryService"
 local CoreGui = game:GetService "CoreGui"
 
+local ConfirmationPopup = require "../Modules/Terrain/ConfirmationPopup"
 local CreateStandardButton = require "../Modules/Terrain/CreateStandardButton"
 local CreateStandardLabel = require "../Modules/Terrain/CreateStandardLabel"
 local News = require "../Modules/New"
@@ -919,8 +920,6 @@ local function GenerateTerrain()
 	ChangeHistoryService:SetWaypoint "Generate"
 end
 
-local ConfirmationPopup
-
 -- Unload the conformation popup if it exists.
 -- Does nothing if the popup isn't set.
 local function ClearConformation()
@@ -942,7 +941,9 @@ local function ConfirmGenerateTerrain()
 	end
 
 	ConfirmationPopupObject = ConfirmationPopup.Create(
+		g,
 		"Generate Terrain?",
+		nil,
 		"Generate",
 		"Cancel",
 		function()
@@ -986,7 +987,9 @@ local function ConfirmClearTerrain()
 	end
 
 	ConfirmationPopupObject = ConfirmationPopup.Create(
+		g,
 		"Clear Terrain?",
+		nil,
 		"Clear",
 		"Cancel",
 		function()
@@ -999,104 +1002,6 @@ local function ConfirmClearTerrain()
 			return not hideClearConformation
 		end
 	)
-end
-
--- Used to create a highlighter.
--- A highlighter is a open, rectuangular area displayed in 3D.
-ConfirmationPopup = {}
-ConfirmationPopup.__index = ConfirmationPopup
-
--- Create a confirmation popup.
---
--- confirmText       - What to display in the popup.
--- confirmButtonText - What to display in the popup.
--- declineButtonText - What to display in the popup.
--- confirmFunction   - Function to run on confirmation.
--- declineFunction   - Function to run when declining.
---
--- Return:
--- Value a table with confirmation gui and options.
-function ConfirmationPopup.Create(
-	confirmText,
-	confirmButtonText,
-	declineButtonText,
-	confirmFunction,
-	declineFunction
-)
-	local popup = {
-		confirmButton = nil, -- Hold the button to confirm a choice.
-		declineButton = nil, -- Hold the button to decline a choice.
-		confirmationFrame = nil, -- Hold the conformation frame.
-		confirmationText = nil, -- Hold the text label to display the conformation message.
-		confirmationHelpText = nil, -- Hold the text label to display the conformation message help.
-	}
-
-	popup.confirmationFrame = New "Frame" {
-		Name = "ConfirmationFrame",
-		Size = UDim2.new(0, 280, 0, 140),
-		Position = UDim2.new(0.5, -140, 0.5, -70),
-		Style = Enum.FrameStyle.RobloxRound,
-		Parent = g,
-	}
-
-	popup.confirmLabel = Hydrate(
-		CreateStandardLabel(
-			"ConfirmLabel",
-			UDim2.new(0, 0, 0, 15),
-			UDim2.new(1, 0, 0, 24),
-			confirmText,
-			popup.confirmationFrame
-		)
-	) {
-		FontSize = Enum.FontSize.Size18,
-		TextXAlignment = Enum.TextXAlignment.Center,
-	}
-
-	-- Confirm
-	popup.confirmButton = CreateStandardButton(
-		"ConfirmButton",
-		UDim2.new(0.5, -120, 1, -50),
-		confirmButtonText,
-		confirmFunction,
-		popup.confirmationFrame
-	)
-
-	-- Decline
-	popup.declineButton = CreateStandardButton(
-		"DeclineButton",
-		UDim2.new(0.5, 0, 1, -50),
-		declineButtonText,
-		declineFunction,
-		popup.confirmationFrame
-	)
-
-	setmetatable(popup, ConfirmationPopup)
-
-	return popup
-end
-
--- Clear the popup, free up assets.
-function ConfirmationPopup:Clear()
-	if self.confirmButton then
-		self.confirmButton.Parent = nil
-	end
-
-	if self.declineButton then
-		self.declineButton.Parent = nil
-	end
-
-	if self.confirmationFrame then
-		self.confirmationFrame.Parent = nil
-	end
-
-	if self.confirmLabel then
-		self.confirmLabel.Parent = nil
-	end
-
-	self.confirmButton = nil
-	self.declineButton = nil
-	self.conformationFrame = nil
-	self.conformText = nil
 end
 
 --------------------------------------------------------------------------------------------

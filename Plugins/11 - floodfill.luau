@@ -7,8 +7,7 @@ local ChangeHistoryService = game:GetService "ChangeHistoryService"
 local ContentProvider = game:GetService "ContentProvider"
 local CoreGui = game:GetService "CoreGui"
 
-local CreateStandardButton = require "../Modules/Terrain/CreateStandardButton"
-local CreateStandardLabel = require "../Modules/Terrain/CreateStandardLabel"
+local ConfirmationPopup = require "../Modules/Terrain/ConfirmationPopup"
 local News = require "../Modules/New"
 local New = News.New
 local Hydrate = News.Hydrate
@@ -333,116 +332,6 @@ end
 local mouseHighlighter = MouseHighlighter.Create(mouse)
 mouseHighlighter:DisablePreview()
 
--- Used to create a highlighter.
--- A highlighter is a open, rectuangular area displayed in 3D.
-local ConfirmationPopup = {}
-ConfirmationPopup.__index = ConfirmationPopup
-
--- Create a confirmation popup.
---
--- confirmText      - What to display in the popup.
--- textOffset       - Offset to position text at.
--- confirmFunction  - Function to run on confirmation.
--- declineFunction  - Function to run when declining.
---
--- Return:
--- Value a table with confirmation gui and options.
-function ConfirmationPopup.Create(
-	confirmText,
-	confirmSmallText,
-	confirmButtonText,
-	declineButtonText,
-	confirmFunction,
-	declineFunction
-)
-	local popup = {
-		confirmButton = nil, -- Hold the button to confirm a choice.
-		declineButton = nil, -- Hold the button to decline a choice.
-		confirmationFrame = nil, -- Hold the conformation frame.
-		confirmationText = nil, -- Hold the text label to display the conformation message.
-		confirmationHelpText = nil, -- Hold the text label to display the conformation message help.
-	}
-
-	popup.confirmationFrame = New "Frame" {
-		Name = "ConfirmationFrame",
-		Size = UDim2.new(0, 280, 0, 160),
-		Position = UDim2.new(0.5, -140, 0.5, -80),
-		Style = Enum.FrameStyle.RobloxRound,
-		Parent = screenGui,
-	}
-
-	popup.confirmLabel = Hydrate(
-		CreateStandardLabel(
-			"ConfirmLabel",
-			UDim2.new(0, 0, 0, 15),
-			UDim2.new(1, 0, 0, 24),
-			confirmText,
-			popup.confirmationFrame
-		)
-	) {
-		FontSize = Enum.FontSize.Size18,
-		TextXAlignment = Enum.TextXAlignment.Center,
-	}
-
-	popup.confirmationHelpText = Hydrate(
-		CreateStandardLabel(
-			"ConfirmSmallLabel",
-			UDim2.new(0, 0, 0, 40),
-			UDim2.new(1, 0, 0, 28),
-			confirmSmallText,
-			popup.confirmationFrame
-		)
-	) {
-		FontSize = Enum.FontSize.Size14,
-		TextWrapped = true,
-		Font = Enum.Font.Arial,
-		TextXAlignment = Enum.TextXAlignment.Center,
-	}
-
-	-- Confirm
-	popup.confirmButton = CreateStandardButton(
-		"ConfirmButton",
-		UDim2.new(0.5, -120, 1, -50),
-		confirmButtonText,
-		confirmFunction,
-		popup.confirmationFrame
-	)
-
-	-- Decline
-	popup.declineButton = CreateStandardButton(
-		"DeclineButton",
-		UDim2.new(0.5, 0, 1, -50),
-		declineButtonText,
-		declineFunction,
-		popup.confirmationFrame
-	)
-
-	setmetatable(popup, ConfirmationPopup)
-
-	return popup
-end
-
--- Clear the popup, free up assets.
-function ConfirmationPopup:Clear()
-	if self.confirmButton then
-		self.confirmButton.Parent = nil
-	end
-	if self.declineButton then
-		self.declineButton.Parent = nil
-	end
-	if self.confirmationFrame then
-		self.confirmationFrame.Parent = nil
-	end
-	if self.confirmLabel then
-		self.confirmLabel.Parent = nil
-	end
-
-	self.confirmButton = nil
-	self.declineButton = nil
-	self.conformationFrame = nil
-	self.conformText = nil
-end
-
 -----------------------
 --FUNCTION DEFINITIONS-
 -----------------------
@@ -565,6 +454,7 @@ local function ConfirmFloodFill(x, y, z)
 	end
 
 	ConfirmationPopupObject = ConfirmationPopup.Create(
+		screenGui,
 		"Flood Fill At Selected Location?",
 		"This operation may take some time.",
 		"Fill",

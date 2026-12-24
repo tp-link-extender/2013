@@ -108,7 +108,7 @@ function makePath(px1, pz1, px2, pz2, ph, pp)
 		SetCells(
 			c,
 			Region3int16.new(
-				Vector3int16.new(x, h + 1, pz1 - 1),
+				Vector3int16.new(x, ph + 1, pz1 - 1),
 				Vector3int16.new(x, ph + 3, pz1 + 1)
 			),
 			0,
@@ -163,7 +163,7 @@ function makePath(px1, pz1, px2, pz2, ph, pp)
 		SetCells(
 			c,
 			Region3int16.new(
-				Vector3int16.new(x2 - 1, ph, z),
+				Vector3int16.new(px2 - 1, ph, z),
 				Vector3int16.new(px2 + 1, ph, z)
 			),
 			DefaultTerrainMaterial,

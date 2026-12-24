@@ -7,6 +7,7 @@ local CoreGui = game:GetService "CoreGui"
 
 local CreateStandardLabel = require "../Modules/Terrain/CreateStandardLabel"
 local New = require("../Modules/New").New
+local MouseHighlighter = require "../Modules/Terrain/MouseHighlighter"
 local PlaneIntersection = require "../Modules/Terrain/PlaneIntersection"
 
 ---------------
@@ -45,7 +46,6 @@ local GetCell = c.GetCell
 local GetWaterCell = c.GetWaterCell
 local WorldToCellPreferSolid = c.WorldToCellPreferSolid
 local WorldToCellPreferEmpty = c.WorldToCellPreferEmpty
-local CellCenterToWorld = c.CellCenterToWorld
 local AutoWedge = c.AutowedgeCell
 
 -----------------
@@ -64,133 +64,10 @@ local elevationOptions = {
 	autowedge = true, -- Whether smoothing should be applied.  True if it should, false if not.
 }
 
--- What color to use for the mouse highlighter.
-local mouseHighlightColor = BrickColor.new "Lime green"
-
--- Used to create a highlighter that follows the mouse.
--- It is a class mouse highlighter.  To use, call MouseHighlighter.Create(mouse) where mouse is the mouse to track.
-local MouseHighlighter = {}
-MouseHighlighter.__index = MouseHighlighter
-
--- Create a mouse movement highlighter.
--- plugin - Plugin to get the mouse from.
-function MouseHighlighter.Create(mouseUse)
-	local highlighter = {}
-
-	local mouseH = mouseUse
-	highlighter.OnClicked = nil
-	highlighter.mouseDown = false
-
-	-- Store the last point used to draw.
-	highlighter.lastUsedPoint = nil
-
-	-- Will hold a part the highlighter will be attached to.  This will be moved where the mouse is.
-	highlighter.selectionPart = nil
-
-	-- Update where the highlighter is displayed.
-	-- position - Where to display the highlighter, in world space.
-	local function UpdatePosition(position: Vector3)
-		if not position then
-			return
-		end
-
-		-- NOTE:
-		-- Change this gui to be the one you want to use.
-		highlighter.selectionBox.Parent = CoreGui
-
-		local vectorPos = Vector3.new(position.X, position.Y, position.Z)
-		local cellPos = WorldToCellPreferEmpty(c, vectorPos)
-		local solidCell = WorldToCellPreferSolid(c, vectorPos)
-		local success = false
-
-		-- If nothing was hit, do the plane intersection.
-		if 0 == GetCell(c, solidCell.X, solidCell.Y, solidCell.Z).Value then
-			success, cellPos = PlaneIntersection(vectorPos)
-			if not success then
-				cellPos = solidCell
-			end
-		else
-			highlighter.lastUsedPoint = cellPos
-		end
-
-		local regionToSelect
-
-		local lowVec = CellCenterToWorld(c, cellPos.x, cellPos.y - 1, cellPos.z)
-		local highVec =
-			CellCenterToWorld(c, cellPos.x, cellPos.y + 1, cellPos.z)
-		regionToSelect = Region3.new(lowVec, highVec)
-
-		highlighter.selectionPart.Size = regionToSelect.Size
-			- Vector3.new(-4, 4, -4)
-		highlighter.selectionPart.CFrame = regionToSelect.CFrame
-
-		if nil ~= highlighter.OnClicked and highlighter.mouseDown then
-			if nil == highlighter.lastUsedPoint then
-				highlighter.lastUsedPoint = WorldToCellPreferEmpty(
-					c,
-					Vector3.new(mouseH.Hit.x, mouseH.Hit.y, mouseH.Hit.z)
-				)
-			else
-				cellPos = WorldToCellPreferEmpty(
-					c,
-					Vector3.new(mouseH.Hit.x, mouseH.Hit.y, mouseH.Hit.z)
-				)
-			end
-		end
-	end
-
-	-- Function to call when the mouse has moved.  Updates where to display the highlighter.
-	local function MouseMoved()
-		if on then
-			UpdatePosition(mouseH.Hit)
-		end
-	end
-
-	-- Hook the mouse up to check for movement.
-	mouseH.Move:connect(function()
-		MouseMoved()
-	end)
-
-	mouseH.Button1Down:connect(function()
-		highlighter.mouseDown = true
-	end)
-	mouseH.Button1Up:connect(function()
-		highlighter.mouseDown = false
-	end)
-
-	-- Create the part that the highlighter will be attached to.
-	highlighter.selectionPart = New "Part" {
-		Name = "SelectionPart",
-		Archivable = false,
-		Transparency = 1,
-		Anchored = true,
-		Locked = true,
-		CanCollide = false,
-		FormFactor = Enum.FormFactor.Custom,
-	}
-	highlighter.selectionBox = New "SelectionBox" {
-		Archivable = false,
-		Color = mouseHighlightColor,
-		Adornee = highlighter.selectionPart,
-	}
-	mouseH.TargetFilter = highlighter.selectionPart
-	setmetatable(highlighter, MouseHighlighter)
-
-	return highlighter
-end
-
--- Hide the highlighter.
-function MouseHighlighter:DisablePreview()
-	self.selectionBox.Parent = nil
-end
-
--- Show the highlighter.
-function MouseHighlighter:EnablePreview()
-	self.selectionBox.Parent = CoreGui -- This will make it not show up in workspace.
-end
-
 -- Create the mouse movement highlighter.
-local mouseHighlighter = MouseHighlighter.Create(mouse)
+local mouseHighlighter = MouseHighlighter.Create(mouse, function()
+	return on
+end)
 
 ------
 --GUI-

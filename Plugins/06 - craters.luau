@@ -69,7 +69,7 @@ local function makeCrater(x, y, z, cr, cd)
 					math.pow(dist(x, z, i, k), 2)
 						+ math.pow(y - (y - j * (100 / cd)), 2)
 				)
-				if distance < r then
+				if distance < cr then
 					SetCell(c, i, y + j, k, 0, 0, 0)
 					SetCell(c, i, y - j, k, 0, 0, 0)
 					cellschanged = true

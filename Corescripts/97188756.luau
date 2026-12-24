@@ -798,17 +798,19 @@ function Chat:PlayerChatted(...)
 	end
 
 	if
-		Players.ClassicChat
-			and (not (string.sub(message, 1, 3) == "/e " or string.sub(
-				message,
-				1,
-				7
-			) == "/emote ") and (forceChatGUI or Player.ChatMode == Enum.ChatMode.TextAndMenu) or (Player.ChatMode == Enum.ChatMode.Menu and string.sub(
-				message,
-				1,
-				3
-			) == "/sc"))
-		or (Chat:FindMessageInSafeChat(message, self.SafeChat_List))
+		not Players.ClassicChat
+		or string.sub(message, 1, 3) == "/e "
+		or string.sub(message, 1, 7) == "/emote "
+	then
+		return
+	end
+
+	if
+		forceChatGUI
+		or Player.ChatMode == Enum.ChatMode.TextAndMenu
+		or Player.ChatMode == Enum.ChatMode.Menu
+			and string.sub(message, 1, 3) == "/sc"
+		or Chat:FindMessageInSafeChat(message, self.SafeChat_List)
 	then
 		Chat:UpdateChat(player, message)
 	end

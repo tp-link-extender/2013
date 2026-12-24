@@ -17,7 +17,14 @@ type ApiResponse struct {
 
 const out = "../../Assets"
 
-var client = http.Client{Timeout: 5 * time.Minute}
+var client = http.Client{
+	Timeout: 5 * time.Minute,
+}
+
+func fail(args ...any) {
+	fmt.Fprintln(os.Stderr, args...)
+	os.Exit(1)
+}
 
 // get returns the body at url, treating any status but 200 as an error
 func get(url string, header http.Header) ([]byte, error) {
@@ -42,11 +49,6 @@ func get(url string, header http.Header) ([]byte, error) {
 	return io.ReadAll(res.Body)
 }
 
-func fail(args ...any) {
-	fmt.Fprintln(os.Stderr, args...)
-	os.Exit(1)
-}
-
 func main() {
 	fmt.Println("downloader lel")
 
@@ -66,7 +68,9 @@ func main() {
 		fail("error: asset id must be a number")
 	}
 
-	body, err := get("https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, http.Header{"X-Api-Key": {key}})
+	body, err := get("https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, http.Header{
+		"X-Api-Key": {key},
+	})
 	if err != nil {
 		fail("error fetching asset:", err)
 	}
@@ -86,6 +90,7 @@ func main() {
 	}
 
 	path := filepath.Join(out, id)
+
 	if err := os.WriteFile(path, asset, 0o644); err != nil {
 		os.Remove(path)
 		fail("error saving asset to file:", err)

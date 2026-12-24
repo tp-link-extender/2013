@@ -205,6 +205,11 @@ if mapLoc and mapLoc ~= "" then
 	game:Load(mapLoc)
 end
 
+-- Map loading can restore HttpEnabled from the place file, and without it every join is rejected
+pcall(function()
+	HttpService.HttpEnabled = true
+end)
+
 -- Now start the connection
 NetworkServer:Start(_SERVER_PORT)
 

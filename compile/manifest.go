@@ -19,7 +19,7 @@ func writeManifest(loads []Script, path string) error {
 
 		names := placeholders(string(src))
 		if names == nil {
-			names = []string{}
+			names = {}
 		}
 
 		manifest[trimExt(filepath.Base(s.entrypoint))] = names

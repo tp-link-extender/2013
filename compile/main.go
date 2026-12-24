@@ -133,7 +133,7 @@ func readScripts(in, out string) ([]Script, error) {
 
 		n := entry.Name()
 		nameNoExt := trimExt(n)
-		scripts = append(scripts, Script{
+		scripts = append(scripts, {
 			entrypoint: filepath.Join(in, entry.Name()),
 			output: filepath.Join(out, nameNoExt+".lua"),
 			config: "dense",

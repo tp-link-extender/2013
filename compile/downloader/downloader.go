@@ -68,7 +68,7 @@ func main() {
 		fail("error: asset id must be a number")
 	}
 
-	body, err := get("https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, http.Header{
+	body, err := get("https://apis.roblox.com/asset-delivery-api/v1/assetId/"+id, {
 		"X-Api-Key": {key},
 	})
 	if err != nil {
@@ -84,7 +84,7 @@ func main() {
 	fmt.Println("Got location")
 
 	// read in full before the file is made, as the compiler would copy a partial one from the assets directory
-	asset, err := get(response.Location, http.Header{})
+	asset, err := get(response.Location, {})
 	if err != nil {
 		fail("error downloading asset:", err)
 	}

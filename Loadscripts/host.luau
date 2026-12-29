@@ -15,6 +15,7 @@ local ScriptInformationProvider =
 	game:GetService "ScriptInformationProvider" :: ScriptInformationProvider
 local Visit = game:GetService "Visit"
 
+local configureFriends = require "../Modules/Host/friends"
 local validateJoin = require "../Modules/Host/validateJoin"
 
 -- establish this peer as the Server
@@ -131,6 +132,7 @@ delay(0, function()
 		HttpService.HttpEnabled = true
 	end
 
+	configureFriends.start("ReplicatedStorage")
 	-- Now start the connection
 	NetworkServer:Start(_SERVER_PORT)
 	-- Studio has no presence URL and its command-line scripts cannot call SetPing.

@@ -41,6 +41,26 @@ local screenGui = CoreGui:FindFirstChild "RobloxGui" :: ScreenGui & {
 -- screenGui.Name = "MercuryGui" -- "it wasn't meant to be" - Heliodex
 -- renaming the RobloxGui seems to break the camera
 
+local function startFriends()
+	local Friends = require "../Modules/Friends"
+	local function friendBridge(class, name)
+		local object = Instance.new(class)
+		object.Name = "MercuryFriend" .. name
+		object.RobloxLocked = true
+		object.Parent = CoreGui
+		return object
+	end
+	local read = friendBridge("BindableFunction", "Read")
+	read.OnInvoke = Friends.get
+	local act = friendBridge("BindableEvent", "Action")
+	act.Event:connect(Friends.act)
+	local changed = friendBridge("BindableEvent", "Changed")
+	Friends.Changed:connect(function(...) changed:Fire(...) end)
+	local failed = friendBridge("BindableEvent", "Failed")
+	Friends.Failed:connect(function(...) failed:Fire(...) end)
+end
+if not pcall(startFriends) then warn("[Mercury]: Friend controls unavailable") end
+
 local scripts = {
 	[36868950] = "CoreScripts/ToolTip", -- ToolTipper (creates tool tips for gui)
 	[39250920] = "CoreScripts/MainBotChatScript", -- MainBotChatScript

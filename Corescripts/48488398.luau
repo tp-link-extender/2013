@@ -42,7 +42,8 @@ getPopup().AcceptButton.Modal = true
 local localPlayer = Players.LocalPlayer
 local teleportUI
 
-local friendRequestBlacklist = {}
+local Friends = require "../Modules/FriendView"
+local closeFriendPopup
 
 local teleportEnabled = true
 
@@ -88,19 +89,19 @@ local function showTwoButtons()
 	popup.AcceptButton.Visible = true
 end
 
-local function makeFriend(fromPlayer, toPlayer)
+local function makeFriend(fromPlayer, version)
+	local _, action, current = Friends.get(fromPlayer)
+	if action ~= "accept" or current ~= version then return end
 	local popup = gui:FindFirstChild "Popup" :: Popup
 	if
 		popup == nil -- there is no popup!
 		or popup.Visible -- currently popping something, abort!
-		or friendRequestBlacklist[fromPlayer] -- previously cancelled friend request, we don't want it!
 	then
 		return
 	end
 
 	popup.PopupText.Text = `Accept Friend Request from {fromPlayer.Name}?`
-	popup.PopupImage.Image =
-		path(`thumbs/avatar.ashx?userId={fromPlayer.userId}&x=352&y=352`)
+	popup.PopupImage.Image = Friends.image(fromPlayer, true)
 
 	showTwoButtons()
 	showPopup(popup)
@@ -115,87 +116,47 @@ local function makeFriend(fromPlayer, toPlayer)
 	)
 
 	local yesCon, noCon
-
+	local function close()
+		if yesCon then yesCon:disconnect() end
+		if noCon then noCon:disconnect() end
+		closeFriendPopup = nil
+		popup:TweenSize(UDim2.new(0, 0, 0, 0), Enum.EasingDirection.Out,
+			Enum.EasingStyle.Quart, 1, true, hidePopupAfterTween())
+	end
+	closeFriendPopup = function(player, currentVersion)
+		if player == fromPlayer and currentVersion ~= version then close() end
+	end
 	yesCon = popup.AcceptButton.MouseButton1Click:connect(function()
-		toPlayer:RequestFriendship(fromPlayer)
-		if yesCon then
-			yesCon:disconnect()
-		end
-		if noCon then
-			noCon:disconnect()
-		end
-		popup:TweenSize(
-			UDim2.new(0, 0, 0, 0),
-			Enum.EasingDirection.Out,
-			Enum.EasingStyle.Quart,
-			1,
-			true,
-			hidePopupAfterTween()
-		)
+		close()
+		Friends.act(fromPlayer, "accept", version)
 	end)
-
 	noCon = popup.DeclineButton.MouseButton1Click:connect(function()
-		toPlayer:RevokeFriendship(fromPlayer)
-		friendRequestBlacklist[fromPlayer] = true
-		print "pop up blacklist"
-		if yesCon then
-			yesCon:disconnect()
-		end
-		if noCon then
-			noCon:disconnect()
-		end
-		popup:TweenSize(
-			UDim2.new(0, 0, 0, 0),
-			Enum.EasingDirection.Out,
-			Enum.EasingStyle.Quart,
-			1,
-			true,
-			hidePopupAfterTween()
-		)
+		close()
+		Friends.act(fromPlayer, "decline", version)
 	end)
 end
 
-Players.FriendRequestEvent:connect(function(fromPlr, toPlr, event)
-	local toPlayer = toPlr :: Player
-	local fromPlayer = fromPlr :: Player
-	-- if this doesn't involve me, then do nothing
-	if fromPlayer ~= localPlayer and toPlayer ~= localPlayer then
-		return
-	elseif fromPlayer == localPlayer then
-		if event == Enum.FriendRequestEvent.Accept then
-			GuiService:SendNotification(
-				"You are Friends",
-				`With {toPlayer.Name}!`,
-				path(`thumbs/avatar.ashx?userId={toPlayer.userId}&x=48&y=48`),
-				5,
-				function() end
-			)
-		end
-	elseif toPlayer == localPlayer then
-		if event == Enum.FriendRequestEvent.Issue then
-			if friendRequestBlacklist[fromPlayer] then
-				return
-			end -- previously cancelled friend request, we don't want it!
-			GuiService:SendNotification(
-				"Friend Request",
-				`From {fromPlayer.Name}`,
-				path(`thumbs/avatar.ashx?userId={fromPlayer.userId}&x=48&y=48`),
-				8,
-				function()
-					makeFriend(fromPlayer, toPlayer)
-				end
-			)
-		elseif event == Enum.FriendRequestEvent.Accept then
-			GuiService:SendNotification(
-				"You are Friends",
-				`With {fromPlayer.Name}!`,
-				path(`thumbs/avatar.ashx?userId={fromPlayer.userId}&x=48&y=48`),
-				5,
-				function() end
-			)
-		end
+local function onFriendChange(player, status, notice, version)
+	if closeFriendPopup then closeFriendPopup(player, version) end
+	if notice == "incoming" then
+		GuiService:SendNotification("Friend Request", "From " .. player.Name,
+			Friends.image(player), 8, function() makeFriend(player, version) end)
+	elseif notice == "friend" then
+		GuiService:SendNotification("You are Friends", "With " .. player.Name .. "!",
+			Friends.image(player), 5, function() end)
 	end
+end
+Friends.Changed:connect(onFriendChange)
+Friends.Failed:connect(function(message)
+	GuiService:SendNotification("Friends", message, "", 5, function() end)
 end)
+Players.PlayerRemoving:connect(function(player)
+	if closeFriendPopup then closeFriendPopup(player, nil) end
+end)
+for _, player in ipairs(Players:GetPlayers()) do
+	local status, action, version = Friends.get(player)
+	if action == "accept" then onFriendChange(player, status, "incoming", version) end
+end
 
 local function showTeleportUI(message, timer)
 	if teleportUI ~= nil then

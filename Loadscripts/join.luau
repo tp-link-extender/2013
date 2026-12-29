@@ -13,6 +13,19 @@ local Visit = game:GetService "Visit"
 local BaseUrl = require "../Modules/BaseUrl"
 local path = BaseUrl.path
 
+-- Keep the private join proof out of the replicated character URL and Player properties.
+pcall(function()
+	if _FRIEND_PROOF ~= "" then
+		local proof = Instance.new "BindableFunction"
+		proof.Name = "MercuryFriendProof"
+		proof.RobloxLocked = true
+		proof.OnInvoke = function()
+			return _FRIEND_PROOF
+		end
+		proof.Parent = game:GetService "CoreGui"
+	end
+end)
+
 local player: Player
 local connectionFailed: RBXScriptConnection
 

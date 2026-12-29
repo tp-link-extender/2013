@@ -59,7 +59,10 @@ local function startFriends()
 	local failed = friendBridge("BindableEvent", "Failed")
 	Friends.Failed:connect(function(...) failed:Fire(...) end)
 end
-if not pcall(startFriends) then warn("[Mercury]: Friend controls unavailable") end
+-- The 2013 client has no warn(). Friend setup must not interrupt the rest of the UI.
+if not pcall(startFriends) then
+	print "[Mercury]: Friend controls unavailable"
+end
 
 local scripts = {
 	[36868950] = "CoreScripts/ToolTip", -- ToolTipper (creates tool tips for gui)

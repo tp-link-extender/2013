@@ -86,7 +86,7 @@ function Friends.act(player, action, version)
 		return
 	end
 	writing = true
-	spawn(function()
+	Spawn(function()
 		while reading do wait(0.1) end
 		local result = invoke(action, player.Name, version)
 		if result ~= "ok" then
@@ -99,7 +99,7 @@ end
 
 Players.PlayerRemoving:connect(function(player) records[player] = nil end)
 Players.PlayerAdded:connect(function() nextRead = 0 end)
-spawn(function()
+Spawn(function()
 	while true do
 		if not writing and tick() >= nextRead and Players.LocalPlayer then
 			reading = true

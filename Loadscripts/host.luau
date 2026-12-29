@@ -80,7 +80,6 @@ delay(0, function()
 	-- end)
 	ScriptContext.ScriptsDisabled = true
 
-	-- game:SetPlaceId(nil, false)
 	ChangeHistoryService:SetEnabled(false)
 
 	pcall(function()
@@ -125,6 +124,20 @@ delay(0, function()
 
 		-- load the game
 		game:Load(mapLoc)
+	end
+
+	-- Open the global store before place scripts run. It remembers this URL
+	-- even after the normal content URL is restored.
+	if _PLACE_ID > 0 and _PERSISTENCE_URL ~= "" then
+		game:SetPlaceId(_PLACE_ID, false)
+		ContentProvider:SetBaseUrl(_PERSISTENCE_URL)
+		local ok, store = pcall(function()
+			return game:GetService("DataStoreService"):GetGlobalDataStore()
+		end)
+		ContentProvider:SetBaseUrl(url)
+		if not ok or not store then
+			error("Could not initialise DataStores")
+		end
 	end
 
 	-- Map loading can restore HttpEnabled from the place file.

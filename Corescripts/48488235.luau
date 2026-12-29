@@ -2646,15 +2646,7 @@ local function InsertPlayerFrame(nplayer)
 
 	nFrame.Position = UDim2.new(1, 0, (#MiddleFrames * nFrame.Size.Y.Scale), 0)
 
-	local nfriendstatus, _, _, image = GetFriendStatus(nplayer)
-	local preview = nFrame.BCLabel:Clone()
-	preview.Name = "MercuryPreview"
-	preview.Active = false
-	preview.Image = image
-	preview.Parent = nFrame
-	nFrame.BCLabel.Position = nFrame.BCLabel.Position + UDim2.new(0, 17, 0, 0)
-	nFrame.FriendLabel.Position = nFrame.FriendLabel.Position + UDim2.new(0, 17, 0, 0)
-	nFrame.TitleFrame.Title.Position = nFrame.TitleFrame.Title.Position + UDim2.new(0, 17, 0, 0)
+	local nfriendstatus = GetFriendStatus(nplayer)
 
 	nFrame:FindFirstChild("BCLabel").Image =
 		getMembershipTypeIcon(nplayer.MembershipType, nplayer.Name)
@@ -2831,7 +2823,6 @@ local function OnFriendshipChanged(player, friendStatus)
 		)
 		for _, entry in ipairs(PlayerFrames) do
 			if entry.Player == player then
-				entry.Frame.MercuryPreview.Image = Friends.image(player)
 				local nicon = getFriendStatusIcon(GetFriendStatus(player))
 				if nicon == "" and entry.Frame.FriendLabel.Image ~= "" then
 					entry.Frame.TitleFrame.Title.Position = entry.Frame.TitleFrame.Title.Position

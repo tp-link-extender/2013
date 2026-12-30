@@ -17,6 +17,10 @@ if not char then
 end
 
 local clickBody = ThumbnailGenerator:Click("PNG", 840, 840, true)
+-- Capture the same pose before resetting the shoulder and moving the headshot camera.
+local exported, scene = pcall(function()
+	return ThumbnailGenerator:Click("obj", 840, 840, true)
+end)
 
 print(`[{game.JobId}] Rendered bodyshot`)
 
@@ -41,4 +45,8 @@ local clickHead = ThumbnailGenerator:Click("PNG", 300, 300, true)
 
 print(`[{game.JobId}] Rendered headshot`)
 
-Render.Upload(`Completed\n{clickBody}\n{clickHead}`)
+local output = `Completed\n{clickBody}\n{clickHead}`
+if exported and type(scene) == "string" and #scene <= 12582912 and scene:sub(1, 1) == "{" then
+	output = output .. "\n" .. scene
+end
+Render.Upload(output)

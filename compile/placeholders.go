@@ -7,8 +7,7 @@ import (
 
 var (
 	// placeholder matches the words the Site replaces with values: _NAME in upper case, as buildLoadscript does
-	placeholder = regexp.MustCompile(`^_([A-Z][A-Z0-9_]*)$`)
-
+	placeholder = regexp.MustCompile("^_([A-Z][A-Z0-9_]*)$")
 	// luaGlobals look like placeholders but are Lua's own globals, which the Site leaves alone
 	luaGlobals = []string{"G", "VERSION"}
 )

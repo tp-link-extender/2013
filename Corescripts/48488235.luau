@@ -938,59 +938,9 @@ end
 -------------------------------------
 -- Friend/unfriending
 -------------------------------------
---[[
-	gets enum val of friend status, uses pcall for some reason?(from old playerlist)
-	@Args:
-	player	player object to check if friends with
-	@Return: enum of friend status
---]]
-local function GetFriendStatus(player: Player)
-	if player == Players.LocalPlayer then
-		return Enum.FriendStatus.NotFriend
-	end
-	local ok, result = pcall(function()
-		return Players.LocalPlayer:GetFriendStatus(player)
-	end)
-	if ok then
-		return result
-	end
-	return Enum.FriendStatus.NotFriend
-end
+local Friends = require "../Modules/FriendView"
+local GetFriendStatus = Friends.get
 
---[[
-	when friend button is clicked, tries to take appropriate action,
-	based on current friend status with SelectedPlayer
---]]
-local function OnFriendButtonSelect()
-	local friendStatus = GetFriendStatus(SelectedPlayer)
-	if
-		friendStatus == Enum.FriendStatus.Friend
-		or friendStatus == Enum.FriendStatus.FriendRequestSent
-	then
-		LocalPlayer:RevokeFriendship(SelectedPlayer)
-	elseif
-		friendStatus == Enum.FriendStatus.Unknown
-		or friendStatus == Enum.FriendStatus.NotFriend
-		or friendStatus == Enum.FriendStatus.FriendRequestReceived
-	then
-		LocalPlayer:RequestFriendship(SelectedPlayer)
-	end
-	--PersonalServerPanel:TweenPosition(UDim2.new(1,0,0,0), "Out", "Quad", .5,true)
-	ClosePopUpPanel()
-	--PopUpPanel:TweenPosition(UDim2.new(1,0,0,0), "Out", "Linear", BASE_TWEEN,true)
-end
-
-local function OnFriendRefuseButtonSelect()
-	LocalPlayer:RevokeFriendship(SelectedPlayer)
-	ClosePopUpPanel()
-	PopUpPanel:TweenPosition(
-		UDim2.new(1, 0, 0, 0),
-		"Out",
-		"Linear",
-		BASE_TWEEN,
-		true
-	)
-end
 ------------------------------------
 -- Player Entry Handling
 ------------------------------------
@@ -2110,7 +2060,7 @@ local function InitMovingPanel(entry, player)
 		Parent = PopUpClipFrame,
 	}
 
-	local friendStatus = GetFriendStatus(player)
+	local friendStatus, action, version = GetFriendStatus(player)
 	log(tostring(friendStatus))
 	local ReportPlayerButton = MakePopupButton(PopUpPanel, "Report Player", 0)
 	ReportPlayerButton.MouseButton1Click:connect(function()
@@ -2122,7 +2072,10 @@ local function InitMovingPanel(entry, player)
 		1,
 		friendStatus ~= Enum.FriendStatus.FriendRequestReceived
 	)
-	FriendPlayerButton.MouseButton1Click:connect(OnFriendButtonSelect)
+	FriendPlayerButton.MouseButton1Click:connect(function()
+		ClosePopUpPanel()
+		Friends.act(player, action, version)
+	end)
 
 	if friendStatus == Enum.FriendStatus.Friend then
 		FriendPlayerButton:FindFirstChild("ButtonText").Text = "UnFriend Player"
@@ -2130,14 +2083,17 @@ local function InitMovingPanel(entry, player)
 		friendStatus == Enum.FriendStatus.Unknown
 		or friendStatus == Enum.FriendStatus.NotFriend
 	then
-		FriendPlayerButton:FindFirstChild("ButtonText").Text = "Send Request"
+		FriendPlayerButton:FindFirstChild("ButtonText").Text = action and "Send Request" or "Friends unavailable"
 	elseif friendStatus == Enum.FriendStatus.FriendRequestSent then
 		FriendPlayerButton:FindFirstChild("ButtonText").Text = "Revoke Request"
 	elseif friendStatus == Enum.FriendStatus.FriendRequestReceived then
 		FriendPlayerButton:FindFirstChild("ButtonText").Text = "Accept Friend"
 		local FriendRefuseButton =
 			MakePopupButton(PopUpPanel, "Decline Friend", 2, true)
-		FriendRefuseButton.MouseButton1Click:connect(OnFriendRefuseButtonSelect)
+		FriendRefuseButton.MouseButton1Click:connect(function()
+			ClosePopUpPanel()
+			Friends.act(player, "decline", version)
+		end)
 	end
 
 	PopUpPanel:TweenPosition(
@@ -2659,7 +2615,7 @@ local function PlayerChanged(entry, property)
 		entry.Frame.Name = entry.Player.Name
 		entry.Frame.TitleFrame.Title.Text = entry.Player.Name
 		if entry.Frame.BCLabel.Image ~= "" then
-			entry.Frame.TitleFrame.Title.Position = UDim2.new(0.01, 30, 0.1, 0)
+			entry.Frame.TitleFrame.Title.Position = UDim2.new(0.01, 47, 0.1, 0)
 		end
 		if entry.Player == LocalPlayer then
 			entry.Frame.TitleFrame.DropShadow.Text = entry.Player.Name
@@ -2867,7 +2823,7 @@ local function OnFriendshipChanged(player, friendStatus)
 		)
 		for _, entry in ipairs(PlayerFrames) do
 			if entry.Player == player then
-				local nicon = getFriendStatusIcon(friendStatus)
+				local nicon = getFriendStatusIcon(GetFriendStatus(player))
 				if nicon == "" and entry.Frame.FriendLabel.Image ~= "" then
 					entry.Frame.TitleFrame.Title.Position = entry.Frame.TitleFrame.Title.Position
 						- UDim2.new(0, 17, 0, 0)
@@ -2883,7 +2839,7 @@ local function OnFriendshipChanged(player, friendStatus)
 	end)
 end
 
-LocalPlayer.FriendStatusChanged:connect(OnFriendshipChanged)
+Friends.Changed:connect(OnFriendshipChanged)
 
 local function TeamScoreChanged(entry, nscore)
 	WaitForChild(entry.Frame, "PlayerScore").Text = tostring(nscore)

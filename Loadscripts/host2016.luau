@@ -11,6 +11,7 @@ local ScriptContext = game:GetService "ScriptContext"
 local ScriptInformationProvider =
 	game:GetService "ScriptInformationProvider" :: ScriptInformationProvider
 
+local configureFriends = require "../Modules/Host/friends"
 local validateJoin = require "../Modules/Host/validateJoin"
 
 -- establish this peer as the Server
@@ -139,6 +140,7 @@ pcall(function()
 	HttpService.HttpEnabled = true
 end)
 
+configureFriends.start("RobloxReplicatedStorage")
 -- Now start the connection
 NetworkServer:Start(_SERVER_PORT)
 

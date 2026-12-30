@@ -4,6 +4,7 @@
 local HttpService = game:GetService "HttpService"
 
 local Site = require "./Site"
+local friends = require "./friends"
 local removePlayers = require "./removePlayers"
 
 local function joinRejectionReason(player: Player, ticket: string): string?
@@ -65,6 +66,7 @@ return function(player: Player, reject: (player: Player) -> ())
 					)
 					reject(player)
 				else
+					friends.admit(player, ticket)
 					removePlayers(player, ticket, reject)
 				end
 

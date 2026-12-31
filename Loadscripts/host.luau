@@ -16,6 +16,7 @@ local ScriptInformationProvider =
 local Visit = game:GetService "Visit"
 
 local configureFriends = require "../Modules/Host/friends"
+local playerData = require "../Modules/Host/playerData"
 local validateJoin = require "../Modules/Host/validateJoin"
 
 -- establish this peer as the Server
@@ -111,7 +112,7 @@ delay(0, function()
 	Players.PlayerAdded:connect(function(player)
 		print(`Player {player.userId} added`)
 
-		validateJoin(player, rejectPlayer)
+		validateJoin(player, rejectPlayer, playerData)
 	end)
 
 	Players.PlayerRemoving:connect(function(player)

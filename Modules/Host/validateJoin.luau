@@ -37,7 +37,7 @@ local function joinRejectionReason(player: Player, ticket: string): string?
 end
 
 -- reject removes a player from the server, which each engine version does differently
-return function(player: Player, reject: (player: Player) -> ())
+return function(player: Player, reject: (player: Player) -> (), admitted: ((Player, string) -> ())?)
 	if _PLACE_ID == 0 then
 		return
 	end
@@ -66,6 +66,14 @@ return function(player: Player, reject: (player: Player) -> ())
 					)
 					reject(player)
 				else
+					if admitted then
+						local onJoin = admitted
+						delay(0, function()
+							if player.Parent ~= nil then
+								onJoin(player, ticket)
+							end
+						end)
+					end
 					friends.admit(player, ticket)
 					removePlayers(player, ticket, reject)
 				end

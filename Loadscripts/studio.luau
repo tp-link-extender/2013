@@ -26,7 +26,11 @@ InsertService:SetUserSetsUrl(
 	path "game/tools/insertasset?nsets=20&type=user&userid=%d"
 )
 InsertService:SetCollectionUrl(path "game/tools/insertasset?sid=%d")
-InsertService:SetAssetUrl(path "asset?id=%d")
+-- A hosted Studio can run this script after the host has already set its authenticated asset URL.
+local storage = game:FindService("ServerStorage")
+if not storage or not storage:FindFirstChild("MercuryPlayerAdmitted") then
+	InsertService:SetAssetUrl(path "asset?id=%d")
+end
 InsertService:SetAssetVersionUrl(path "asset/?assetversionid=%d")
 InsertService:SetTrustLevel(0)
 
